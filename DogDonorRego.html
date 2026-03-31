@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="master.css">
+    <title>Dog Donor Registration</title>
+</head>
+<body>
+    <h1>Dog Donor Registration</h1>
+    <h2>Register your dog to donate blood.</h2>
+    <p>Please complete all fields below.</p>
+    <form id="dogDonorRego" method="post" action="">
+        <p>
+            <label for="ownerName">Owner Name:</label>
+            <input type="text" id="ownerName" name="ownerName" placeholder="Enter your full name">
+        </p>
+        <p>
+            <label for="dogName">Dog Name:</label>
+            <input type="text" id="dogName" name="dogName" placeholder="Enter your dog's name">
+        </p>
+        <p>
+            <label for="breed">Breed:</label>
+            <input type="text" id="breed" name="breed" placeholder="Your dogs breed">
+        </p>
+        <p>
+            <label for="Age">Age (in years):</label>
+            <input type="number" id="age" name="age" min="0" max="20">
+        </p>
+        <p>
+            <label for="weight">Weight (in KGs):</label>
+            <input type="number" id="weight" name="weight" min="1" max="50" step="0.1">
+        </p>
+        <p>
+            <label>Gender:</label>
+            <span>
+                <input type="radio" id="male" name="gender" value="male">
+                <label for="male">Male</label>
+            </span>
+            <span>
+                <input type="radio" id="female" name="gender" value="female">
+                <label for="female">Female</label>
+            </span>
+        </p>
+
+        <p>
+            <label for="bloodType">Blood Type (if known):</label>
+            <select id="bloodType" name="bloodType">
+                <option value="">** Choose Blood Type **</option>
+                <option value="DEA1">DEA 1 (A1, A2)</option>
+                <option value="DEA3">DEA 3 (B)</option>
+                <option value="DEA4">DEA 4 (C)</option>
+                <option value="DEA5">DEA 5 (D)</option>
+                <option value="DEA6">DEA 6 (F)</option>
+                <option value="DEA7">DEA 7 (Tr)</option>
+                <option value="DEA8">DEA 8 (He)</option>
+                <option value="Dal">Dal</option>
+                <option value="Kai1">Kai-1</option>
+                <option value="Kai2">Kai-2</option>
+                <option value="unknown">Unknown</option>
+            </select>
+        </p>
+        <p>
+            <label for="vaccinationStatus">Vaccination Status:</label>
+            <input type="checkbox" id="vaccinationStatus" name="vaccinationStatus" value="upToDate">
+            I declare my dog is currently up-to-date with required vaccinations.
+        </p>
+        <br>
+        <p>
+            <label for="healthDeclaration">Health Declaration:</label><br>
+            I declare that my dog is in a fit healthy condition and does not have any conditions that may affect its ability to donate blood.
+        </p>
+  
+        <p>
+            <input type="checkbox" id="healthDeclaration" name="healthDeclaration" value="declared">
+            I agree to the above health declaration.
+        </p>
+
+        <p>
+            <input type="submit" value="Submit">
+        </p>
+
+
+    </form>
+    
+</body>
+</html>
