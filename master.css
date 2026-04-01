@@ -57,3 +57,45 @@ input[type="submit"] {
   background-color: #0086b3;
   color:#e6f9ff;
 }
+
+
+.login-box {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #f2f2f2;
+    padding: 10px;
+    border-radius: 5px;
+    width: auto;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.login-box form {
+    width: auto;
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+}
+
+.login-box input[type="text"] {
+    width: 130px;
+    display: inline-block;
+    margin-bottom: 0px;
+}
+
+.login-box input[type="password"] {
+    width: 130px;
+    display: inline-block;
+    margin-bottom: 0px;
+}
+
+.login-box input[type="submit"] {
+    width: auto;
+}
+
+.login-box input[type="button"] {
+    width: auto;
+    background-color: #0086b3;
+    color: #e6f9ff;
+}
