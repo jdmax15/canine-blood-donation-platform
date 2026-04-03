@@ -99,3 +99,20 @@ input[type="submit"] {
     background-color: #0086b3;
     color: #e6f9ff;
 }
+
+/*This is for the ViewEligibility.html page*/
+.status-eligible {
+    color: green;
+    font-weight: bold;
+}
+
+
+.status-temp {
+    color: orange;
+    font-weight: bold;
+}
+
+.status-perm {
+    color: red;
+    font-weight: bold;
+}
