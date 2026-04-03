@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale = 1.0">
+        <link rel="stylesheet" href="master.css">
+        <title>Donor Eligibility Assessment Form</title>
+</head>
+<body style="position: relative;">
+
+    <div class="login-box">
+        <form method="post" action="">
+            <input type="text" id="username" name="username" placeholder="Username">
+            <input type="password" id="password" name="password" placeholder="Password">
+            <input type="submit" value="Login">
+            <input type="button" value="Register" onclick="location.href='DogOwnerRego.html'">
+        </form>
+    </div>
+
+    <a href="index.html" style="position: absolute; top: 20px; left: 20px;">Back</a>
+
+    <h1>Donor Eligibility Assessment Form</h1>
+    <h2>Record or Update a dog's eligibility to donate blood.</h2>
+    
+    <form id="eligibilityAssessment" method="post" action="">
+
+        <p>
+            <label for="dog">Select Dog:</label>
+            <select id="dog" name="dog">
+                <option value="">** Choose Dog **</option>
+                <option value="Dog1">Dog 1</option>
+                <option value="Dog2">Dog 2</option>
+                <option value="Dog3">Dog 3</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="eligibilityStatus">Select Eligibility Status:</label>
+            <select name="eligibilityStatus" id="eligibilityStatus">
+                <option value="">** Select Eligibility Status **</option>
+                <option value="eligible">Eligibile</option>
+                <option value="tempIneligible">Temporarily Ineligible</option>
+                <option value="permIneligible">Permanently Ineligible</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="ineligibleReason">Reason for Ineligibility (if applicable):</label>
+            <input type="text" name="ineligibleReason" id="ineligibleReason">
+        </p>
+
+        <p>
+            <label for="assessmentDate">Assessment Date:</label>
+            <input type="date" name="assessmentDate" id="assessmentDate">
+        </p>
+
+        <p>
+            <label for="nextEligibleDate">Next Eligible Date:</label>
+            <input type="date" name="nextEligibleDate" id="nextEligibleDate">
+        </p>
+
+        <p>
+            <label for="assessedBy">Assessed By:</label>
+            <input type="text" value="Authorised Staff Name" name="staffName" readonly>
+
+        </p>
+
+        <p>
+            <label for="eligibilityConfirmation">Confirmation:</label><br>
+            I declare that all the information in this form is correct
+        </p>
+
+        <p>
+            <input type="checkbox" name="eligibilityConfirmation" id="eligibilityConfirmation">
+        </p>
+
+        <p>
+            <input type="submit" value="Submit">
+        </p>
+
+    </form>
+
+</body>
+
+</html>

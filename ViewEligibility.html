@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale = 1.0">
+        <link rel="stylesheet" href="master.css">
+        <title>View Donation Eligibility and Status</title>
+</head>
+<body style="position: relative;">
+
+    <div class="login-box">
+        <form method="post" action="">
+            <input type="text" id="username" name="username" placeholder="Username">
+            <input type="password" id="password" name="password" placeholder="Password">
+            <input type="submit" value="Login">
+            <input type="button" value="Register" onclick="location.href='DogOwnerRego.html'">
+        </form>
+    </div>
+
+    <a href="index.html" style="position: absolute; top: 20px; left: 20px;">Back</a>
+
+    <h1>View Donation Eligibility and Status</h1>
+    <h2>View a specific dog's donation eligibility and status</h2>
+
+    <form id="viewEligibility" method="post" action="">
+        <p>
+            <label for="dog">Select Dog:</label>
+            <select id="dog" name="dog">
+                <option value="">** Choose a Dog **</option>
+                <option value="Dog 1">Dog 1</option>
+            </select>
+        </p>
+    </form>
+        <!-- For iteration 2 we will need to update this dynamically -->
+        <!-- For now, it can stay as something that's hardcoded      -->
+    <div class="eligibility-details">
+        <h3>Selected Dog: Dog 1</h3>
+
+        <p>
+            Current Eligibility Status:
+            <span class="status-eligible">Eligible</span>
+        </p>
+
+        <p>
+            Last Assessment Date: 27/03/2026
+        </p>
+
+        <p>
+            Assessed By: Authorised Staff
+        </p>
+
+        <p>
+            Next Eligible Donation: 03/04/2027
+        </p>
+
+        <h4>Donation History:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Receiving Clinic</th>
+                    <th>Volume Donated</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>27/03/2026</td>
+                    <td>Veterinary Clinic</td>
+                    <td>450ml</td>
+                </tr>
+                <tr>
+                    <td>07/04/2026</td>
+                    <td>A different Veterinary Clinic</td>
+                    <td>200ml</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+
+
+</body>
+
+</html>
