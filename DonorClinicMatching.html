@@ -37,17 +37,26 @@
             <label for="potentialDonors">Select Potential Donor:</label>
             <select name="potentialDonors" id="potentialDonors">
                 <option value="">** Select Potential Donor **</option>
-                <option value="">Dog 1</option>
-                <option value="">Dog 2</option> 
                 <option value="">Dog 3</option> 
             </select>
         </p>
+    </form>
 
+    <div class="eligibility-confirmation">
+        <h3>Selected Dog: Dog 3</h3>
         <p>
-
+            Confirmed Eligibility Status:
+            <span class="status-perm">Ineligible</span>
         </p>
 
+        <!--Similar to ViewEligibility.html this will have to update dynamically according to dog select -->
+        <!-- Also have to auto update the notes to match dog (as of now hardcoded for Dog 3)-->
+        <p>
+            Notes: This dog has not cleared recovery period.
+        </p>
 
-    </form>
+    </div>
+
+
     </body>
 </html>
