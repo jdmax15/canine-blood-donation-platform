@@ -14,69 +14,55 @@ Write clearly and concisely. The goal is to help the marker quickly understand:
 
 ### Group Name:
 
-Add your group name here.
+PEN Group 4
 
 ### Group Member List:
-List the **full name** and **student ID** for each team member.
 
-1. **Student 1** - Name, Student ID
+1. **Student 1** - Joel Maxwell, 22173818
 2. **Student 2** - Name, Student ID
 3. **Student 3** - Name, Student ID
 4. **Student 4** - Name, Student ID
-----  
+
 
 ### Installation and setup instructions.
-Provide the steps the marker needs to follow to install, configure, and run your project.
 
-Include only the instructions that are necessary for marking. If your project needs environment variables, database setup, admin account creation, seed data, or package installation, include those details here.
-
-For example, You may wish to include:
-
-- Python version
-- virtual environment setup
-- dependency installation
-- database migration commands
-- fixture or seed-data loading steps
-- how to start the development server
-- any special notes for the marker
+As this is only Iteration 1, there are only .html and .css files making the setup very simple at this stage.
 
 1. Clone the repository.
-2. Create and activate a virtual environment.
-3. Install dependencies.
-4. Apply migrations and load any required data.
-5. Start the application.
-6. Add any additional project-specific steps here.
-----
+2. Start the application by opening index.html.
 
 ### Brief user guide for using the application.
-Briefly explain how the marker should test the main features of your system.
 
-Focus on the most important workflows and pages. Keep this section practical and easy to follow.
+- Navigate around Iteration 1 of Dwight's Doggy Donors webpage by clicking the hyperlinks from index.html.
+- Each page has a "Back" button to return back to the index page.
+- Pages currently have limited functionality - to be improved in later iterations.
+
 
 #### Landing Page
 
-- Briefly describe what the user sees first and what they can do from this page.
+index.html acts as the landing page for Iteration 1 of Dwight's Doggy Donors.
 
 #### Main web pages and their purpose
 
-- **Page name** - what this page is for and who uses it
-- **Page name** - what this page is for and who uses it
-- **Page name** - what this page is for and who uses it
-- Add more pages if needed
-----
+- **index.html** - Landing page for Dwight's Doggy Donors. Provides an overview of the canine blood donation program and navigation links to all other pages of the application.
+- **DogOwnerRego.html** - Dog Owner Registration Form. Allows dog owners to register with the system so they can enrol
+their dogs as potential blood donors and be contacted as part of the donation process.
+- **DogDonorRego.html** - Dog Donor Registration Form. Allows registered dog owners to enrol a dog into the blood
+donation program and provide initial health and consent information.
+- **ViewEligibility.html** - View Donation Eligibility and Status. Allows registered donors
+to view their assessed donation eligibility status, donation history, and information about their next
+eligible donation date.
+- **EligibilityAssessment.html** - Donor Eligibility Assessment Form. Allows authorised staff to assess,
+record, and update a dog’s eligibility to donate blood based on health and policy criteria.
+- **BloodDonationRequest.html** - Blood Donation Request Form. Allows veterinary clinics to submit re-
+quests for canine blood, including routine and emergency requests.
+- **DonorClinicMatching.html** - Donor–Clinic Matching Form. Allows authorised staff to systematically
+review and match suitable donor dogs to approved blood donation requests submitted by veterinary
+clinics.
+
+
 
 #### User credentials and their associated roles.
-List every user account required for marking.
 
-Ensure that:
-
-- all test users created in the database are included
-- each account clearly states its role or permission level
-- passwords are listed in **plain text**
-- the marker can tell which account should be used to test which feature
-
-- **Admin user** - username/email: `...`, password: `...`, role: `...`
-- **Staff user** - username/email: `...`, password: `...`, role: `...`
-- **Standard user** - username/email: `...`, password: `...`, role: `...`
-- Add more accounts if needed
-----
+- No user/role functionality has been added in this iteration, will be added in a future update.
+- Currently the username/password and login fields do not function. 
