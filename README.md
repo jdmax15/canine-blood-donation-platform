@@ -19,17 +19,16 @@ PEN Group 4
 ### Group Member List:
 
 1. **Student 1** - Joel Maxwell, 22173818
-2. **Student 2** - Name, Student ID
-3. **Student 3** - Name, Student ID
-4. **Student 4** - Name, Student ID
-
+2. **Student 2** - Maximus Hunt, 22198896
+3. **Student 3** - Jazvir Dhadlie, 22204025
+4. **Student 4** - Dominic Fares, 22186924
 
 ### Installation and setup instructions.
 
 As this is only Iteration 1, there are only .html and .css files making the setup very simple at this stage.
 
 1. Clone the repository.
-2. Start the application by opening index.html.
+2. Start the web application by opening index.html.
 
 ### Brief user guide for using the application.
 
@@ -37,12 +36,13 @@ As this is only Iteration 1, there are only .html and .css files making the setu
 - Each page has a "Back" button to return back to the index page.
 - Pages currently have limited functionality - to be improved in later iterations.
 
-
 #### Landing Page
 
-index.html acts as the landing page for Iteration 1 of Dwight's Doggy Donors.
+- index.html acts as the landing page for Iteration 1 of Dwight's Doggy Donors.
 
 #### Main web pages and their purpose
+
+- NOTE: Forms cannot be submitted and accounts are not implemented yet.
 
 - **index.html** - Landing page for Dwight's Doggy Donors. Provides an overview of the canine blood donation program and navigation links to all other pages of the application.
 - **DogOwnerRego.html** - Dog Owner Registration Form. Allows dog owners to register with the system so they can enrol
@@ -59,8 +59,6 @@ quests for canine blood, including routine and emergency requests.
 - **DonorClinicMatching.html** - Donor–Clinic Matching Form. Allows authorised staff to systematically
 review and match suitable donor dogs to approved blood donation requests submitted by veterinary
 clinics.
-
-
 
 #### User credentials and their associated roles.
 
