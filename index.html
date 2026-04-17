@@ -4,30 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="master.css">
-    <title>Iteration 1</title>
+    <title>Dwight's Doggy Donors</title>
 </head>
-<body style="position: relative;">
+<body>
 
-<div class="login-box">
-    <form method="post" action="">
-        <input type="text" id="username" name="username" placeholder="Username">
-        <input type="password" id="password" name="password" placeholder="Password">
-        <input type="submit" value="Login">
-        <input type="button" value="Register" onclick="location.href='DogOwnerRego.html'">
-    </form>
+<ul class="site-nav">
+    <li><a class="active" href="index.html">Home</a></li>
+    <li class="nav-login">
+        <form method="post" action="">
+            <input type="text" id="username" name="username" placeholder="Username">
+            <input type="password" id="password" name="password" placeholder="Password">
+            <input type="submit" value="Login">
+            <input type="button" value="Register" onclick="location.href='DogOwnerRego.html'">
+        </form>
+    </li>
+</ul>
+
+<ul class="sidebar">
+    <li class="sidebar-heading">Dog Owners</li>
+    <li><a href="DogOwnerRego.html">Dog Owner Registration</a></li>
+    <li><a href="DogDonorRego.html">Dog Donor Registration</a></li>
+    <li><a href="ViewEligibility.html">View Eligibility Status</a></li>
+    <li class="sidebar-heading">Veterinary Clinics</li>
+    <li><a href="BloodDonationRequest.html">Blood Donation Request</a></li>
+    <li class="sidebar-heading">Authorised Staff</li>
+    <li><a href="EligibilityAssessment.html">Eligibility Assessment</a></li>
+    <li><a href="DonorClinicMatching.html">Donor-Clinic Matching</a></li>
+    <li><a href="RecordBloodDonation.html">Record Blood Donation</a></li>
+</ul>
+
+<div class="main-content">
+    <h1>Dwight's Doggy Donors</h1>
 </div>
-
-    <h1>Iteration 1</h1>
-    <h2>Temporary Navigation links:</h2>
-    <ul>
-        <li><a href="DogOwnerRego.html">Dog Owner Registration Form</a></li>
-        <li><a href="DogDonorRego.html">Dog Donor Registration Form</a></li>
-        <li><a href="ViewEligibility.html">View Donation Eligibility and Status</a></li>
-        <li><a href="EligibilityAssessment.html">Donor Eligibility Assessment Form</a></li>
-        <li><a href="BloodDonationRequest.html">Blood Donation Request Form</a></li>
-        <li><a href="DonorClinicMatching.html">Donor–Clinic Matching Form</a></li>
-        <li><a href="RecordBloodDonation.html">Record Blood Donation Form</a></li>
-    </ul>
 
 </body>
 </html>
