@@ -14,7 +14,12 @@ h1 {
   color: #0086b3;
   text-align: center;
   font-family: Georgia, serif;
-  padding-top: 80px;
+  padding-top: 15px;
+}
+
+h2 {
+  color: #0086b3;
+  font-family: Georgia, serif;
 }
 
 form {
@@ -101,8 +106,73 @@ input[type="submit"] {
     color: #e6f9ff;
 }
 
-/*This is for the ViewEligibility.html page*/
-/* Also Used in Donor Clinic Matching*/
+ul.site-nav {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0086b3;
+}
+
+ul.site-nav li {
+    float: left;
+    border-right: 1px solid #33a0c2;
+}
+
+ul.site-nav li:last-child {
+    border-right: none;
+}
+
+ul.site-nav li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+ul.site-nav li a:hover:not(.active) {
+    background-color: #005f80;
+}
+
+ul.site-nav li a.active {
+    background-color: #005f80;
+}
+
+ul.site-nav li.nav-login {
+    float: right;
+    padding: 8px 10px;
+}
+
+ul.site-nav li.nav-login form {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+ul.site-nav li.nav-login input[type="text"],
+ul.site-nav li.nav-login input[type="password"] {
+    width: 110px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+ul.site-nav li.nav-login input[type="submit"],
+ul.site-nav li.nav-login input[type="button"] {
+    width: auto;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background-color: white;
+    color: #0086b3;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
 
 .status-eligible {
     color: green;
@@ -118,4 +188,54 @@ input[type="submit"] {
 .status-perm {
     color: red;
     font-weight: bold;
+}
+
+
+ul.sidebar {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    width: 200px;
+    background-color: #f1f1f1;
+    position: fixed;
+    top: 55px;
+    height: 100%;
+    overflow: auto;
+}
+
+ul.sidebar li a {
+    display: block;
+    color: black;
+    padding: 8px 16px;
+    text-decoration: none;
+}
+
+ul.sidebar li a.active {
+    background-color: #0086b3;
+    color: white;
+}
+
+ul.sidebar li a:hover:not(.active) {
+    background-color: #005f80;
+    color: white;
+}
+
+ul.sidebar li.sidebar-heading {
+    color: #0086b3;
+    padding: 25px 16px 4px 16px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.main-content {
+    margin-left: 200px;
+    padding: 1px 16px;
+}
+
+.content-box {
+    background-color: #f2f2f2;
+    padding: 30px;
+    border-radius: 50px;
+    margin: 20px 0;
 }
