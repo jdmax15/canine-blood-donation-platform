@@ -4,6 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale = 1.0">
         <link rel="stylesheet" href="master.css">
+        <script src="js/EligibilityAssessment.js"></script>
         <title>Donor Eligibility Assessment Form</title>
 </head>
 <body>
@@ -25,12 +26,12 @@
     <h1>Donor Eligibility Assessment Form</h1>
     <h2>Record or Update a dog's eligibility to donate blood.</h2>
     
-    <form id="eligibilityAssessment" method="post" action="">
+    <form id="eligibilityAssessment" onsubmit="return validateEligibilityAssessment()" method="post" action="">
 
         <p>
             <label for="dog">Select Dog:</label>
             <select id="dog" name="dog">
-                <option value="">** Choose Dog **</option>
+                <option value="" selected disabled>** Choose Dog **</option>
                 <option value="Dog1">Dog 1</option>
                 <option value="Dog2">Dog 2</option>
                 <option value="Dog3">Dog 3</option>
@@ -40,7 +41,7 @@
         <p>
             <label for="eligibilityStatus">Select Eligibility Status:</label>
             <select name="eligibilityStatus" id="eligibilityStatus">
-                <option value="">** Select Eligibility Status **</option>
+                <option value="" selected disabled>** Select Eligibility Status **</option>
                 <option value="eligible">Eligibile</option>
                 <option value="tempIneligible">Temporarily Ineligible</option>
                 <option value="permIneligible">Permanently Ineligible</option>
