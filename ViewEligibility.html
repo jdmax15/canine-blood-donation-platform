@@ -4,6 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale = 1.0">
         <link rel="stylesheet" href="master.css">
+        <script src="js/master.js"></script>
         <title>View Donation Eligibility and Status</title>
 </head>
 <body>
@@ -25,7 +26,7 @@
     <h1>View Donation Eligibility and Status</h1>
     <h2>View a specific dog's donation eligibility and status</h2>
 
-    <form id="viewEligibility" method="post" action="">
+    <form id="viewEligibility" onsubmit="return validateEligibilityTest()" method="post" action="">
         <p>
             <label for="dog">Select Dog:</label>
             <select id="dog" name="dog">
