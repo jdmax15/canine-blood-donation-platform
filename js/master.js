@@ -1,7 +1,7 @@
 function validateEligibilityAssessment() {
     const dog = document.forms["eligibilityAssessment"]["dog"].value;
     const status = document.forms["eligibilityAssessment"]["eligibilityStatus"].value;
-    //const reason = document.forms["eligibilityAssessment"]["ineligibleReason"].value;
+    const reason = document.forms["eligibilityAssessment"]["ineligibleReason"].value;
     const date = document.forms["eligibilityAssessment"]["assessmentDate"].value;
     const nextDate = document.forms["eligibilityAssessment"]["nextEligibleDate"].value;
     const assesed = document.forms["eligibilityAssessment"]["staffName"].value;
@@ -17,8 +17,30 @@ function validateEligibilityAssessment() {
         return false;
     }
 
+    if (status == "tempIneligible") {
+        if (nextDate == "") {
+            alert("Please enter the next eligible date for this current dog that's temporarily ineligible");
+            return false;
+        }
+    }
+
+    if (reason.length < 5 && (status == "tempIneligible" || status == "permIneligible")) {
+        alert("Please put in a reason (5 characters above) if the dog is put as 'Temporarily Ineligible' or 'Permanently Ineligible'");
+        return false;
+    }
+
     if (date == "") {
         alert("Please input the correct date the dog was assessed on");
+        return false;
+    }
+
+    if (new Date(date) > new Date()) {
+        alert("Please select the proper assessment date (can be today or a previous date)");
+        return false;
+    }
+
+    if (new Date(nextDate) <= new Date()) {
+        alert("Next eligble date must be in the future");
         return false;
     }
 
