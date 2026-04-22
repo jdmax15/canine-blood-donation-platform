@@ -85,8 +85,6 @@ function validateNumberRange(element, errorSpan, fieldName, min, max) {
 
 }
 
-
-
 function validateMobile(element, errorSpan) {
     var value = element.value.trim();
     var regExp = /^04\d{8}$/
