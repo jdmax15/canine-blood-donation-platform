@@ -47,7 +47,9 @@
         </p>
         <p>
             <label for="Age">Age (in years):</label>
-            <input type="text" id="age" name="age" min="0" max="20">
+            <input type="text" id="age" name="age" placeholder="Dog ages (in years: 1-15)"
+                onblur="validateNumberRange(this, document.getElementById('age-error'), 'Age', 1, 15);">
+            <span id="age-error" class="error-msg"></span>
         </p>
         <p>
             <label for="weight">Weight (in KGs):</label>

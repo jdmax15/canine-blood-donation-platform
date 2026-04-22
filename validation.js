@@ -67,6 +67,24 @@ function validateBreedName(element, errorSpan, fieldName, minLength, maxLength) 
     }
 }
 
+function validateNumberRange(element, errorSpan, fieldName, min, max) {
+    var value = element.value.trim();
+    if (value.length === 0) {
+        errorSpan.innerHTML = fieldName + " is required.";
+        element.style.border = "1px solid #ff0000";
+    } else if (isNaN(value)) {
+        errorSpan.innerHTML = fieldName + " must be a number only.";
+        element.style.border = "1px solid #ff0000";
+    } else if (value > max || value < min) {
+        errorSpan.innerHTML = fieldName + " must be between " + min + " and " + max + ".";
+        element.style.border = "1px solid #ff0000";
+    } else {
+        errorSpan.innerHTML = "";
+        element.style.border = "1px solid #ccc";
+    }
+
+}
+
 
 
 function validateMobile(element, errorSpan) {
