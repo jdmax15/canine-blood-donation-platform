@@ -22,7 +22,6 @@
 </ul>
 
 
-
     <h1>Dog Donor Registration</h1>
     <h2>Register your dog to donate blood.</h2>
     <p>Please complete all fields below.</p>
@@ -30,13 +29,15 @@
         <p>
             <label for="ownerName">Owner Name:</label>
             <input type="text" id="ownerName" name="ownerName" placeholder="Enter your full name"
-                onblur="validateName(this, document.getElementById('ownerName-error'), 'Owner Name', 2, 50, /^[a-zA-Z ]+$/);">
+                onblur="validateFullName(this, document.getElementById('ownerName-error'), 'Owner Name', 2, 50, /^[a-zA-Z ]+$/);">
             <span id="ownerName-error" class="error-msg"></span>
         </p>
 
         <p>
             <label for="dogName">Dog Name:</label>
-            <input type="text" id="dogName" name="dogName" placeholder="Enter your dog's name">
+            <input type="text" id="dogName" name="dogName" placeholder="Enter your dog's name"
+            onblur="validateName(this, document.getElementById('dogName-error'), 'Dog Name', 1, 30);">
+            <span id="dogName-error" class="error-msg"></span>
         </p>
         <p>
             <label for="breed">Breed:</label>
