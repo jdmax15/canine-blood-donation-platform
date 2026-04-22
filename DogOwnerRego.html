@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="validation.js" defer></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="master.css">
@@ -28,19 +29,26 @@
     <form id="dogOwnerRego" method="post" action="">
         <p>
             <label for="firstName">First Name:</label>
-            <input type="text" id="firstName" name="firstName" placeholder="Enter your first name">
+            <input type="text" id="firstName" name="firstName" placeholder="Enter your first name"
+                onblur="validateName(this, document.getElementById('firstName-error'), 'First Name');">
+            <span id="firstName-error" class="error-msg"></span>
         </p>
         <p>
             <label for="lastName">Last Name:</label>
-            <input type="text" id="lastName" name="lastName" placeholder="Enter your last name">
+            <input type="text" id="lastName" name="lastName" placeholder="Enter your last name"
+                onblur="validateName(this, document.getElementById('lastName-error'), 'Last Name');">
+            <span id="lastName-error" class="error-msg"></span>
         </p>
         <p>
             <label for="mobileNumber">Mobile Number:</label>
-            <input type="number" id="mobileNumber" name="mobileNumber" placeholder="Your dogs breed">
+            <input type="text" id="mobileNumber" name="mobileNumber" placeholder="Enter your mobile number:">
         </p>
         <p>
             <label for="emailAddress">Email:</label>
-            <input type="email" id="emailAddress" placeholder="Enter your email.">
+            <input type="text" id="emailAddress" name="emailAddress" placeholder="Enter your email"
+                onblur="validateEmail(this, document.getElementById('emailAddress-error'));">
+            <span id="emailAddress-error" class="error-msg"></span>
+
         </p>
         <p>
             <label for="homeAddress">Home Address:</label>
