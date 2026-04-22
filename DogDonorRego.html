@@ -25,7 +25,7 @@
     <h1>Dog Donor Registration</h1>
     <h2>Register your dog to donate blood.</h2>
     <p>Please complete all fields below.</p>
-    <form id="dogDonorRego" method="post" action="">
+    <form id="dogDonorRego" method="post" action="" novalidate onsubmit="return validateForm(this);">
         <p>
             <label for="ownerName">Owner Name:</label>
             <input type="text" id="ownerName" name="ownerName" placeholder="Enter your full name"
@@ -67,6 +67,7 @@
                 <input type="radio" id="female" name="gender" value="female">
                 <label for="female">Female</label>
             </span>
+            <span id="gender-error" class="error-msg"></span>
         </p>
 
         <p>
@@ -88,7 +89,9 @@
         </p>
         <p>
             <label for="vaccinationStatus">Vaccination Status:</label>
-            <input type="checkbox" id="vaccinationStatus" name="vaccinationStatus" value="upToDate">
+            <input type="checkbox" id="vaccinationStatus" name="vaccinationStatus" value="upToDate"
+                onclick="validateCheckBox(this, document.getElementById('vacStatus-error'));">
+            <span id="vacStatus-error" class="error-msg"></span>
             I declare my dog is currently up-to-date with required vaccinations.
         </p>
         <br>
@@ -98,8 +101,10 @@
         </p>
   
         <p>
-            <input type="checkbox" id="healthDeclaration" name="healthDeclaration" value="declared">
+            <input type="checkbox" id="healthDeclaration" name="healthDeclaration" value="declared"
+                onclick="validateCheckBox(this, document.getElementById('healthDeclaration-error'));">
             I agree to the above health declaration.
+            <span id="healthDeclaration-error" class="error-msg" style="margin-left: 0;"></span>
         </p>
 
         <p>
@@ -108,6 +113,33 @@
 
 
     </form>
-    
+
+    <script>
+
+    function validateForm(theForm) {
+        validateFullName(theForm.ownerName, document.getElementById('ownerName-error'), 'Owner Name');
+        validateName(theForm.dogName, document.getElementById('dogName-error'), 'Dog Name', 1, 30);
+        validateBreedName(theForm.breed, document.getElementById('breed-error'), 'Breed');
+        validateNumberRange(theForm.age, document.getElementById('age-error'), 'Age', 1, 15);
+        validateNumberRange(theForm.weight, document.getElementById('weight-error'), 'Weight', 1, 100);
+        validateCheckBox(theForm.vaccinationStatus, document.getElementById('vacStatus-error'));
+        validateCheckBox(theForm.healthDeclaration, document.getElementById('healthDeclaration-error'));
+
+        var genderError = document.getElementById('gender-error');
+        if (theForm.gender.value === "") {
+            genderError.innerHTML = "Please select a gender.";
+        } else {
+            genderError.innerHTML = "";
+        }
+
+        var spans = document.querySelectorAll('.error-msg');
+        for (var i = 0; i < spans.length; i++) {
+            if (spans[i].innerHTML !== "") return false;
+        }
+        return true;
+    }
+
+    </script>
+
 </body>
 </html>
