@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="validation.js" defer></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="master.css">
@@ -13,7 +14,7 @@
     <li class="nav-login">
         <form method="post" action="">
             <input type="text" id="username" name="username" placeholder="Username">
-            <input type="password" id="password" name="password" placeholder="Password">
+            <input type="password" id="nav-password" name="password" placeholder="Password">
             <input type="submit" value="Login">
             <input type="button" value="Register" onclick="location.href='DogOwnerRego.html'">
         </form>
@@ -28,8 +29,11 @@
     <form id="dogDonorRego" method="post" action="">
         <p>
             <label for="ownerName">Owner Name:</label>
-            <input type="text" id="ownerName" name="ownerName" placeholder="Enter your full name">
+            <input type="text" id="ownerName" name="ownerName" placeholder="Enter your full name"
+                onblur="validateName(this, document.getElementById('ownerName-error'), 'Owner Name', 2, 50, /^[a-zA-Z ]+$/);">
+            <span id="ownerName-error" class="error-msg"></span>
         </p>
+
         <p>
             <label for="dogName">Dog Name:</label>
             <input type="text" id="dogName" name="dogName" placeholder="Enter your dog's name">
@@ -40,11 +44,11 @@
         </p>
         <p>
             <label for="Age">Age (in years):</label>
-            <input type="number" id="age" name="age" min="0" max="20">
+            <input type="text" id="age" name="age" min="0" max="20">
         </p>
         <p>
             <label for="weight">Weight (in KGs):</label>
-            <input type="number" id="weight" name="weight" min="1" max="50" step="0.1">
+            <input type="text" id="weight" name="weight" min="1" max="50" step="0.1">
         </p>
         <p>
             <label>Gender:</label>

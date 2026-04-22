@@ -13,23 +13,42 @@ function validateEmail(element, errorSpan) {
     }
 }
 
-function validateName(element, errorSpan, fieldName) {
+function validateName(element, errorSpan, fieldName, minLength, maxLength) {
     var value = element.value.trim();
-    var regExp = /^[a-zA-Z]+$/
+    var regExp = /^[a-zA-Z]+ [a-zA-Z]+$/;
     if (value.length === 0) {
         errorSpan.innerHTML = fieldName + " is required.";
         element.style.border = "1px solid #ff0000";
     } else if (!regExp.test(value)) {
-        errorSpan.innerHTML = fieldName + " must contain letters only.";
+        errorSpan.innerHTML = fieldName + " must contain letters only and a first and last name.";
         element.style.border = "1px solid #ff0000";
-    } else if (value.length < 2 || value.length > 50) {
-        errorSpan.innerHTML = fieldName + " must be between 2 and 50 chars.";
+    } else if (value.length < minLength || value.length > maxLength) {
+        errorSpan.innerHTML = fieldName + " must be between " + minLength + " and " + maxLength + " chars.";
         element.style.border = "1px solid #ff0000";
     } else {
         errorSpan.innerHTML = "";
         element.style.border = "1px solid #ccc";
     }
 }
+
+function validateFullName(element, errorSpan, fieldName, minLength, maxLength) {
+    var value = element.value.trim();
+    var regExp = /^[a-zA-Z ]+$/;
+    if (value.length === 0) {
+        errorSpan.innerHTML = fieldName + " is required.";
+        element.style.border = "1px solid #ff0000";
+    } else if (!regExp.test(value)) {
+        errorSpan.innerHTML = fieldName + " must contain letters only.";
+        element.style.border = "1px solid #ff0000";
+    } else if (value.length < minLength || value.length > maxLength) {
+        errorSpan.innerHTML = fieldName + " must be between " + minLength + " and " + maxLength + " chars.";
+        element.style.border = "1px solid #ff0000";
+    } else {
+        errorSpan.innerHTML = "";
+        element.style.border = "1px solid #ccc";
+    }
+}
+
 
 function validateMobile(element, errorSpan) {
     var value = element.value.trim();
