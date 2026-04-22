@@ -239,3 +239,10 @@ ul.sidebar li.sidebar-heading {
     border-radius: 50px;
     margin: 20px 0;
 }
+
+.error-msg {
+    display: block;
+    color: red;
+    font-size: 0.85rem;
+    margin-left: 50%;
+}
