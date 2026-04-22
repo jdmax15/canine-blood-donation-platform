@@ -30,3 +30,19 @@ function validateName(element, errorSpan, fieldName) {
         element.style.border = "1px solid #ccc";
     }
 }
+
+function validateMobile(element, errorSpan) {
+    var value = element.value.trim();
+    var regExp = /^04\d{8}$/
+    if (value.length === 0) {
+        errorSpan.innerHTML = "A Mobile number is required.";
+        element.style.border = "1px solid #ff0000";
+    } else if (!regExp.test(value)) {
+        errorSpan.innerHTML = "Must start with 04 and be 10 digits. (0400467101)";
+        element.style.border = "1px solid #ff0000";
+    } else {
+        errorSpan.innerHTML = "";
+        element.style.border = "1px solid #ccc";
+    }
+}
+

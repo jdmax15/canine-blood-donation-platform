@@ -41,7 +41,9 @@
         </p>
         <p>
             <label for="mobileNumber">Mobile Number:</label>
-            <input type="text" id="mobileNumber" name="mobileNumber" placeholder="Enter your mobile number:">
+            <input type="text" id="mobileNumber" name="mobileNumber" placeholder="Enter your mobile number: eg. 0400467101"
+                onblur="validateMobile(this, document.getElementById('mobileNumber-error'))">
+                <span id="mobileNumber-error" class="error-msg"></span>
         </p>
         <p>
             <label for="emailAddress">Email:</label>
