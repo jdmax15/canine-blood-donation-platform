@@ -46,3 +46,17 @@ function validateMobile(element, errorSpan) {
     }
 }
 
+function validateAddress(element, errorSpan) {
+    var value = element.value.trim();
+    var regExp = /\b\d{4}$/
+    if (value.length === 0) {
+        errorSpan.innerHTML = "An address is required.";
+        element.style.border = "1px solid #ff0000";
+    } else if (!regExp.test(value)) {
+        errorSpan.innerHTML = "Must end with a 4 digit postcode.";
+        element.style.border = "1px solid #ff0000";
+    } else {
+        errorSpan.innerHTML = "";
+        element.style.border = "1px solid #ccc";
+    }
+}

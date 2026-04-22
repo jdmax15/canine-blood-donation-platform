@@ -54,7 +54,9 @@
         </p>
         <p>
             <label for="homeAddress">Home Address:</label>
-            <input type="text" id="homeAddress" placeholder="Street, suburb, state, postcode.">
+            <input type="text" id="homeAddress" placeholder="Street, suburb, state, postcode (required)."
+                onblur="validateAddress(this, document.getElementById('homeAddress-error'));">
+                <span id="homeAddress-error" class="error-msg"></span>
         </p>
         <p>
             <label for="password">Password:</label>
