@@ -75,16 +75,16 @@ function validatePassword(element, errorSpan) {
         element.style.border = "1px solid #ff0000";
     } 
     else if (!uppercaseRegExp.test(value)) {
-        errorSpan.innerHTML = "Password must contain atleast 1 uppercase letter.";
+        errorSpan.innerHTML = "Password must contain at least 1 uppercase letter.";
         element.style.border = "1px solid #ff0000";
     } else if (!lowercaseRegExp.test(value)) {
-        errorSpan.innerHTML = "Password must contain atleast 1 lowercase letter.";
+        errorSpan.innerHTML = "Password must contain at least 1 lowercase letter.";
         element.style.border = "1px solid #ff0000";   
     } else if (!numberRegExp.test(value)) {
-        errorSpan.innerHTML = "Password must contain atleast 1 number.";
+        errorSpan.innerHTML = "Password must contain at least 1 number.";
         element.style.border = "1px solid #ff0000";
     } else if (!specCharRegExp.test(value)) {
-        errorSpan.innerHTML = "Password must contain atleast 1 special character.";
+        errorSpan.innerHTML = "Password must contain at least 1 special character.";
         element.style.border = "1px solid #ff0000";   
     } else {
         errorSpan.innerHTML = "";
