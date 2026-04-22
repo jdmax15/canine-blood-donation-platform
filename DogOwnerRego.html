@@ -14,7 +14,7 @@
     <li class="nav-login">
         <form method="post" action="">
             <input type="text" id="username" name="username" placeholder="Username">
-            <input type="password" id="password" name="password" placeholder="Password">
+            <input type="password" id="nav-password" name="password" placeholder="Password">
             <input type="submit" value="Login">
             <input type="button" value="Register" onclick="location.href='DogOwnerRego.html'">
         </form>
@@ -60,13 +60,15 @@
         </p>
         <p>
             <label for="password">Password:</label>
-            <input type="password" id="password" name="password1" placeholder="Enter a password (8 char long, + atleast 1 of each char: uppercase, lowercase, number, special char)."
-                onblur="validatePassword(this, document.getElementById('password1-error'));">
-            <span id="password1-error" class="error-msg"></span>
+            <input type="password" id="password" name="password" placeholder="Enter a password (8 char long, + atleast 1 of each char: uppercase, lowercase, number, special char)."
+                onblur="validatePassword(this, document.getElementById('password-error'));">
+            <span id="password-error" class="error-msg"></span>
         </p>
         <p>
             <label for="confirmPassword">Confirm Password:</label>
-            <input type="password" id="confirmPassword" placeholder="Confirm password.">
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password."
+                onblur="validateConfirmPassword(this, document.getElementById('confirmPassword-error'));">
+            <span id="confirmPassword-error" class="error-msg"></span>
         </p>
 
         <p>

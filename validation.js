@@ -91,3 +91,19 @@ function validatePassword(element, errorSpan) {
         element.style.border = "1px solid #ccc";
     }
 }
+
+function validateConfirmPassword(element, errorSpan) {
+    var passwordValue = document.getElementById('password').value;
+    var confirmPasswordValue = element.value;
+    if (confirmPasswordValue.length === 0) {
+        errorSpan.innerHTML = "Please confirm password from above.";
+        element.style.border = "1px solid #ff0000";   
+    }
+    else if (passwordValue !== confirmPasswordValue) {
+        errorSpan.innerHTML = "Passwords must match.";
+        element.style.border = "1px solid #ff0000";   
+    } else {
+        errorSpan.innerHTML = "";
+        element.style.border = "1px solid #ccc";
+    }
+}
