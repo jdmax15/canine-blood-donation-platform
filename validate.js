@@ -114,22 +114,3 @@ function validateCheckBox(element, errorSpan) {
     }        
     
 }
-
-function validateEligibilityAssessment() {
-    validateDogSelector(document.getElementById('dog'), document.getElementById('dog-error'));
-    validateStatusSelector(document.getElementById('eligibilityStatus'), document.getElementById('eligibilityStatus-error'));
-    validateIneligibleReason(document.getElementById('ineligibleReason'), document.getElementById('ineligibleReason-error'));
-    validateAssessmentDate(document.getElementById('assessmentDate'), document.getElementById('assessmentDate-error'));
-    validateNextEligibleDate(document.getElementById('nextEligibleDate'), document.getElementById('nextEligibleDate-error'));
-    validateStaffName(document.getElementById('staffName'), document.getElementById('staffName-error'));
-    validateCheckBox(document.getElementById('eligibilityConfirmation'), document.getElementById('eligibilityConfirmation-error'));
-    
-
-    var spans = document.querySelectorAll('.error-msg');
-    for (var i = 0; i < spans.length; i++) {
-        if (spans[i].innerHTML !== "") {
-            return false;
-        }
-    }
-    return true;
-}
