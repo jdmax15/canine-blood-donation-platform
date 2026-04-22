@@ -60,3 +60,34 @@ function validateAddress(element, errorSpan) {
         element.style.border = "1px solid #ccc";
     }
 }
+
+function validatePassword(element, errorSpan) {
+    var value = element.value;
+    var uppercaseRegExp = /[A-Z]/
+    var lowercaseRegExp = /[a-z]/
+    var numberRegExp = /[0-9]/
+    var specCharRegExp = /[^a-zA-Z0-9]/
+    if (value.length === 0) {
+        errorSpan.innerHTML = "A password is required.";
+        element.style.border = "1px solid #ff0000";
+    } else if (value.length < 8) {
+        errorSpan.innerHTML = "Password must be at least 8 characters long.";
+        element.style.border = "1px solid #ff0000";
+    } 
+    else if (!uppercaseRegExp.test(value)) {
+        errorSpan.innerHTML = "Password must contain atleast 1 uppercase letter.";
+        element.style.border = "1px solid #ff0000";
+    } else if (!lowercaseRegExp.test(value)) {
+        errorSpan.innerHTML = "Password must contain atleast 1 lowercase letter.";
+        element.style.border = "1px solid #ff0000";   
+    } else if (!numberRegExp.test(value)) {
+        errorSpan.innerHTML = "Password must contain atleast 1 number.";
+        element.style.border = "1px solid #ff0000";
+    } else if (!specCharRegExp.test(value)) {
+        errorSpan.innerHTML = "Password must contain atleast 1 special character.";
+        element.style.border = "1px solid #ff0000";   
+    } else {
+        errorSpan.innerHTML = "";
+        element.style.border = "1px solid #ccc";
+    }
+}

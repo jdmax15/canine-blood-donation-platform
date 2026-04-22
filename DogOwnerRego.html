@@ -54,13 +54,15 @@
         </p>
         <p>
             <label for="homeAddress">Home Address:</label>
-            <input type="text" id="homeAddress" placeholder="Street, suburb, state, postcode (required)."
+            <input type="text" id="homeAddress" name="homeAddress" placeholder="Street, suburb, state, postcode (required)."
                 onblur="validateAddress(this, document.getElementById('homeAddress-error'));">
                 <span id="homeAddress-error" class="error-msg"></span>
         </p>
         <p>
             <label for="password">Password:</label>
-            <input type="password" id="password" placeholder="Enter a password (min 8 char).">
+            <input type="password" id="password" name="password1" placeholder="Enter a password (8 char long, + atleast 1 of each char: uppercase, lowercase, number, special char)."
+                onblur="validatePassword(this, document.getElementById('password1-error'));">
+            <span id="password1-error" class="error-msg"></span>
         </p>
         <p>
             <label for="confirmPassword">Confirm Password:</label>
