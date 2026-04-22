@@ -19,54 +19,88 @@
     </li>
 </ul>
 
+<header>
+    <h1>Record Blood Donation</h1>
+    <h2>Record the outcome of a completed blood donation.</h2>
+    <nav>
+        <a href="index.html">Back</a>
+    </nav>
+</header>
 
+<main>
+    <!-- Added onsubmit here -->
+    <form action="#" method="post" onsubmit="return validateRecordDonation()">
 
-    <header>
-        <h1>Record Blood Donation</h1>
-        <h2>Record the outcome of a completed blood donation.</h2>
-        <nav>
-            <a href="index.html">Back</a>
-        </nav>
-    </header>
+        <label for="dog">Selected Dog:</label>
+        <select id="dog" name="dog" required>
+            <option value="">-- Select Dog --</option>
+            <option value="dog1">Buddy</option>
+            <option value="dog2">Max</option>
+            <option value="dog3">Bella</option>
+        </select>
+        <br><br>
 
-    <main>
-        <form action="#" method="post">
+        <label for="donationDate">Donation Date:</label>
+        <input type="date" id="donationDate" name="donationDate" required>
+        <br><br>
 
-            
-            <label for="dog">Selected Dog:</label>
-            <select id="dog" name="dog" required>
-                <option value="">-- Select Dog --</option>
-                <option value="dog1">Buddy</option>
-                <option value="dog2">Max</option>
-                <option value="dog3">Bella</option>
-            </select>
-            <br><br>
+        <label for="clinic">Receiving Clinic:</label>
+        <input type="text" id="clinic" name="clinic" placeholder="Enter clinic name" required>
+        <br><br>
 
-            <label for="donationDate">Donation Date:</label>
-            <input type="date" id="donationDate" name="donationDate" required>
-            <br><br>
+        <label for="volume">Volume Donated (ml):</label>
+        <input type="number" id="volume" name="volume" min="0" step="1" required>
+        <br><br>
 
-            <label for="clinic">Receiving Clinic:</label>
-            <input type="text" id="clinic" name="clinic" placeholder="Enter clinic name" required>
-            <br><br>
+        <label for="notes">Post-Donation Notes / Complications:</label>
+        <textarea id="notes" name="notes" rows="4" placeholder="Enter any notes or complications"></textarea>
+        <br><br>
 
-            <label for="volume">Volume Donated (ml):</label>
-            <input type="number" id="volume" name="volume" min="0" step="1" required>
-            <br><br>
+        <label for="recoveryDate">Recovery Period End Date:</label>
+        <input type="date" id="recoveryDate" name="recoveryDate" required>
+        <br><br>
 
-            <label for="notes">Post-Donation Notes / Complications:</label>
-            <textarea id="notes" name="notes" rows="4" placeholder="Enter any notes or complications"></textarea>
-            <br><br>
+        <button type="submit">Record Donation</button>
+        <button type="reset">Clear</button>
 
-            <label for="recoveryDate">Recovery Period End Date:</label>
-            <input type="date" id="recoveryDate" name="recoveryDate" required>
-            <br><br>
+    </form>
+</main>
 
-            <button type="submit">Record Donation</button>
-            <button type="reset">Clear</button>
+<script>
+function validateRecordDonation() {
+    let dog = document.getElementById("dog").value;
+    let donationDate = document.getElementById("donationDate").value;
+    let clinic = document.getElementById("clinic").value;
+    let volume = document.getElementById("volume").value;
+    let recoveryDate = document.getElementById("recoveryDate").value;
 
-        </form>
-    </main>
+    if (!dog || !donationDate || !clinic || !volume || !recoveryDate) {
+        alert("All required fields must be filled.");
+        return false;
+    }
+
+    let today = new Date();
+    let donation = new Date(donationDate);
+    let recovery = new Date(recoveryDate);
+
+    if (donation > today) {
+        alert("Donation date cannot be in the future.");
+        return false;
+    }
+
+    if (volume < 50 || volume > 500) {
+        alert("Volume must be between 50 and 500 ml.");
+        return false;
+    }
+
+    if (recovery <= donation) {
+        alert("Recovery date must be after the donation date.");
+        return false;
+    }
+
+    return true;
+}
+</script>
 
 </body>
 </html>
