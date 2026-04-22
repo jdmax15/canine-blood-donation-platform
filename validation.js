@@ -1,8 +1,12 @@
-function validateEligibilityTest() {
-    const dog = document.forms["viewEligibility"]["dog"];
+function validateDogSelector(element, errorSpan) {
+    var value = element.value;
 
-    if (dog == "") {
-        alert("Please select a dog");
-        return false;
+    if (value === "") {
+        errorSpan.innerHTML = "You have not selected a dog.";
+        element.style.border = "1px solid #ff0000";
+    }
+    else {
+        errorSpan.innerHTML = "";
+        element.style.border = "1px solid #ccc";
     }
 }
