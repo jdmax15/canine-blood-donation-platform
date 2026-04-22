@@ -29,7 +29,7 @@
         <p>
             <label for="ownerName">Owner Name:</label>
             <input type="text" id="ownerName" name="ownerName" placeholder="Enter your full name"
-                onblur="validateFullName(this, document.getElementById('ownerName-error'), 'Owner Name', 2, 50, /^[a-zA-Z ]+$/);">
+                onblur="validateFullName(this, document.getElementById('ownerName-error'), 'Owner Name', 2, 50);">
             <span id="ownerName-error" class="error-msg"></span>
         </p>
 
@@ -41,7 +41,9 @@
         </p>
         <p>
             <label for="breed">Breed:</label>
-            <input type="text" id="breed" name="breed" placeholder="Your dogs breed">
+            <input type="text" id="breed" name="breed" placeholder="Your dogs breed"
+                onblur="validateBreedName(this, document.getElementById('breed-error'), 'Breed', 2, 50);">
+            <span id="breed-error" class="error-msg"></span>
         </p>
         <p>
             <label for="Age">Age (in years):</label>
