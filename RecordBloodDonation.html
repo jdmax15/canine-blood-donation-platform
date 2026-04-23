@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="validation.js" defer></script>
     <meta charset="UTF-8">
     <title>Record Blood Donation</title>
     <link rel="stylesheet" href="master.css">
@@ -12,7 +13,7 @@
     <li class="nav-login">
         <form method="post" action="">
             <input type="text" id="username" name="username" placeholder="Username">
-            <input type="password" id="password" name="password" placeholder="Password">
+            <input type="password" id="nav-password" name="password" placeholder="Password">
             <input type="submit" value="Login">
             <input type="button" value="Register" onclick="location.href='DogOwnerRego.html'">
         </form>
@@ -28,41 +29,44 @@
 </header>
 
 <main>
-    <!-- Added onsubmit here -->
-    <form action="#" method="post" onsubmit="return validateRecordDonation()">
-
-        <label for="dog">Selected Dog:</label>
-        <select id="dog" name="dog" required>
-            <option value="">-- Select Dog --</option>
-            <option value="dog1">Buddy</option>
-            <option value="dog2">Max</option>
-            <option value="dog3">Bella</option>
-        </select>
-        <br><br>
-
-        <label for="donationDate">Donation Date:</label>
-        <input type="date" id="donationDate" name="donationDate" required>
-        <br><br>
-
-        <label for="clinic">Receiving Clinic:</label>
-        <input type="text" id="clinic" name="clinic" placeholder="Enter clinic name" required>
-        <br><br>
-
-        <label for="volume">Volume Donated (ml):</label>
-        <input type="number" id="volume" name="volume" min="0" step="1" required>
-        <br><br>
-
-        <label for="notes">Post-Donation Notes / Complications:</label>
-        <textarea id="notes" name="notes" rows="4" placeholder="Enter any notes or complications"></textarea>
-        <br><br>
-
-        <label for="recoveryDate">Recovery Period End Date:</label>
-        <input type="date" id="recoveryDate" name="recoveryDate" required>
-        <br><br>
-
-        <button type="submit">Record Donation</button>
-        <button type="reset">Clear</button>
-
+    <form action="#" method="post" novalidate onsubmit="return validateForm(this);">
+        <p>
+            <label for="dog">Selected Dog:</label>
+            <select id="dog" name="dog"
+            onchange="validateDogSelector(this, document.getElementById('dog-error'));">
+                <option value="">-- Select Dog --</option>
+                <option value="dog1">Buddy</option>
+                <option value="dog2">Max</option>
+                <option value="dog3">Bella</option>
+            </select>
+            <span id="dog-error" class="error-msg"></span>
+        </p>
+        <p>
+            <label for="donationDate">Donation Date:</label>
+            <input type="date" id="donationDate" name="donationDate"
+            onblur="validateAssessmentDate(this, getElementById('donationDate-id'));">
+            <span id="donationDate-id" class="error-msg"></span>
+        </p>
+        <p>
+            <label for="clinic">Receiving Clinic:</label>
+            <input type="text" id="clinic" name="clinic" placeholder="Enter clinic name">
+        </p>
+        <p>
+            <label for="volume">Volume Donated (ml):</label>
+            <input type="text" id="volume" name="volume" placeholder="50-500 ml">
+        </p>
+        <p>
+            <label for="notes">Post-Donation Notes / Complications:</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Enter any notes or complications"></textarea>
+        </p>
+        <p>
+            <label for="recoveryDate">Recovery Period End Date:</label>
+            <input type="date" id="recoveryDate" name="recoveryDate">
+        </p>
+        <p>
+            <button type="submit">Record Donation</button>
+            <button type="reset">Clear</button>
+        </p>
     </form>
 </main>
 
