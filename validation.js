@@ -279,3 +279,25 @@ function validateCheckBox(element, errorSpan) {
     }        
     
 }
+
+function validateRecoveryDate(element, errorSpan) {
+    var value = element.value;
+    var donationDate = document.getElementById("donationDate").value;
+
+    if (value === "") {
+        errorSpan.innerHTML = "Recovery date is required.";
+        element.style.border = "1px solid #ff0000";
+    }
+    else if (new Date(value) <= new Date()) {
+        errorSpan.innerHTML = "Recovery date must be in the future.";
+        element.style.border = "1px solid #ff0000";
+    }
+    else if (donationDate && new Date(value) <= new Date(donationDate)) {
+        errorSpan.innerHTML = "Recovery date must be after donation date.";
+        element.style.border = "1px solid #ff0000";
+    }
+    else {
+        errorSpan.innerHTML = "";
+        element.style.border = "1px solid #ccc";
+    }
+}

@@ -30,6 +30,8 @@
 
 <main>
     <form action="#" method="post" novalidate onsubmit="return validateForm(this);">
+
+        <!-- Dog -->
         <p>
             <label for="dog">Selected Dog:</label>
             <select id="dog" name="dog"
@@ -41,70 +43,52 @@
             </select>
             <span id="dog-error" class="error-msg"></span>
         </p>
+
+        <!-- Donation Date -->
         <p>
             <label for="donationDate">Donation Date:</label>
             <input type="date" id="donationDate" name="donationDate"
-            onblur="validateAssessmentDate(this, getElementById('donationDate-id'));">
-            <span id="donationDate-id" class="error-msg"></span>
+            onblur="validateAssessmentDate(this, document.getElementById('donationDate-error'));">
+            <span id="donationDate-error" class="error-msg"></span>
         </p>
+
+        <!-- Clinic -->
         <p>
             <label for="clinic">Receiving Clinic:</label>
-            <input type="text" id="clinic" name="clinic" placeholder="Enter clinic name">
+            <input type="text" id="clinic" name="clinic"
+            onblur="validateFullName(this, document.getElementById('clinic-error'), 'Clinic Name', 2, 50);">
+            <span id="clinic-error" class="error-msg"></span>
         </p>
+
+        <!-- Volume -->
         <p>
             <label for="volume">Volume Donated (ml):</label>
-            <input type="text" id="volume" name="volume" placeholder="50-500 ml">
+            <input type="text" id="volume" name="volume"
+            onblur="validateNumberRange(this, document.getElementById('volume-error'), 'Volume', 50, 500);">
+            <span id="volume-error" class="error-msg"></span>
         </p>
+
+        <!-- Notes -->
         <p>
             <label for="notes">Post-Donation Notes / Complications:</label>
-            <textarea id="notes" name="notes" rows="4" placeholder="Enter any notes or complications"></textarea>
+            <textarea id="notes" name="notes" rows="4"></textarea>
         </p>
+
+        <!-- Recovery Date -->
         <p>
             <label for="recoveryDate">Recovery Period End Date:</label>
-            <input type="date" id="recoveryDate" name="recoveryDate">
+            <input type="date" id="recoveryDate" name="recoveryDate"
+            onblur="validateRecoveryDate(this, document.getElementById('recovery-error'));">
+            <span id="recovery-error" class="error-msg"></span>
         </p>
+
         <p>
             <button type="submit">Record Donation</button>
             <button type="reset">Clear</button>
         </p>
+
     </form>
 </main>
-
-<script>
-function validateRecordDonation() {
-    let dog = document.getElementById("dog").value;
-    let donationDate = document.getElementById("donationDate").value;
-    let clinic = document.getElementById("clinic").value;
-    let volume = document.getElementById("volume").value;
-    let recoveryDate = document.getElementById("recoveryDate").value;
-
-    if (!dog || !donationDate || !clinic || !volume || !recoveryDate) {
-        alert("All required fields must be filled.");
-        return false;
-    }
-
-    let today = new Date();
-    let donation = new Date(donationDate);
-    let recovery = new Date(recoveryDate);
-
-    if (donation > today) {
-        alert("Donation date cannot be in the future.");
-        return false;
-    }
-
-    if (volume < 50 || volume > 500) {
-        alert("Volume must be between 50 and 500 ml.");
-        return false;
-    }
-
-    if (recovery <= donation) {
-        alert("Recovery date must be after the donation date.");
-        return false;
-    }
-
-    return true;
-}
-</script>
 
 </body>
 </html>
