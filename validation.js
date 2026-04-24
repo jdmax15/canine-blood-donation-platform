@@ -165,9 +165,14 @@ function validateConfirmPassword(element, errorSpan) {
 
 function validateDogSelector(element, errorSpan) {
     var value = element.value;
+    var dogNames = Object.keys(dogData);
 
     if (value === "") {
         errorSpan.innerHTML = "You have not selected a dog.";
+        element.style.border = "1px solid #ff0000";
+    }
+    else if (!dogNames.includes(value)) {
+        errorSpan.innerHTML = "Please select a dog from the list.";
         element.style.border = "1px solid #ff0000";
     }
     else {
