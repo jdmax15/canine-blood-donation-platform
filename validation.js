@@ -170,14 +170,27 @@ function validateDogSelector(element, errorSpan) {
         errorSpan.innerHTML = "You have not selected a dog.";
         element.style.border = "1px solid #ff0000";
     }
-    else if (typeof dogData !== "undefined" && Object.keys(dogData).includes(value)) {
+    else {
+        errorSpan.innerHTML = "";
+        element.style.border = "1px solid #ccc";
+    }
+}
+
+function validateDogSearch(element, errorSpan) {
+    var value = element.value;
+
+    if (value === "") {
+        errorSpan.innerHTML = "You have not selected a dog.";
+        element.style.border = "1px solid #ff0000";
+    }
+    else if (!Object.keys(dogData).includes(value)) {
         errorSpan.innerHTML = "Please select a dog from the list.";
         element.style.border = "1px solid #ff0000";
     }
     else {
         errorSpan.innerHTML = "";
         element.style.border = "1px solid #ccc";
-    }
+    }  
 }
 
 function validateStatusSelector(element, errorSpan) {

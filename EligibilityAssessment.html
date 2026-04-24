@@ -81,7 +81,7 @@
 
         <p>
             <input type="checkbox" name="eligibilityConfirmation" id="eligibilityConfirmation" onblur="validateCheckBox(this, document.getElementById('eligibilityConfirmation-error'))">
-            <span id="eligibilityConfirmation-error" class="error-msg"></span>
+            <span id="eligibilityConfirmation-error" class="error-msg" style="margin-left: 0px;"></span>
         </p>
 
         <p>
@@ -93,7 +93,7 @@
     <script>
         
         function validateEligibilityAssessment() {
-        validateDogSelector(document.getElementById('dog'), document.getElementById('dog-error'));
+        validateDogSearch(document.getElementById('dog'), document.getElementById('dog-error'));
         validateStatusSelector(document.getElementById('eligibilityStatus'), document.getElementById('eligibilityStatus-error'));
         validateIneligibleReason(document.getElementById('ineligibleReason'), document.getElementById('ineligibleReason-error'));
         validateAssessmentDate(document.getElementById('assessmentDate'), document.getElementById('assessmentDate-error'));
