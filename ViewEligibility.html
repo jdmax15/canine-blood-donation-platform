@@ -12,7 +12,7 @@
 <ul class="site-nav">
     <li><a href="index.html">Home</a></li>
     <li class="nav-login">
-        <form method="post" action="">
+        <form method="post" action="" >
             <input type="text" id="username" name="username" placeholder="Username">
             <input type="password" id="password" name="password" placeholder="Password">
             <input type="submit" value="Login">
@@ -28,7 +28,7 @@
 
     <form id="viewEligibility" onsubmit="return validateEligibilityTest()" method="post" action="">
         <p>
-            <label for="dog">Type and Select A Dog:</label>
+            <label for="dog">Enter Dog Name:</label>
             <input type="text" id="dog" name="dog" list="dog-list" onblur="validateDogSelector(this, document.getElementById('dog-error'))">
             <datalist id="dog-list"> 
                 <option value="Dog 1">Dog 1</option>
@@ -159,7 +159,7 @@
         }
 
         function validateEligibilityTest() {
-            validateDogSelector(document.getElementById('dog'), document.getElementById('dog-error'));
+            validateDogSearch(document.getElementById('dog'), document.getElementById('dog-error'));
 
 
             var spans = document.querySelectorAll('.error-msg');
