@@ -29,13 +29,13 @@
     <form id="eligibilityAssessment" novalidate onsubmit="return validateEligibilityAssessment()" method="post" action="">
 
         <p>
-            <label for="dog">Select Dog:</label>
-            <select id="dog" name="dog" onblur="validateDogSelector(this, document.getElementById('dog-error'))">
-                <option value="" selected disabled>** Choose Dog **</option>
-                <option value="Dog1">Dog 1</option>
-                <option value="Dog2">Dog 2</option>
-                <option value="Dog3">Dog 3</option>
-            </select>
+            <label for="dog">Enter Dog Name:</label>
+            <input type="text" name="dog" id="dog" list="dog-list" placeholder="Start Typing..." onblur="validateDogSelector(this, document.getElementById('dog-error'))">
+            <datalist id="dog-list">
+                <option value="Dog 1">Dog 1</option>
+                <option value="Dog 2">Dog 2</option>
+                <option value="Dog 3">Dog 3</option>
+            </datalist>
             <span id="dog-error" class="error-msg"></span>
         </p>
 
