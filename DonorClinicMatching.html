@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <script src="validation.js" defer></script>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="master.css">
@@ -23,7 +24,7 @@
     <h1>Donor to Clinic Matching Form</h1>
     <h2>Match suitable donor for clinic.</h2>
 
-    <form id ="donorclinicMatching" method="post" action="">
+    <form id ="donorclinicMatching" method="post" action="" novalidate onsubmit = "return valdiateDonorClinic(this);">
         <p>
             <label for="selectdonationRequest">Select Donation Request:</label>
             <select name="selectdonationRequest" id="selectdonationRequest">
@@ -40,9 +41,8 @@
                 <option value="dog3">Dog 3</option> 
             </select>
         </p>
-    </form>
 
-    <div class="eligibility-confirmation">
+        <div class="eligibility-confirmation">
         <h3>Selected Dog: Dog 3</h3>
         <p>
             Confirmed Eligibility Status:
@@ -52,8 +52,37 @@
             Notes: This dog has not cleared recovery period.
         </p>
 
-    </div>
+        </div>
 
+        <p>
+            <label for="DonorClinicConfirmation">Confirmation:</label><br>
+            I declare that all the information in this form is correct
+        </p>
+
+        <p>
+            <input type="checkbox" name="DonorClinicConfirmation" id="DonorClinicConfirmation" onblur="validateCheckBox(this, document.getElementById('DonorClinicConfirmation-error'))">
+            <span id="DonorClinicConfirmation-error" class="error-msg" style="margin-left: 0px;"></span>
+        </p>
+
+        <p>
+            <input type="submit" value="Submit">
+        </p>
+
+    </form>
+    <script>
+
+        function valdiateDonorClinicMatching(valdiateDonorClinic){
+        
+        var spans = document.querySelectorAll('.error-msg');
+        for (var i = 0; i < spans.length; i++) {
+            if (spans[i].innerHTML !== "") {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    </script>
 
     </body>
 </html>
