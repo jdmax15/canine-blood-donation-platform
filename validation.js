@@ -176,6 +176,19 @@ function validateDogSelector(element, errorSpan) {
     }
 }
 
+function validateDogBloodType(element, errorSpan) {
+    var value = element.value;
+
+    if (value === "") {
+        errorSpan.innerHTML = "You have not selected a blood type.";
+        element.style.border = "1px solid #ff0000";
+    }
+    else {
+        errorSpan.innerHTML = "";
+        element.style.border = "1px solid #ccc";
+    }
+}
+
 function validateStatusSelector(element, errorSpan) {
     var value = element.value;
 
@@ -206,7 +219,7 @@ function validateIneligibleReason(element, errorSpan) {
 
 function validateAssessmentDate(element, errorSpan) {
     var value = element.value;
-   
+
     if (value === "") {
         errorSpan.innerHTML = "Please enter the assessment date.";
         element.style.border = "1px solid #ff0000";
@@ -278,4 +291,19 @@ function validateCheckBox(element, errorSpan) {
         element.style.border = "";
     }        
     
+}
+
+function validateAdditionalNotes(element, errorSpan){
+    var value = element.value;
+
+    if (value > 500) { 
+        errorSpan.innerHTML = "Additional notes must contain less than 500 characters.";
+        element.style.border = "1px solid #ff0000";
+    }
+
+    else {
+        errorSpan.innerHTML = "";
+        element.style.border = "";
+    }
+
 }

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <script src="validation.js" defer></script>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="master.css">
@@ -23,20 +24,23 @@
     <h1>Blood Donation Request Form</h1>
     <h2>Register a request for a blood donation.</h2>
 
-    <form id ="bloodDonationRequest" method="post" action="">
+    <form id ="bloodDonationRequest" method="post" action="" novalidate onsubmit = "return valdiateForm(this);">
         <p>
-            <label for="requestingClinic">Name of Requesting Clinic:</label>
+            <label for="requestingClinic">Select Requesting Clinic:</label>
             <input type="text" name="requestingClinic" id="requestingClinic">
         </p>
         
         <p>
-            <label for="clinicDetails">Clinic's Contact Details:</label>
-            <input type="text" name="clinicDetails" id="clinicDetails">
+            <label for="clinicDetails">Clinic's Phone Number:</label>
+            <input type="text" name="clinicDetails" id="clinicDetails" placeholder="Enter your mobile number: eg. 0400467101"
+            onblur="validateMobile(this, document.getElementById('clinicDetails'))">
+            <span id="clinicDetails-error" class="error-msg"></span>
         </p>
 
         <p>
             <label for="bloodType">Select Blood Type</label>
-                <select id="bloodType" name="bloodType">
+                <select id="bloodType" name="bloodType" onblur="validateDogBloodType(this, document.getElementById('bloodType'))">
+                <span id="bloodType-error" class="error-msg"></span>
                     <option value="">** Select Blood Type **</option>
                     <option value="dea1">DEA 1</option>
                     <option value="dea3">DEA 3</option>
@@ -53,12 +57,15 @@
 
         <p>
             <label for="quantityRequired">Quantity Required (in millitres):</label>
-            <input type="number" name="quantityRequired" id="quantityRequired">
+            <input type="number" name="quantityRequired" id="quantityRequired" 
+            onblur="validateNumberRange(this, document.getElementById('quantityRequired'), 1, 10)">
+            <span id="quantityRequired-error" class="error-msg"></span>
         </p>
 
         <p>
             <label for="urgencyLevel">Select Urgency Level:</label>
-            <select name="urgencyLevel" id="urgencyLevel">
+            <select name="urgencyLevel" id="urgencyLevel" onblur="validateStatusSelector(this, document.getElementById('urgencyLevel'))">
+            <span id="urgencyLevel-error" class="error-msg"></span>
                 <option value="">** Select Urgency Level ** </option>
                 <option value="routine">Routine</option>
                 <option value="emergency">Emergency</option>
@@ -67,12 +74,16 @@
 
         <p>
             <label for="requiredDate">Required Date:</label>
-            <input type="date" name="requiredDate" id="requiredDate">
+            <input type="date" name="requiredDate" id="requiredDate" 
+            onblur="validateAssessmentDate(this, document.getElementById('requiredDate'))">
+            <span id="requiredDate-error" class="error-msg"></span>
         </p>
 
         <p> 
             <label for="additionalClinicalNotes">Additional Clinical Notes (if applicable):</label>
-            <input type="text" name="additionalClinicalNotes" id="additionalClinicalNotes">
+            <input type="text" name="additionalClinicalNotes" id="additionalClinicalNotes" 
+            onblur="validateAdditionalNotes(this, document.getElementById('additionalClinicalNotes', 0, 500))">
+            <span id="additionalClinicalNotes-error" class="error-msg"></span>
         </p>
 
 
