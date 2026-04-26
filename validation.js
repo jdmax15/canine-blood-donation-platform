@@ -162,7 +162,6 @@ function validateConfirmPassword(element, errorSpan) {
     }
 }
 
-
 function validateDogSelector(element, errorSpan) {
     var value = element.value;
 
@@ -181,6 +180,19 @@ function validateDogBloodType(element, errorSpan) {
 
     if (value === "") {
         errorSpan.innerHTML = "You have not selected a blood type.";
+        element.style.border = "1px solid #ff0000";
+    }
+    else {
+        errorSpan.innerHTML = "";
+        element.style.border = "1px solid #ccc";
+    }
+}
+
+function validateClinicSelector(element, errorSpan) {
+    var value = element.value;
+
+    if (value === "") {
+        errorSpan.innerHTML = "You have not selected a registered clinic.";
         element.style.border = "1px solid #ff0000";
     }
     else {
