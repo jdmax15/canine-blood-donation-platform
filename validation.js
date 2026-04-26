@@ -213,6 +213,19 @@ function validateDogBloodType(element, errorSpan) {
     }
 }  
 
+function validateDonationRequest(element, errorSpan) {
+    var value = element.value;
+
+    if (value === "") {
+        errorSpan.innerHTML = "You have not selected a donation request.";
+        element.style.border = "1px solid #ff0000";
+    }
+    else {
+        errorSpan.innerHTML = "";
+        element.style.border = "1px solid #ccc";
+    }
+}  
+
 function validateStatusSelector(element, errorSpan) {
     var value = element.value;
 

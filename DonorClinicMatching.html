@@ -27,11 +27,12 @@
     <form id ="donorclinicMatching" method="post" action="" novalidate onsubmit = "return valdiateDonorClinic(this);">
         <p>
             <label for="selectdonationRequest">Select Donation Request:</label>
-            <select name="selectdonationRequest" id="selectdonationRequest">
+            <select name="selectdonationRequest" id="selectdonationRequest" onblur="validateDonationRequest(this, document.getElementById('selectdonationRequest-error'))">
                 <option value="">** Select Donation Request **</option>
                 <option value="">Donation Request 1</option>
                 <option value="">Donation Request 2</option> 
                 <option value="">Donation Request 3</option> 
+                <span id="selectdonationRequest-error" class="error-msg"></span>
             </select>
         </p>
 
@@ -48,8 +49,12 @@
             Confirmed Eligibility Status:
             <span class="status-perm">Ineligible</span>
         </p>
-        <p>
-            Notes: This dog has not cleared recovery period.
+
+        <p> 
+            <label for="additionalNotes">Additional Clinical Notes (if applicable):</label>
+            <input type="text" name="additionalNotes" id="additionalNotes" 
+            onblur="validateAdditionalNotes(this, document.getElementById('additionalNotes-error', 0, 500))">
+            <span id="additionalNotes-error" class="error-msg"></span>
         </p>
 
         </div>
