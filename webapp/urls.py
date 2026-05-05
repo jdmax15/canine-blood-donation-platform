@@ -1,0 +1,13 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.index, name='index'),
+    path('dog-owner-rego/', views.dog_owner_rego, name='dog_owner_rego'),
+    path('dog-donor-rego/', views.dog_donor_rego, name='dog_donor_rego'),
+    path('view-eligibility/', views.view_eligibility, name='view_eligibility'),
+    path('blood-donation-request/', views.blood_donation_request, name='blood_donation_request'),
+    path('eligibility-assessment/', views.eligibility_assessment, name='eligibility_assessment'),
+    path('donor-clinic-matching/', views.donor_clinic_matching, name='donor_clinic_matching'),
+    path('record-blood-donation/', views.record_blood_donation, name='record_blood_donation'),
+]

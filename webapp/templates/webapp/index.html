@@ -1,42 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="master.css">
-    <title>Dwight's Doggy Donors</title>
-</head>
-<body>
+{% extends 'webapp/base.html' %}
+{% load static %}
 
-<ul class="site-nav">
-    <li><a class="active" href="index.html">Home</a></li>
-    <li class="nav-login">
-        <form method="post" action="">
-            <input type="text" id="username" name="username" placeholder="Username">
-            <input type="password" id="password" name="password" placeholder="Password">
-            <input type="submit" value="Login">
-            <input type="button" value="Register" onclick="location.href='DogOwnerRego.html'">
-        </form>
-    </li>
-</ul>
+{% block title %}Dwight's Doggy Donors{% endblock %}
 
+{% block content %}
 <ul class="sidebar">
     <li class="sidebar-heading">Dog Owners</li>
-    <li><a href="DogOwnerRego.html">Dog Owner Registration</a></li>
-    <li><a href="DogDonorRego.html">Dog Donor Registration</a></li>
-    <li><a href="ViewEligibility.html">View Eligibility Status</a></li>
+    <li><a href="{% url 'dog_owner_rego' %}">Dog Owner Registration</a></li>
+    <li><a href="{% url 'dog_donor_rego' %}">Dog Donor Registration</a></li>
+    <li><a href="{% url 'view_eligibility' %}">View Eligibility Status</a></li>
     <li class="sidebar-heading">Veterinary Clinics</li>
-    <li><a href="BloodDonationRequest.html">Blood Donation Request</a></li>
+    <li><a href="{% url 'blood_donation_request' %}">Blood Donation Request</a></li>
     <li class="sidebar-heading">Authorised Staff</li>
-    <li><a href="EligibilityAssessment.html">Eligibility Assessment</a></li>
-    <li><a href="DonorClinicMatching.html">Donor-Clinic Matching</a></li>
-    <li><a href="RecordBloodDonation.html">Record Blood Donation</a></li>
+    <li><a href="{% url 'eligibility_assessment' %}">Eligibility Assessment</a></li>
+    <li><a href="{% url 'donor_clinic_matching' %}">Donor-Clinic Matching</a></li>
+    <li><a href="{% url 'record_blood_donation' %}">Record Blood Donation</a></li>
 </ul>
 
 <div class="main-content">
     <h1>Dwight's Doggy Donors</h1>
     <div class="content-box">
-    <img src="images/doge.jpg" alt="Dog" style="float: right; width: 200px; margin: 0 0 10px 20px; border-radius: 8px;">
+    <img src="{% static 'webapp/images/doge.jpg' %}" alt="Dog" style="float: right; width: 200px; margin: 0 0 10px 20px; border-radius: 8px;">
     <h2>About the Program</h2>
     <p>Dr Dwight Schrute manages a canine blood donation program operating across NSW, aimed at supporting veterinary clinics with a safe and reliable supply of canine blood for emergency and planned medical procedures. The program connects dog owners, veterinary clinics, authorised staff, and Dr Schrute to facilitate the canine blood donation process.</p>
     
@@ -56,6 +40,4 @@
     </ul>
     </div>
 </div>
-
-</body>
-</html>
+{% endblock %}

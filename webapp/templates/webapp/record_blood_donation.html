@@ -1,31 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <script src="validation.js" defer></script>
-    <meta charset="UTF-8">
-    <title>Record Blood Donation</title>
-    <link rel="stylesheet" href="master.css">
-</head>
-<body>
+{% extends 'webapp/base.html' %}
+{% load static %}
 
-<ul class="site-nav">
-    <li><a href="index.html">Home</a></li>
-    <li class="nav-login">
-        <form method="post" action="">
-            <input type="text" id="username" name="username" placeholder="Username">
-            <input type="password" id="nav-password" name="password" placeholder="Password">
-            <input type="submit" value="Login">
-            <input type="button" value="Register" onclick="location.href='DogOwnerRego.html'">
-        </form>
-    </li>
-</ul>
+{% block title %}Record Blood Donation{% endblock %}
+
+{% block content %}
+  
+<script src="{% static 'webapp/validation.js' %}"></script>
 
 <header>
     <h1>Record Blood Donation</h1>
     <h2>Record the outcome of a completed blood donation.</h2>
-    <nav>
-        <a href="index.html">Back</a>
-    </nav>
 </header>
 
 <main>
@@ -82,7 +66,5 @@
         </p>
 
     </form>
-</main>
 
-</body>
-</html>
+{% endblock %}

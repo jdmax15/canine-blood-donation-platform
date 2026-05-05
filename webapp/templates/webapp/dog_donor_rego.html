@@ -1,31 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <script src="validation.js" defer></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="master.css">
-    <title>Dog Donor Registration</title>
-</head>
-<body>
+{% extends 'webapp/base.html' %}
+{% load static %}
 
-<ul class="site-nav">
-    <li><a href="index.html">Home</a></li>
-    <li class="nav-login">
-        <form method="post" action="">
-            <input type="text" id="username" name="username" placeholder="Username">
-            <input type="password" id="nav-password" name="password" placeholder="Password">
-            <input type="submit" value="Login">
-            <input type="button" value="Register" onclick="location.href='DogOwnerRego.html'">
-        </form>
-    </li>
-</ul>
+{% block title %}Dog Donor Registration{% endblock %}
 
+{% block content %}
+ 
+    <script src="{% static 'webapp/validation.js' %}" defer></script>
 
     <h1>Dog Donor Registration</h1>
     <h2>Register your dog to donate blood.</h2>
     <p>Please complete all fields below.</p>
     <form id="dogDonorRego" method="post" action="" novalidate onsubmit="return validateForm(this);">
+        {% csrf_token %}
         <p>
             <label for="ownerName">Owner Name:</label>
             <input type="text" id="ownerName" name="ownerName" placeholder="Enter your full name"
@@ -141,5 +127,4 @@
 
     </script>
 
-</body>
-</html>
+{% endblock %}

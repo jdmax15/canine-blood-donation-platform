@@ -1,30 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <script src="validation.js" defer></script>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="master.css">
-        <title>Blood Donation Request Form</title>
-    </head>
-<body>
+{% extends 'webapp/base.html' %}
+{% load static %}
 
-<ul class="site-nav">
-    <li><a href="index.html">Home</a></li>
-    <li class="nav-login">
-        <form method="post" action="">
-            <input type="text" id="username" name="username" placeholder="Username">
-            <input type="password" id="password" name="password" placeholder="Password">
-            <input type="submit" value="Login">
-            <input type="button" value="Register" onclick="location.href='DogOwnerRego.html'">
-        </form>
-    </li>
-</ul>
+{% block title %}Blood Donation Request Form{% endblock %}
+
+{% block content %}
+   
+<script src="{% static 'webapp/validation.js' %}" defer></script>
 
     <h1>Donor to Clinic Matching Form</h1>
     <h2>Match suitable donor for clinic.</h2>
 
     <form id ="donorclinicMatching" method="post" action="" novalidate onsubmit = "return valdiateDonorClinic(this);">
+        {% csrf_token %}
         <p>
             <label for="selectdonationRequest">Select Donation Request:</label>
             <select name="selectdonationRequest" id="selectdonationRequest" onblur="validateDonationRequest(this, document.getElementById('selectdonationRequest-error'))">
@@ -145,5 +132,9 @@
 
     </script>
 
-    </body>
-</html>
+
+
+{% endblock %}
+
+
+    
