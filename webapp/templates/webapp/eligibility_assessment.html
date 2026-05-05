@@ -1,0 +1,101 @@
+{% extends 'webapp/base.html' %}
+{% load static %}
+
+{% block title %}Donor Eligibility Assessment Form{% endblock %}
+
+{% block content %}
+    
+    <script src="{% static 'webapp/validation.js' %}"></script>
+
+    <h1>Donor Eligibility Assessment Form</h1>
+    <h2>Record or Update a dog's eligibility to donate blood.</h2>
+    
+    <form id="eligibilityAssessment" novalidate onsubmit="return validateEligibilityAssessment()" method="post" action="">
+        {% csrf_token %}
+        <p>
+            <label for="dog">Enter Dog Name:</label>
+            <input type="text" name="dog" id="dog" list="dog-list" placeholder="Start Typing..." onblur="validateDogSelector(this, document.getElementById('dog-error'))">
+            <datalist id="dog-list">
+                <option value="Dog 1">Dog 1</option>
+                <option value="Dog 2">Dog 2</option>
+                <option value="Dog 3">Dog 3</option>
+            </datalist>
+            <span id="dog-error" class="error-msg"></span>
+        </p>
+
+        <p>
+            <label for="eligibilityStatus">Select Eligibility Status:</label>
+            <select name="eligibilityStatus" id="eligibilityStatus" onblur="validateStatusSelector(this, document.getElementById('eligibilityStatus-error'))">
+                <option value="" selected disabled>** Select Eligibility Status **</option>
+                <option value="eligible">Eligibile</option>
+                <option value="tempIneligible">Temporarily Ineligible</option>
+                <option value="permIneligible">Permanently Ineligible</option>
+            </select>
+            <span id="eligibilityStatus-error" class="error-msg"></span>
+        </p>
+
+        <p>
+            <label for="ineligibleReason">Reason for Ineligibility (if applicable):</label>
+            <input type="text" name="ineligibleReason" id="ineligibleReason" onblur="validateIneligibleReason(this, document.getElementById('ineligibleReason-error'))">
+            <span id="ineligibleReason-error" class="error-msg"></span>
+        </p>
+
+        <p>
+            <label for="assessmentDate">Assessment Date:</label>
+            <input type="date" name="assessmentDate" id="assessmentDate" onblur="validateAssessmentDate(this, document.getElementById('assessmentDate-error'))">
+            <span id="assessmentDate-error" class="error-msg"></span>
+        </p>
+
+        <p>
+            <label for="nextEligibleDate">Next Eligible Date:</label>
+            <input type="date" name="nextEligibleDate" id="nextEligibleDate" onblur="validateNextEligibleDate(this, document.getElementById('nextEligibleDate-error'))">
+            <span id="nextEligibleDate-error" class="error-msg"></span>
+        </p>
+
+        <p>
+            <label for="assessedBy">Assessed By:</label>
+            <input type="text" id="staffName" value="Authorised Staff Name" name="staffName" readonly onblur="validateStaffName(this, document.getElementById('staffName-error'))">
+            <span id="staffName-error" class="error-msg"></span>
+        </p>
+
+        <p>
+            <label for="eligibilityConfirmation">Confirmation:</label><br>
+            I declare that all the information in this form is correct
+        </p>
+
+        <p>
+            <input type="checkbox" name="eligibilityConfirmation" id="eligibilityConfirmation" onblur="validateCheckBox(this, document.getElementById('eligibilityConfirmation-error'))">
+            <span id="eligibilityConfirmation-error" class="error-msg" style="margin-left: 0px;"></span>
+        </p>
+
+        <p>
+            <input type="submit" value="Submit">
+        </p>
+
+    </form>
+
+    <script>
+        
+        function validateEligibilityAssessment() {
+        validateDogSearch(document.getElementById('dog'), document.getElementById('dog-error'));
+        validateStatusSelector(document.getElementById('eligibilityStatus'), document.getElementById('eligibilityStatus-error'));
+        validateIneligibleReason(document.getElementById('ineligibleReason'), document.getElementById('ineligibleReason-error'));
+        validateAssessmentDate(document.getElementById('assessmentDate'), document.getElementById('assessmentDate-error'));
+        validateNextEligibleDate(document.getElementById('nextEligibleDate'), document.getElementById('nextEligibleDate-error'));
+        validateStaffName(document.getElementById('staffName'), document.getElementById('staffName-error'));
+        validateCheckBox(document.getElementById('eligibilityConfirmation'), document.getElementById('eligibilityConfirmation-error'));
+    
+
+        var spans = document.querySelectorAll('.error-msg');
+        for (var i = 0; i < spans.length; i++) {
+            if (spans[i].innerHTML !== "") {
+                return false;
+            }
+        }
+        return true;
+    }
+    
+    </script>
+
+
+{% endblock %}

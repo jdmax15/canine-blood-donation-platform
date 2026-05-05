@@ -1,0 +1,70 @@
+{% extends 'webapp/base.html' %}
+{% load static %}
+
+{% block title %}Record Blood Donation{% endblock %}
+
+{% block content %}
+  
+<script src="{% static 'webapp/validation.js' %}"></script>
+
+<header>
+    <h1>Record Blood Donation</h1>
+    <h2>Record the outcome of a completed blood donation.</h2>
+</header>
+
+<main>
+    <form action="#" method="post" novalidate onsubmit="return validateForm(this);">
+
+        <p>
+            <label for="dog">Selected Dog:</label>
+            <select id="dog" name="dog"
+            onchange="validateDogSelector(this, document.getElementById('dog-error'));">
+                <option value="">-- Select Dog --</option>
+                <option value="dog1">Buddy</option>
+                <option value="dog2">Max</option>
+                <option value="dog3">Bella</option>
+            </select>
+            <span id="dog-error" class="error-msg"></span>
+        </p>
+
+        <p>
+            <label for="donationDate">Donation Date:</label>
+            <input type="date" id="donationDate" name="donationDate"
+            onblur="validateAssessmentDate(this, document.getElementById('donationDate-error'));">
+            <span id="donationDate-error" class="error-msg"></span>
+        </p>
+
+        <p>
+            <label for="clinic">Receiving Clinic:</label>
+            <input type="text" id="clinic" name="clinic"
+            onblur="validateFullName(this, document.getElementById('clinic-error'), 'Clinic Name', 2, 50);">
+            <span id="clinic-error" class="error-msg"></span>
+        </p>
+
+        <p>
+            <label for="volume">Volume Donated (ml):</label>
+            <input type="text" id="volume" name="volume"
+            onblur="validateNumberRange(this, document.getElementById('volume-error'), 'Volume', 50, 500);">
+            <span id="volume-error" class="error-msg"></span>
+        </p>
+
+        <p>
+            <label for="notes">Post-Donation Notes / Complications:</label>
+            <textarea id="notes" name="notes" rows="4"></textarea>
+        </p>
+
+        <p>
+            <label for="recoveryDate">Recovery Period End Date:</label>
+            <input type="date" id="recoveryDate" name="recoveryDate"
+            onblur="validateRecoveryDate(this, document.getElementById('recovery-error'));">
+            <span id="recovery-error" class="error-msg"></span>
+        </p>
+
+        <p>
+            <button type="submit">Record Donation</button>
+            <button type="reset">Clear</button>
+        </p>
+
+    </form>
+
+{% endblock %}
