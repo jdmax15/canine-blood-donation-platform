@@ -1,0 +1,248 @@
+* {
+  border:0;
+  box-sizing: border-box;
+}
+
+html {
+  background-color: white;
+  font-family: Helvetica, Arial, Sans-serif;
+  font-size: 100%;
+  color: black;
+}
+
+h1 {
+  color: #0086b3;
+  text-align: center;
+  font-family: Georgia, serif;
+  padding-top: 15px;
+}
+
+h2 {
+  color: #0086b3;
+  font-family: Georgia, serif;
+}
+
+form {
+  background-color: #f2f2f2;
+  padding:30px;
+  margin: auto;
+  width: 80%;
+  border-radius: 20px;
+}
+
+textarea,input,select {
+  padding:10px;
+  width: 45%;
+  border-radius: 20px;
+}
+
+textarea:focus,select:focus,input:focus {
+  background-color: #e6f9ff;
+}
+
+input[type="checkbox"] {
+  width:auto;
+}
+
+input[type="radio"] {
+  width:auto;
+}
+
+input[type="radio"] + label {
+    display: inline;
+    width: auto;
+}
+
+label {
+  display:inline-block;
+  width:50%;
+}
+
+input[type="submit"] {
+  width:auto;
+  background-color: #0086b3;
+  color:#e6f9ff;
+}
+
+
+.login-box {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #f2f2f2;
+    padding: 10px;
+    border-radius: 5px;
+    width: auto;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.login-box form {
+    width: auto;
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+}
+
+.login-box input[type="text"] {
+    width: 130px;
+    display: inline-block;
+    margin-bottom: 0px;
+}
+
+.login-box input[type="password"] {
+    width: 130px;
+    display: inline-block;
+    margin-bottom: 0px;
+}
+
+.login-box input[type="submit"] {
+    width: auto;
+}
+
+.login-box input[type="button"] {
+    width: auto;
+    background-color: #0086b3;
+    color: #e6f9ff;
+}
+
+ul.site-nav {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0086b3;
+}
+
+ul.site-nav li {
+    float: left;
+    border-right: 1px solid #33a0c2;
+}
+
+ul.site-nav li:last-child {
+    border-right: none;
+}
+
+ul.site-nav li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+ul.site-nav li a:hover:not(.active) {
+    background-color: #005f80;
+}
+
+ul.site-nav li a.active {
+    background-color: #005f80;
+}
+
+ul.site-nav li.nav-login {
+    float: right;
+    padding: 8px 10px;
+}
+
+ul.site-nav li.nav-login form {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+ul.site-nav li.nav-login input[type="text"],
+ul.site-nav li.nav-login input[type="password"] {
+    width: 110px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+ul.site-nav li.nav-login input[type="submit"],
+ul.site-nav li.nav-login input[type="button"] {
+    width: auto;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background-color: white;
+    color: #0086b3;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+
+.status-eligible {
+    color: green;
+    font-weight: bold;
+}
+
+
+.status-temp {
+    color: orange;
+    font-weight: bold;
+}
+
+.status-perm {
+    color: red;
+    font-weight: bold;
+}
+
+
+ul.sidebar {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    width: 200px;
+    background-color: #f1f1f1;
+    position: fixed;
+    top: 55px;
+    height: 100%;
+    overflow: auto;
+}
+
+ul.sidebar li a {
+    display: block;
+    color: black;
+    padding: 8px 16px;
+    text-decoration: none;
+}
+
+ul.sidebar li a.active {
+    background-color: #0086b3;
+    color: white;
+}
+
+ul.sidebar li a:hover:not(.active) {
+    background-color: #005f80;
+    color: white;
+}
+
+ul.sidebar li.sidebar-heading {
+    color: #0086b3;
+    padding: 25px 16px 4px 16px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.main-content {
+    margin-left: 200px;
+    padding: 1px 16px;
+}
+
+.content-box {
+    background-color: #f2f2f2;
+    padding: 30px;
+    border-radius: 50px;
+    margin: 20px 0;
+}
+
+.error-msg {
+    display: block;
+    color: red;
+    font-size: 0.85rem;
+    margin-left: 50%;
+}

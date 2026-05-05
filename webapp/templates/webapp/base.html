@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'webapp/master.css' %}">
+    <title>{% block title %}Dwight's Doggy Donors{% endblock %}</title>
+</head>
+<body>
+
+<ul class="site-nav">
+    <li><a href="{% url 'index' %}">Home</a></li>
+    <li class="nav-login">
+        <form method="post" action="">
+            {% csrf_token %}
+            <input type="text" id="username" name="username" placeholder="Username">
+            <input type="password" id="password" name="password" placeholder="Password">
+            <input type="submit" value="Login">
+            <input type="button" value="Register" onclick="location.href='{% url 'dog_owner_rego' %}'">
+        </form>
+    </li>
+</ul>
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

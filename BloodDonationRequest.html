@@ -62,9 +62,9 @@
         </p>
 
         <p>
-            <label for="quantityRequired">Quantity Required (in millitres):</label>
+            <label for="quantityRequired">Quantity Required (1-10 units):</label>
             <input type="number" name="quantityRequired" id="quantityRequired" 
-            onblur="validateNumberRange(this, document.getElementById('quantityRequired-error'), 'Quantity', 1, 1000)">
+            onblur="validateNumberRange(this, document.getElementById('quantityRequired-error'), 'Quantity', 1, 10)">
             <span id="quantityRequired-error" class="error-msg"></span>
         </p>
 
