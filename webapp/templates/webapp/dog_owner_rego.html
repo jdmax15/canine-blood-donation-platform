@@ -1,0 +1,94 @@
+{% extends 'webapp/base.html' %}
+{% load static %}
+
+{% block title %}Dog Owner Registration{% endblock %}
+
+{% block content %}
+  
+    <script src="{% static 'webapp/validation.js' %}" defer></script> 
+
+    <h1>Dog Owner Registration</h1>
+    <h2>Register yourself to the system so you can enrol your dog.</h2>
+    <p>Please complete all fields below.</p>
+    
+    <form id="dogOwnerRego" method="post" action="" novalidate onsubmit="return validateForm(this);">
+        {% csrf_token %}
+        <p>
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName" name="firstName" placeholder="Enter your first name"
+                onblur="validateName(this, document.getElementById('firstName-error'), 'First Name', 2, 50);">
+            <span id="firstName-error" class="error-msg"></span>
+        </p>
+        <p>
+            <label for="lastName">Last Name:</label>
+            <input type="text" id="lastName" name="lastName" placeholder="Enter your last name"
+                onblur="validateName(this, document.getElementById('lastName-error'), 'Last Name', 2, 50);">
+            <span id="lastName-error" class="error-msg"></span>
+        </p>
+        <p>
+            <label for="mobileNumber">Mobile Number:</label>
+            <input type="text" id="mobileNumber" name="mobileNumber" placeholder="Enter your mobile number: eg. 0400467101"
+                onblur="validateMobile(this, document.getElementById('mobileNumber-error'))">
+                <span id="mobileNumber-error" class="error-msg"></span>
+        </p>
+        <p>
+            <label for="emailAddress">Email:</label>
+            <input type="text" id="emailAddress" name="emailAddress" placeholder="Enter your email"
+                onblur="validateEmail(this, document.getElementById('emailAddress-error'));">
+            <span id="emailAddress-error" class="error-msg"></span>
+
+        </p>
+        <p>
+            <label for="homeAddress">Home Address:</label>
+            <input type="text" id="homeAddress" name="homeAddress" placeholder="Street, suburb, state, postcode (required)."
+                onblur="validateAddress(this, document.getElementById('homeAddress-error'));">
+                <span id="homeAddress-error" class="error-msg"></span>
+        </p>
+        <p>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Enter a password (8 char long, + atleast 1 of each char: uppercase, lowercase, number, special char)."
+                onblur="validatePassword(this, document.getElementById('password-error'));">
+            <span id="password-error" class="error-msg"></span>
+        </p>
+        <p>
+            <label for="confirmPassword">Confirm Password:</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password."
+                onblur="validateConfirmPassword(this, document.getElementById('confirmPassword-error'));">
+            <span id="confirmPassword-error" class="error-msg"></span>
+        </p>
+
+        <p>
+            <input type="submit" value="Submit">
+        </p>
+
+
+    </form>
+    
+    <script>
+
+
+        function validateForm(theForm) {
+            validateName(theForm.firstName, document.getElementById('firstName-error'), 'First Name');
+            validateName(theForm.lastName, document.getElementById('lastName-error'), 'Last Name');
+            validateMobile(theForm.mobileNumber, document.getElementById('mobileNumber-error'));
+            validateEmail(theForm.emailAddress, document.getElementById('emailAddress-error'));
+            validateAddress(theForm.homeAddress, document.getElementById('homeAddress-error'));
+            validatePassword(theForm.password, document.getElementById('password-error'));
+            validateConfirmPassword(theForm.confirmPassword, document.getElementById('confirmPassword-error'));
+            var spans = document.querySelectorAll('.error-msg');
+            for (var i = 0; i < spans.length; i++) {
+                if (spans[i].innerHTML !== "") {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+
+
+
+    </script>
+
+{% endblock %}
+
+
