@@ -3,3 +3,5 @@
 .venv/
 
 # ignore other files and folders below as needed
+__pycache__/
+*.pyc
