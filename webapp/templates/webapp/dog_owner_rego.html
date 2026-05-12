@@ -4,77 +4,108 @@
 {% block title %}Dog Owner Registration{% endblock %}
 
 {% block content %}
-  
-    <script src="{% static 'webapp/validation.js' %}" defer></script> 
+
+    <script src="{% static 'webapp/validation.js' %}" defer></script>
 
     <h1>Dog Owner Registration</h1>
     <h2>Register yourself to the system so you can enrol your dog.</h2>
     <p>Please complete all fields below.</p>
-    
-    <form id="dogOwnerRego" method="post" action="" novalidate onsubmit="return validateForm(this);">
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="error-msg" style="text-align:center;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form id="dogOwnerRego" method="post" action="{% url 'dog_owner_rego' %}" novalidate onsubmit="return validateForm(this);">
         {% csrf_token %}
         <p>
             <label for="firstName">First Name:</label>
-            <input type="text" id="firstName" name="firstName" placeholder="Enter your first name"
+            <input type="text" id="firstName" name="first_name" placeholder="Enter your first name"
                 onblur="validateName(this, document.getElementById('firstName-error'), 'First Name', 2, 50);">
-            <span id="firstName-error" class="error-msg"></span>
+            <span id="firstName-error" class="error-msg">{% if form.first_name.errors %}{{ form.first_name.errors.0 }}{% endif %}</span>
         </p>
         <p>
             <label for="lastName">Last Name:</label>
-            <input type="text" id="lastName" name="lastName" placeholder="Enter your last name"
+            <input type="text" id="lastName" name="last_name" placeholder="Enter your last name"
                 onblur="validateName(this, document.getElementById('lastName-error'), 'Last Name', 2, 50);">
-            <span id="lastName-error" class="error-msg"></span>
+            <span id="lastName-error" class="error-msg">{% if form.last_name.errors %}{{ form.last_name.errors.0 }}{% endif %}</span>
         </p>
         <p>
             <label for="mobileNumber">Mobile Number:</label>
-            <input type="text" id="mobileNumber" name="mobileNumber" placeholder="Enter your mobile number: eg. 0400467101"
+            <input type="text" id="mobileNumber" name="mobile" placeholder="e.g. 0400467101"
                 onblur="validateMobile(this, document.getElementById('mobileNumber-error'))">
-                <span id="mobileNumber-error" class="error-msg"></span>
+            <span id="mobileNumber-error" class="error-msg">{% if form.mobile.errors %}{{ form.mobile.errors.0 }}{% endif %}</span>
         </p>
         <p>
-            <label for="emailAddress">Email:</label>
-            <input type="text" id="emailAddress" name="emailAddress" placeholder="Enter your email"
+            <label for="emailAddress">Email Address:</label>
+            <input type="text" id="emailAddress" name="email" placeholder="Enter your email"
                 onblur="validateEmail(this, document.getElementById('emailAddress-error'));">
-            <span id="emailAddress-error" class="error-msg"></span>
-
+            <span id="emailAddress-error" class="error-msg">{% if form.email.errors %}{{ form.email.errors.0 }}{% endif %}</span>
         </p>
         <p>
-            <label for="homeAddress">Home Address:</label>
-            <input type="text" id="homeAddress" name="homeAddress" placeholder="Street, suburb, state, postcode (required)."
-                onblur="validateAddress(this, document.getElementById('homeAddress-error'));">
-                <span id="homeAddress-error" class="error-msg"></span>
+            <label for="street">Street:</label>
+            <input type="text" id="street" name="street" placeholder="e.g. 123 Main Street"
+                onblur="validateRequired(this, document.getElementById('street-error'), 'Street');">
+            <span id="street-error" class="error-msg">{% if form.street.errors %}{{ form.street.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="suburb">Suburb:</label>
+            <input type="text" id="suburb" name="suburb" placeholder="e.g. Parramatta"
+                onblur="validateRequired(this, document.getElementById('suburb-error'), 'Suburb');">
+            <span id="suburb-error" class="error-msg">{% if form.suburb.errors %}{{ form.suburb.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="state">State:</label>
+            <select id="state" name="state"
+                onblur="validateRequired(this, document.getElementById('state-error'), 'State');">
+                <option value="">Select state</option>
+                <option value="NSW" {% if form.state.value == 'NSW' %}selected{% endif %}>New South Wales</option>
+                <option value="VIC" {% if form.state.value == 'VIC' %}selected{% endif %}>Victoria</option>
+                <option value="QLD" {% if form.state.value == 'QLD' %}selected{% endif %}>Queensland</option>
+                <option value="SA"  {% if form.state.value == 'SA'  %}selected{% endif %}>South Australia</option>
+                <option value="WA"  {% if form.state.value == 'WA'  %}selected{% endif %}>Western Australia</option>
+                <option value="TAS" {% if form.state.value == 'TAS' %}selected{% endif %}>Tasmania</option>
+                <option value="NT"  {% if form.state.value == 'NT'  %}selected{% endif %}>Northern Territory</option>
+                <option value="ACT" {% if form.state.value == 'ACT' %}selected{% endif %}>Australian Capital Territory</option>
+            </select>
+            <span id="state-error" class="error-msg">{% if form.state.errors %}{{ form.state.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="postcode">Postcode:</label>
+            <input type="text" id="postcode" name="postcode" placeholder="e.g. 2150" maxlength="4"
+                onblur="validatePostcode(this, document.getElementById('postcode-error'));">
+            <span id="postcode-error" class="error-msg">{% if form.postcode.errors %}{{ form.postcode.errors.0 }}{% endif %}</span>
         </p>
         <p>
             <label for="password">Password:</label>
-            <input type="password" id="password" name="password" placeholder="Enter a password (8 char long, + atleast 1 of each char: uppercase, lowercase, number, special char)."
+            <input type="password" id="password" name="password" placeholder="Min 8 chars, upper, lower, number, special"
                 onblur="validatePassword(this, document.getElementById('password-error'));">
-            <span id="password-error" class="error-msg"></span>
+            <span id="password-error" class="error-msg">{% if form.password.errors %}{{ form.password.errors.0 }}{% endif %}</span>
         </p>
         <p>
             <label for="confirmPassword">Confirm Password:</label>
-            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password."
+            <input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm password"
                 onblur="validateConfirmPassword(this, document.getElementById('confirmPassword-error'));">
-            <span id="confirmPassword-error" class="error-msg"></span>
+            <span id="confirmPassword-error" class="error-msg">{% if form.confirm_password.errors %}{{ form.confirm_password.errors.0 }}{% endif %}</span>
         </p>
-
         <p>
-            <input type="submit" value="Submit">
+            <input type="submit" value="Register">
         </p>
-
-
     </form>
-    
+
     <script>
-
-
         function validateForm(theForm) {
-            validateName(theForm.firstName, document.getElementById('firstName-error'), 'First Name');
-            validateName(theForm.lastName, document.getElementById('lastName-error'), 'Last Name');
-            validateMobile(theForm.mobileNumber, document.getElementById('mobileNumber-error'));
-            validateEmail(theForm.emailAddress, document.getElementById('emailAddress-error'));
-            validateAddress(theForm.homeAddress, document.getElementById('homeAddress-error'));
+            validateName(theForm.first_name, document.getElementById('firstName-error'), 'First Name', 2, 50);
+            validateName(theForm.last_name, document.getElementById('lastName-error'), 'Last Name', 2, 50);
+            validateMobile(theForm.mobile, document.getElementById('mobileNumber-error'));
+            validateEmail(theForm.email, document.getElementById('emailAddress-error'));
+            validateRequired(theForm.street, document.getElementById('street-error'), 'Street');
+            validateRequired(theForm.suburb, document.getElementById('suburb-error'), 'Suburb');
+            validateRequired(theForm.state, document.getElementById('state-error'), 'State');
+            validatePostcode(theForm.postcode, document.getElementById('postcode-error'));
             validatePassword(theForm.password, document.getElementById('password-error'));
-            validateConfirmPassword(theForm.confirmPassword, document.getElementById('confirmPassword-error'));
+            validateConfirmPassword(theForm.confirm_password, document.getElementById('confirmPassword-error'));
             var spans = document.querySelectorAll('.error-msg');
             for (var i = 0; i < spans.length; i++) {
                 if (spans[i].innerHTML !== "") {
@@ -83,12 +114,6 @@
             }
             return true;
         }
-
-
-
-
     </script>
 
 {% endblock %}
-
-

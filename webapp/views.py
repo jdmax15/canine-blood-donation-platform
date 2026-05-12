@@ -1,6 +1,9 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.models import User
 from django.contrib import messages
+from .models import CustomUserProfile
+from .forms import DogOwnerRegistrationForm
 
 
 def _redirect_by_role(user):
@@ -46,7 +49,30 @@ def index(request):
     return render(request, 'webapp/index.html')
 
 def dog_owner_rego(request):
-    return render(request, 'webapp/dog_owner_rego.html')
+    if request.method == 'POST':
+        form = DogOwnerRegistrationForm(request.POST)
+        if form.is_valid():
+            user = User.objects.create_user(
+                username=form.cleaned_data['email'],
+                email=form.cleaned_data['email'],
+                password=form.cleaned_data['password'],
+                first_name=form.cleaned_data['first_name'],
+                last_name=form.cleaned_data['last_name'],
+            )
+            CustomUserProfile.objects.create(
+                user=user,
+                role='dog_owner',
+                mobile=form.cleaned_data['mobile'],
+                street=form.cleaned_data['street'],
+                suburb=form.cleaned_data['suburb'],
+                state=form.cleaned_data['state'],
+                postcode=form.cleaned_data['postcode'],
+            )
+            messages.success(request, 'Account created successfully. Please log in.')
+            return redirect('login')
+    else:
+        form = DogOwnerRegistrationForm()
+    return render(request, 'webapp/dog_owner_rego.html', {'form': form})
 
 def dog_donor_rego(request):
     return render(request, 'webapp/dog_donor_rego.html')

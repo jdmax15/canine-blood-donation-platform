@@ -30,11 +30,11 @@ class CustomUserProfile(models.Model):
 
     user     = models.OneToOneField(User, on_delete=models.CASCADE)
     role     = models.CharField(max_length=20, choices=ROLE_CHOICES)
-    mobile   = models.CharField(max_length=10)
-    street   = models.CharField(max_length=100)
-    suburb   = models.CharField(max_length=50)
-    state    = models.CharField(max_length=20)
-    postcode = models.CharField(max_length=4)
+    mobile   = models.CharField(max_length=10, blank=True)
+    street   = models.CharField(max_length=100, blank=True)
+    suburb   = models.CharField(max_length=50, blank=True)
+    state    = models.CharField(max_length=20, blank=True)
+    postcode = models.CharField(max_length=4, blank=True)
 
     def __str__(self):
         return f"{self.user.get_full_name()} ({self.role})"
