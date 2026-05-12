@@ -65,46 +65,6 @@ input[type="submit"] {
 }
 
 
-.login-box {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background-color: #f2f2f2;
-    padding: 10px;
-    border-radius: 5px;
-    width: auto;
-    font-size: 0.8rem;
-    white-space: nowrap;
-}
-
-.login-box form {
-    width: auto;
-    padding: 0;
-    margin: 0;
-    background-color: transparent;
-}
-
-.login-box input[type="text"] {
-    width: 130px;
-    display: inline-block;
-    margin-bottom: 0px;
-}
-
-.login-box input[type="password"] {
-    width: 130px;
-    display: inline-block;
-    margin-bottom: 0px;
-}
-
-.login-box input[type="submit"] {
-    width: auto;
-}
-
-.login-box input[type="button"] {
-    width: auto;
-    background-color: #0086b3;
-    color: #e6f9ff;
-}
 
 ul.site-nav {
     list-style-type: none;
@@ -139,38 +99,34 @@ ul.site-nav li a.active {
     background-color: #005f80;
 }
 
-ul.site-nav li.nav-login {
+ul.site-nav li.nav-auth {
     float: right;
-    padding: 8px 10px;
-}
-
-ul.site-nav li.nav-login form {
-    background: transparent;
-    padding: 0;
-    margin: 0;
-    width: auto;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 8px;
+    padding: 8px 12px;
 }
 
-ul.site-nav li.nav-login input[type="text"],
-ul.site-nav li.nav-login input[type="password"] {
-    width: 110px;
-    padding: 6px 8px;
-    border-radius: 4px;
-    font-size: 0.85rem;
+.nav-username {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: bold;
 }
 
-ul.site-nav li.nav-login input[type="submit"],
-ul.site-nav li.nav-login input[type="button"] {
-    width: auto;
-    padding: 6px 10px;
-    border-radius: 4px;
+ul.site-nav li.nav-auth .nav-btn {
+    display: inline-block;
+    padding: 6px 12px;
     background-color: white;
     color: #0086b3;
+    border-radius: 4px;
     font-size: 0.85rem;
-    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+ul.site-nav li.nav-auth .nav-btn:hover {
+    background-color: #e6f9ff;
+    color: #0086b3;
 }
 
 

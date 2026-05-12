@@ -3,6 +3,8 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
+    path('login/', views.login_view, name='login'),
+    path('logout/', views.logout_view, name='logout'),
     path('dog-owner-rego/', views.dog_owner_rego, name='dog_owner_rego'),
     path('dog-donor-rego/', views.dog_donor_rego, name='dog_donor_rego'),
     path('view-eligibility/', views.view_eligibility, name='view_eligibility'),

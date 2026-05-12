@@ -4,21 +4,7 @@
 {% block title %}Dwight's Doggy Donors{% endblock %}
 
 {% block content %}
-<ul class="sidebar">
-    <li class="sidebar-heading">Dog Owners</li>
-    <li><a href="{% url 'dog_owner_rego' %}">Dog Owner Registration</a></li>
-    <li><a href="{% url 'dog_donor_rego' %}">Dog Donor Registration</a></li>
-    <li><a href="{% url 'view_eligibility' %}">View Eligibility Status</a></li>
-    <li class="sidebar-heading">Veterinary Clinics</li>
-    <li><a href="{% url 'blood_donation_request' %}">Blood Donation Request</a></li>
-    <li class="sidebar-heading">Authorised Staff</li>
-    <li><a href="{% url 'eligibility_assessment' %}">Eligibility Assessment</a></li>
-    <li><a href="{% url 'donor_clinic_matching' %}">Donor-Clinic Matching</a></li>
-    <li><a href="{% url 'record_blood_donation' %}">Record Blood Donation</a></li>
-</ul>
-
-<div class="main-content">
-    <h1>Dwight's Doggy Donors</h1>
+<h1>Dwight's Doggy Donors</h1>
     <div class="content-box">
     <img src="{% static 'webapp/images/doge.jpg' %}" alt="Dog" style="float: right; width: 200px; margin: 0 0 10px 20px; border-radius: 8px;">
     <h2>About the Program</h2>
@@ -39,5 +25,4 @@
         <li><strong>Authorised Staff</strong> - Manage donor eligibility, coordinate matching between clinics and donors, and record donation outcomes.</li>
     </ul>
     </div>
-</div>
 {% endblock %}
