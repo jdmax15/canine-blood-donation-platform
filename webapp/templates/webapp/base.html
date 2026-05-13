@@ -18,7 +18,7 @@
         {% else %}
             <a href="{% url 'login' %}" class="nav-btn">Login</a>
             <a href="{% url 'dog_owner_rego' %}" class="nav-btn">Register as Dog Owner</a>
-            <a href="#" class="nav-btn">Register as Vet Clinic</a>
+            <a href="{% url 'vet_clinic_rego' %}" class="nav-btn">Register as Vet Clinic</a>
         {% endif %}
     </li>
 </ul>

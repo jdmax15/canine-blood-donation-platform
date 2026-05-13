@@ -2,8 +2,8 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.contrib import messages
-from .models import CustomUserProfile
-from .forms import DogOwnerRegistrationForm
+from .models import CustomUserProfile, VeterinaryClinic
+from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm
 
 
 def _redirect_by_role(user):
@@ -73,6 +73,32 @@ def dog_owner_rego(request):
     else:
         form = DogOwnerRegistrationForm()
     return render(request, 'webapp/dog_owner_rego.html', {'form': form})
+
+def vet_clinic_rego(request):
+    if request.method == 'POST':
+        form = VetClinicRegistrationForm(request.POST)
+        if form.is_valid():
+            user = User.objects.create_user(
+                username=form.cleaned_data['email'],
+                email=form.cleaned_data['email'],
+                password=form.cleaned_data['password'],
+                first_name=form.cleaned_data['clinic_name'],
+            )
+            CustomUserProfile.objects.create(
+                user=user,
+                role='vet_clinic',
+            )
+            VeterinaryClinic.objects.create(
+                user=user,
+                clinic_name=form.cleaned_data['clinic_name'],
+                clinic_contact_details=form.cleaned_data['clinic_contact_details'],
+            )
+            messages.success(request, 'Clinic account created successfully. Please log in.')
+            return redirect('login')
+    else:
+        form = VetClinicRegistrationForm()
+    return render(request, 'webapp/vet_clinic_rego.html', {'form': form})
+
 
 def dog_donor_rego(request):
     return render(request, 'webapp/dog_donor_rego.html')

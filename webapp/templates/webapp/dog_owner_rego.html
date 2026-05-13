@@ -22,43 +22,50 @@
         <p>
             <label for="firstName">First Name:</label>
             <input type="text" id="firstName" name="first_name" placeholder="Enter your first name"
-                onblur="validateName(this, document.getElementById('firstName-error'), 'First Name', 2, 50);">
+                onblur="validateName(this, document.getElementById('firstName-error'), 'First Name', 2, 50);"
+                oninput="clearError(this, 'firstName-error');">
             <span id="firstName-error" class="error-msg">{% if form.first_name.errors %}{{ form.first_name.errors.0 }}{% endif %}</span>
         </p>
         <p>
             <label for="lastName">Last Name:</label>
             <input type="text" id="lastName" name="last_name" placeholder="Enter your last name"
-                onblur="validateName(this, document.getElementById('lastName-error'), 'Last Name', 2, 50);">
+                onblur="validateName(this, document.getElementById('lastName-error'), 'Last Name', 2, 50);"
+                oninput="clearError(this, 'lastName-error');">
             <span id="lastName-error" class="error-msg">{% if form.last_name.errors %}{{ form.last_name.errors.0 }}{% endif %}</span>
         </p>
         <p>
             <label for="mobileNumber">Mobile Number:</label>
             <input type="text" id="mobileNumber" name="mobile" placeholder="e.g. 0400467101"
-                onblur="validateMobile(this, document.getElementById('mobileNumber-error'))">
+                onblur="validateMobile(this, document.getElementById('mobileNumber-error'));"
+                oninput="clearError(this, 'mobileNumber-error');">
             <span id="mobileNumber-error" class="error-msg">{% if form.mobile.errors %}{{ form.mobile.errors.0 }}{% endif %}</span>
         </p>
         <p>
             <label for="emailAddress">Email Address:</label>
             <input type="text" id="emailAddress" name="email" placeholder="Enter your email"
-                onblur="validateEmail(this, document.getElementById('emailAddress-error'));">
+                onblur="validateEmail(this, document.getElementById('emailAddress-error'));"
+                oninput="clearError(this, 'emailAddress-error');">
             <span id="emailAddress-error" class="error-msg">{% if form.email.errors %}{{ form.email.errors.0 }}{% endif %}</span>
         </p>
         <p>
             <label for="street">Street:</label>
             <input type="text" id="street" name="street" placeholder="e.g. 123 Main Street"
-                onblur="validateRequired(this, document.getElementById('street-error'), 'Street');">
+                onblur="validateRequired(this, document.getElementById('street-error'), 'Street');"
+                oninput="clearError(this, 'street-error');">
             <span id="street-error" class="error-msg">{% if form.street.errors %}{{ form.street.errors.0 }}{% endif %}</span>
         </p>
         <p>
             <label for="suburb">Suburb:</label>
             <input type="text" id="suburb" name="suburb" placeholder="e.g. Parramatta"
-                onblur="validateRequired(this, document.getElementById('suburb-error'), 'Suburb');">
+                onblur="validateRequired(this, document.getElementById('suburb-error'), 'Suburb');"
+                oninput="clearError(this, 'suburb-error');">
             <span id="suburb-error" class="error-msg">{% if form.suburb.errors %}{{ form.suburb.errors.0 }}{% endif %}</span>
         </p>
         <p>
             <label for="state">State:</label>
             <select id="state" name="state"
-                onblur="validateRequired(this, document.getElementById('state-error'), 'State');">
+                onblur="validateRequired(this, document.getElementById('state-error'), 'State');"
+                onchange="clearError(this, 'state-error');">
                 <option value="">Select state</option>
                 <option value="NSW" {% if form.state.value == 'NSW' %}selected{% endif %}>New South Wales</option>
                 <option value="VIC" {% if form.state.value == 'VIC' %}selected{% endif %}>Victoria</option>
@@ -74,19 +81,22 @@
         <p>
             <label for="postcode">Postcode:</label>
             <input type="text" id="postcode" name="postcode" placeholder="e.g. 2150" maxlength="4"
-                onblur="validatePostcode(this, document.getElementById('postcode-error'));">
+                onblur="validatePostcode(this, document.getElementById('postcode-error'));"
+                oninput="clearError(this, 'postcode-error');">
             <span id="postcode-error" class="error-msg">{% if form.postcode.errors %}{{ form.postcode.errors.0 }}{% endif %}</span>
         </p>
         <p>
             <label for="password">Password:</label>
             <input type="password" id="password" name="password" placeholder="Min 8 chars, upper, lower, number, special"
-                onblur="validatePassword(this, document.getElementById('password-error'));">
+                onblur="validatePassword(this, document.getElementById('password-error'));"
+                oninput="clearError(this, 'password-error');">
             <span id="password-error" class="error-msg">{% if form.password.errors %}{{ form.password.errors.0 }}{% endif %}</span>
         </p>
         <p>
             <label for="confirmPassword">Confirm Password:</label>
             <input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm password"
-                onblur="validateConfirmPassword(this, document.getElementById('confirmPassword-error'));">
+                onblur="validateConfirmPassword(this, document.getElementById('confirmPassword-error'));"
+                oninput="clearError(this, 'confirmPassword-error');">
             <span id="confirmPassword-error" class="error-msg">{% if form.confirm_password.errors %}{{ form.confirm_password.errors.0 }}{% endif %}</span>
         </p>
         <p>
