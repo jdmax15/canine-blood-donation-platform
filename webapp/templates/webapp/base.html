@@ -11,19 +11,68 @@
 
 <ul class="site-nav">
     <li><a href="{% url 'index' %}">Home</a></li>
-    <li class="nav-login">
-        <form method="post" action="">
-            {% csrf_token %}
-            <input type="text" id="username" name="username" placeholder="Username">
-            <input type="password" id="password" name="password" placeholder="Password">
-            <input type="submit" value="Login">
-            <input type="button" value="Register" onclick="location.href='{% url 'dog_owner_rego' %}'">
-        </form>
+    <li class="nav-auth">
+        {% if user.is_authenticated %}
+            <span class="nav-username">
+                {{ user.get_full_name|default:user.username }}
+                <small class="nav-role">
+                    {% if user.is_superuser %}Administrator
+                    {% else %}{{ user.customuserprofile.get_role_display }}
+                    {% endif %}
+                </small>
+            </span>
+            <a href="{% url 'logout' %}" class="nav-btn">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="nav-btn">Login</a>
+            <a href="{% url 'dog_owner_rego' %}" class="nav-btn">Register as Dog Owner</a>
+            <a href="{% url 'vet_clinic_rego' %}" class="nav-btn">Register as Vet Clinic</a>
+        {% endif %}
     </li>
 </ul>
 
+{% if user.is_authenticated %}
+<ul class="sidebar">
+    {% if user.is_superuser or user.customuserprofile.role == 'admin' %}
+        <li class="sidebar-heading">Administration</li>
+        <li><a href="{% url 'manage_staff' %}">Manage Staff</a></li>
+        <li><a href="#">Eligibility Policies</a></li>
+        <li class="sidebar-heading">Donor Management</li>
+        <li><a href="{% url 'eligibility_assessment' %}">Eligibility Assessment</a></li>
+        <li><a href="{% url 'donor_clinic_matching' %}">Donor-Clinic Matching</a></li>
+        <li><a href="{% url 'record_blood_donation' %}">Record Blood Donation</a></li>
+    {% elif user.customuserprofile.role == 'staff' %}
+        <li class="sidebar-heading">Donor Management</li>
+        <li><a href="{% url 'eligibility_assessment' %}">Eligibility Assessment</a></li>
+        <li><a href="{% url 'donor_clinic_matching' %}">Donor-Clinic Matching</a></li>
+        <li><a href="{% url 'record_blood_donation' %}">Record Blood Donation</a></li>
+    {% elif user.customuserprofile.role == 'dog_owner' %}
+        <li class="sidebar-heading">My Account</li>
+        <li><a href="#">My Profile</a></li>
+        <li><a href="{% url 'dog_donor_rego' %}">Register My Dog</a></li>
+        <li><a href="{% url 'view_eligibility' %}">View Eligibility Status</a></li>
+    {% elif user.customuserprofile.role == 'vet_clinic' %}
+        <li class="sidebar-heading">My Clinic</li>
+        <li><a href="{% url 'blood_donation_request' %}">Submit Blood Request</a></li>
+        <li><a href="#">My Requests</a></li>
+    {% endif %}
+</ul>
+<div class="main-content">
+{% endif %}
+
+{% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <p class="message-{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    </div>
+{% endif %}
+
 {% block content %}
 {% endblock %}
+
+{% if user.is_authenticated %}
+</div>
+{% endif %}
 
 </body>
 </html>

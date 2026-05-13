@@ -1,3 +1,51 @@
+function clearError(element, errorSpanId) {
+    var span = document.getElementById(errorSpanId);
+    if (span) span.innerHTML = '';
+    element.style.border = '1px solid #ccc';
+}
+
+function validateRequired(element, errorSpan, fieldName) {
+    var value = element.value.trim();
+    if (value.length === 0) {
+        errorSpan.innerHTML = fieldName + " is required.";
+        element.style.border = "1px solid #ff0000";
+    } else {
+        errorSpan.innerHTML = "";
+        element.style.border = "1px solid #ccc";
+    }
+}
+
+function validatePostcode(element, errorSpan) {
+    var value = element.value.trim();
+    var regExp = /^\d{4}$/;
+    if (value.length === 0) {
+        errorSpan.innerHTML = "Postcode is required.";
+        element.style.border = "1px solid #ff0000";
+    } else if (!regExp.test(value)) {
+        errorSpan.innerHTML = "Postcode must be exactly 4 digits.";
+        element.style.border = "1px solid #ff0000";
+    } else {
+        errorSpan.innerHTML = "";
+        element.style.border = "1px solid #ccc";
+    }
+}
+
+function validateContact(element, errorSpan) {
+    var value = element.value.trim();
+    var phoneRegExp = /^0[0-9]{9}$/;
+    var emailRegExp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (value.length === 0) {
+        errorSpan.innerHTML = "Contact details are required.";
+        element.style.border = "1px solid #ff0000";
+    } else if (!phoneRegExp.test(value) && !emailRegExp.test(value)) {
+        errorSpan.innerHTML = "Enter a valid Australian phone number (e.g. 0298765432) or email address.";
+        element.style.border = "1px solid #ff0000";
+    } else {
+        errorSpan.innerHTML = "";
+        element.style.border = "1px solid #ccc";
+    }
+}
+
 function validateEmail(element, errorSpan) {
     var value = element.value.trim();
     var regExp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;

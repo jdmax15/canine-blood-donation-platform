@@ -1,0 +1,28 @@
+{% extends 'webapp/base.html' %}
+
+{% block title %}Login – Dwight's Doggy Donors{% endblock %}
+
+{% block content %}
+<h1>Login</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <p class="error-msg" style="text-align:center;">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+    <p>
+        <label for="username">Email Address:</label>
+        <input type="text" id="username" name="username" placeholder="Enter your email">
+    </p>
+    <p>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password">
+    </p>
+    <p>
+        <input type="submit" value="Login">
+    </p>
+</form>
+{% endblock %}

@@ -3,7 +3,12 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
+    path('login/', views.login_view, name='login'),
+    path('logout/', views.logout_view, name='logout'),
     path('dog-owner-rego/', views.dog_owner_rego, name='dog_owner_rego'),
+    path('vet-clinic-rego/', views.vet_clinic_rego, name='vet_clinic_rego'),
+    path('manage-staff/', views.manage_staff, name='manage_staff'),
+    path('assign-permissions/<int:user_id>/', views.assign_permissions, name='assign_permissions'),
     path('dog-donor-rego/', views.dog_donor_rego, name='dog_donor_rego'),
     path('view-eligibility/', views.view_eligibility, name='view_eligibility'),
     path('blood-donation-request/', views.blood_donation_request, name='blood_donation_request'),

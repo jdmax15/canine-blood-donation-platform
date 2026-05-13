@@ -1,0 +1,54 @@
+{% extends 'webapp/base.html' %}
+
+{% block title %}Assign Permissions – Dwight's Doggy Donors{% endblock %}
+
+{% block content %}
+
+<h1>Assign Permissions</h1>
+<h2>{{ staff_user.get_full_name }} ({{ staff_user.email }})</h2>
+
+{% if messages %}
+    {% for message in messages %}
+        <p style="text-align:center; color:{% if message.tags == 'success' %}green{% else %}red{% endif %};">
+            {{ message }}
+        </p>
+    {% endfor %}
+{% endif %}
+
+<form method="post" action="{% url 'assign_permissions' staff_user.id %}">
+    {% csrf_token %}
+    <p>
+        <label>
+            <input type="checkbox" name="manage_donor_registrations"
+                {% if form.manage_donor_registrations.value %}checked{% endif %}>
+            Manage Donor Registrations
+        </label>
+    </p>
+    <p>
+        <label>
+            <input type="checkbox" name="manage_eligibility_assessments"
+                {% if form.manage_eligibility_assessments.value %}checked{% endif %}>
+            Manage Eligibility Assessments
+        </label>
+    </p>
+    <p>
+        <label>
+            <input type="checkbox" name="manage_donation_requests"
+                {% if form.manage_donation_requests.value %}checked{% endif %}>
+            Manage Donation Requests
+        </label>
+    </p>
+    <p>
+        <label>
+            <input type="checkbox" name="perform_donor_clinic_matching"
+                {% if form.perform_donor_clinic_matching.value %}checked{% endif %}>
+            Perform Donor–Clinic Matching
+        </label>
+    </p>
+    <p>
+        <input type="submit" value="Save Permissions">
+        <a href="{% url 'manage_staff' %}" style="margin-left:20px;">Cancel</a>
+    </p>
+</form>
+
+{% endblock %}

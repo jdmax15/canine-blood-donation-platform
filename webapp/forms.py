@@ -1,0 +1,198 @@
+import re
+from django import forms
+from django.contrib.auth.models import User
+
+
+STATE_CHOICES = [
+    ('',    'Select state'),
+    ('NSW', 'New South Wales'),
+    ('VIC', 'Victoria'),
+    ('QLD', 'Queensland'),
+    ('SA',  'South Australia'),
+    ('WA',  'Western Australia'),
+    ('TAS', 'Tasmania'),
+    ('NT',  'Northern Territory'),
+    ('ACT', 'Australian Capital Territory'),
+]
+
+
+class CreateStaffAdminForm(forms.Form):
+    ROLE_CHOICES = [
+        ('staff', 'Authorised Staff'),
+        ('admin', 'Administrator'),
+    ]
+
+    first_name       = forms.CharField(max_length=50)
+    last_name        = forms.CharField(max_length=50)
+    email            = forms.EmailField()
+    role             = forms.ChoiceField(choices=ROLE_CHOICES)
+    password         = forms.CharField(widget=forms.PasswordInput)
+    confirm_password = forms.CharField(widget=forms.PasswordInput)
+
+    def clean_first_name(self):
+        value = self.cleaned_data['first_name'].strip()
+        if not re.match(r'^[a-zA-Z]{2,50}$', value):
+            raise forms.ValidationError('First name must be 2–50 alphabetic characters.')
+        return value
+
+    def clean_last_name(self):
+        value = self.cleaned_data['last_name'].strip()
+        if not re.match(r'^[a-zA-Z]{2,50}$', value):
+            raise forms.ValidationError('Last name must be 2–50 alphabetic characters.')
+        return value
+
+    def clean_email(self):
+        email = self.cleaned_data['email'].strip().lower()
+        if User.objects.filter(username=email).exists():
+            raise forms.ValidationError('An account with this email already exists.')
+        return email
+
+    def clean_password(self):
+        value = self.cleaned_data['password']
+        if len(value) < 8:
+            raise forms.ValidationError('Password must be at least 8 characters.')
+        if not re.search(r'[A-Z]', value):
+            raise forms.ValidationError('Password must include at least one uppercase letter.')
+        if not re.search(r'[a-z]', value):
+            raise forms.ValidationError('Password must include at least one lowercase letter.')
+        if not re.search(r'[0-9]', value):
+            raise forms.ValidationError('Password must include at least one number.')
+        if not re.search(r'[^a-zA-Z0-9]', value):
+            raise forms.ValidationError('Password must include at least one special character.')
+        return value
+
+    def clean(self):
+        cleaned_data = super().clean()
+        password = cleaned_data.get('password')
+        confirm  = cleaned_data.get('confirm_password')
+        if password and confirm and password != confirm:
+            self.add_error('confirm_password', 'Passwords do not match.')
+        return cleaned_data
+
+
+class AssignPermissionsForm(forms.Form):
+    manage_donor_registrations     = forms.BooleanField(required=False)
+    manage_eligibility_assessments = forms.BooleanField(required=False)
+    manage_donation_requests       = forms.BooleanField(required=False)
+    perform_donor_clinic_matching  = forms.BooleanField(required=False)
+
+
+class VetClinicRegistrationForm(forms.Form):
+    clinic_name            = forms.CharField(max_length=100)
+    clinic_contact_details = forms.CharField(max_length=200)
+    email                  = forms.EmailField()
+    password               = forms.CharField(widget=forms.PasswordInput)
+    confirm_password       = forms.CharField(widget=forms.PasswordInput)
+
+    def clean_clinic_name(self):
+        value = self.cleaned_data['clinic_name'].strip()
+        if len(value) < 2:
+            raise forms.ValidationError('Clinic name must be at least 2 characters.')
+        return value
+
+    def clean_clinic_contact_details(self):
+        value = self.cleaned_data['clinic_contact_details'].strip()
+        phone_pattern = r'^0[0-9]{9}$'
+        email_pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+        if not (re.match(phone_pattern, value) or re.match(email_pattern, value)):
+            raise forms.ValidationError('Enter a valid Australian phone number (e.g. 0298765432) or email address.')
+        return value
+
+    def clean_email(self):
+        email = self.cleaned_data['email'].strip().lower()
+        if User.objects.filter(username=email).exists():
+            raise forms.ValidationError('An account with this email already exists.')
+        return email
+
+    def clean_password(self):
+        value = self.cleaned_data['password']
+        if len(value) < 8:
+            raise forms.ValidationError('Password must be at least 8 characters.')
+        if not re.search(r'[A-Z]', value):
+            raise forms.ValidationError('Password must include at least one uppercase letter.')
+        if not re.search(r'[a-z]', value):
+            raise forms.ValidationError('Password must include at least one lowercase letter.')
+        if not re.search(r'[0-9]', value):
+            raise forms.ValidationError('Password must include at least one number.')
+        if not re.search(r'[^a-zA-Z0-9]', value):
+            raise forms.ValidationError('Password must include at least one special character.')
+        return value
+
+    def clean(self):
+        cleaned_data = super().clean()
+        password = cleaned_data.get('password')
+        confirm  = cleaned_data.get('confirm_password')
+        if password and confirm and password != confirm:
+            self.add_error('confirm_password', 'Passwords do not match.')
+        return cleaned_data
+
+
+class DogOwnerRegistrationForm(forms.Form):
+    first_name       = forms.CharField(max_length=50)
+    last_name        = forms.CharField(max_length=50)
+    mobile           = forms.CharField(max_length=10)
+    email            = forms.EmailField()
+    street           = forms.CharField(max_length=100)
+    suburb           = forms.CharField(max_length=50)
+    state            = forms.ChoiceField(choices=STATE_CHOICES)
+    postcode         = forms.CharField(max_length=4)
+    password         = forms.CharField(widget=forms.PasswordInput)
+    confirm_password = forms.CharField(widget=forms.PasswordInput)
+
+    def clean_first_name(self):
+        value = self.cleaned_data['first_name'].strip()
+        if not re.match(r'^[a-zA-Z]{2,50}$', value):
+            raise forms.ValidationError('First name must be 2–50 alphabetic characters.')
+        return value
+
+    def clean_last_name(self):
+        value = self.cleaned_data['last_name'].strip()
+        if not re.match(r'^[a-zA-Z]{2,50}$', value):
+            raise forms.ValidationError('Last name must be 2–50 alphabetic characters.')
+        return value
+
+    def clean_mobile(self):
+        value = self.cleaned_data['mobile'].strip()
+        if not re.match(r'^04\d{8}$', value):
+            raise forms.ValidationError('Mobile must start with 04 and be 10 digits.')
+        return value
+
+    def clean_email(self):
+        email = self.cleaned_data['email'].strip().lower()
+        if User.objects.filter(username=email).exists():
+            raise forms.ValidationError('An account with this email already exists.')
+        return email
+
+    def clean_state(self):
+        value = self.cleaned_data['state']
+        if not value:
+            raise forms.ValidationError('Please select a state.')
+        return value
+
+    def clean_postcode(self):
+        value = self.cleaned_data['postcode'].strip()
+        if not re.match(r'^\d{4}$', value):
+            raise forms.ValidationError('Postcode must be exactly 4 digits.')
+        return value
+
+    def clean_password(self):
+        value = self.cleaned_data['password']
+        if len(value) < 8:
+            raise forms.ValidationError('Password must be at least 8 characters.')
+        if not re.search(r'[A-Z]', value):
+            raise forms.ValidationError('Password must include at least one uppercase letter.')
+        if not re.search(r'[a-z]', value):
+            raise forms.ValidationError('Password must include at least one lowercase letter.')
+        if not re.search(r'[0-9]', value):
+            raise forms.ValidationError('Password must include at least one number.')
+        if not re.search(r'[^a-zA-Z0-9]', value):
+            raise forms.ValidationError('Password must include at least one special character.')
+        return value
+
+    def clean(self):
+        cleaned_data = super().clean()
+        password = cleaned_data.get('password')
+        confirm  = cleaned_data.get('confirm_password')
+        if password and confirm and password != confirm:
+            self.add_error('confirm_password', 'Passwords do not match.')
+        return cleaned_data
