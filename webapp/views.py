@@ -1,10 +1,11 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib import messages
-from django.shortcuts import get_object_or_404
 from .models import CustomUserProfile, VeterinaryClinic, StaffPermission
 from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm
+from .decorators import role_required, staff_permission_required
 
 
 def _redirect_by_role(user):
@@ -41,6 +42,7 @@ def login_view(request):
     return render(request, 'webapp/login.html')
 
 
+@login_required
 def logout_view(request):
     logout(request)
     return redirect('index')
@@ -48,6 +50,7 @@ def logout_view(request):
 
 def index(request):
     return render(request, 'webapp/index.html')
+
 
 def dog_owner_rego(request):
     if request.method == 'POST':
@@ -75,6 +78,7 @@ def dog_owner_rego(request):
         form = DogOwnerRegistrationForm()
     return render(request, 'webapp/dog_owner_rego.html', {'form': form})
 
+
 def vet_clinic_rego(request):
     if request.method == 'POST':
         form = VetClinicRegistrationForm(request.POST)
@@ -101,20 +105,8 @@ def vet_clinic_rego(request):
     return render(request, 'webapp/vet_clinic_rego.html', {'form': form})
 
 
-def _is_admin(user):
-    if user.is_superuser:
-        return True
-    try:
-        return user.customuserprofile.role == 'admin'
-    except Exception:
-        return False
-
-
+@role_required('admin')
 def manage_staff(request):
-    if not _is_admin(request.user):
-        messages.error(request, 'You do not have permission to access this page.')
-        return redirect('index')
-
     form = CreateStaffAdminForm()
 
     if request.method == 'POST':
@@ -144,11 +136,8 @@ def manage_staff(request):
     })
 
 
+@role_required('admin')
 def assign_permissions(request, user_id):
-    if not _is_admin(request.user):
-        messages.error(request, 'You do not have permission to access this page.')
-        return redirect('index')
-
     staff_user = get_object_or_404(User, id=user_id)
     permission, _ = StaffPermission.objects.get_or_create(user=staff_user)
 
@@ -176,20 +165,31 @@ def assign_permissions(request, user_id):
     })
 
 
+@role_required('dog_owner')
 def dog_donor_rego(request):
     return render(request, 'webapp/dog_donor_rego.html')
 
+
+@role_required('dog_owner')
 def view_eligibility(request):
     return render(request, 'webapp/view_eligibility.html')
 
+
+@role_required('vet_clinic')
 def blood_donation_request(request):
     return render(request, 'webapp/blood_donation_request.html')
 
+
+@staff_permission_required('manage_eligibility_assessments')
 def eligibility_assessment(request):
     return render(request, 'webapp/eligibility_assessment.html')
 
+
+@staff_permission_required('perform_donor_clinic_matching')
 def donor_clinic_matching(request):
     return render(request, 'webapp/donor_clinic_matching.html')
 
+
+@staff_permission_required('manage_donation_requests')
 def record_blood_donation(request):
     return render(request, 'webapp/record_blood_donation.html')
