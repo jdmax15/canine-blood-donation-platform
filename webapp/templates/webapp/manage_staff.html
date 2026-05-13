@@ -1,0 +1,123 @@
+{% extends 'webapp/base.html' %}
+{% load static %}
+
+{% block title %}Manage Staff – Dwight's Doggy Donors{% endblock %}
+
+{% block content %}
+<script src="{% static 'webapp/validation.js' %}" defer></script>
+
+<h1>Manage Staff</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <p class="error-msg" style="text-align:center; color:{% if message.tags == 'success' %}green{% else %}red{% endif %};">
+            {{ message }}
+        </p>
+    {% endfor %}
+{% endif %}
+
+<div class="content-box">
+    <h2>Create New Account</h2>
+    <form method="post" action="{% url 'manage_staff' %}" novalidate onsubmit="return validateForm(this);">
+        {% csrf_token %}
+        <p>
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName" name="first_name" placeholder="Enter first name"
+                onblur="validateName(this, document.getElementById('firstName-error'), 'First Name', 2, 50);"
+                oninput="clearError(this, 'firstName-error');">
+            <span id="firstName-error" class="error-msg">{% if form.first_name.errors %}{{ form.first_name.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="lastName">Last Name:</label>
+            <input type="text" id="lastName" name="last_name" placeholder="Enter last name"
+                onblur="validateName(this, document.getElementById('lastName-error'), 'Last Name', 2, 50);"
+                oninput="clearError(this, 'lastName-error');">
+            <span id="lastName-error" class="error-msg">{% if form.last_name.errors %}{{ form.last_name.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="emailAddress">Email Address:</label>
+            <input type="text" id="emailAddress" name="email" placeholder="Enter email (used to log in)"
+                onblur="validateEmail(this, document.getElementById('emailAddress-error'));"
+                oninput="clearError(this, 'emailAddress-error');">
+            <span id="emailAddress-error" class="error-msg">{% if form.email.errors %}{{ form.email.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="role">Role:</label>
+            <select id="role" name="role">
+                <option value="staff" {% if form.role.value == 'staff' %}selected{% endif %}>Authorised Staff</option>
+                <option value="admin" {% if form.role.value == 'admin' %}selected{% endif %}>Administrator</option>
+            </select>
+            <span id="role-error" class="error-msg">{% if form.role.errors %}{{ form.role.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Min 8 chars, upper, lower, number, special"
+                onblur="validatePassword(this, document.getElementById('password-error'));"
+                oninput="clearError(this, 'password-error');">
+            <span id="password-error" class="error-msg">{% if form.password.errors %}{{ form.password.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="confirmPassword">Confirm Password:</label>
+            <input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm password"
+                onblur="validateConfirmPassword(this, document.getElementById('confirmPassword-error'));"
+                oninput="clearError(this, 'confirmPassword-error');">
+            <span id="confirmPassword-error" class="error-msg">{% if form.confirm_password.errors %}{{ form.confirm_password.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <input type="submit" value="Create Account">
+        </p>
+    </form>
+</div>
+
+<div class="content-box">
+    <h2>Current Staff and Administrators</h2>
+    {% if staff_profiles %}
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr style="background-color:#0086b3; color:white;">
+                    <th style="padding:10px; text-align:left;">Name</th>
+                    <th style="padding:10px; text-align:left;">Email</th>
+                    <th style="padding:10px; text-align:left;">Role</th>
+                    <th style="padding:10px; text-align:left;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for profile in staff_profiles %}
+                <tr style="border-bottom:1px solid #ccc;">
+                    <td style="padding:10px;">{{ profile.user.get_full_name }}</td>
+                    <td style="padding:10px;">{{ profile.user.email }}</td>
+                    <td style="padding:10px;">{{ profile.get_role_display }}</td>
+                    <td style="padding:10px;">
+                        {% if profile.role == 'staff' %}
+                            <a href="{% url 'assign_permissions' profile.user.id %}">Edit Permissions</a>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No staff or administrator accounts have been created yet.</p>
+    {% endif %}
+</div>
+
+<script>
+    function validateForm(theForm) {
+        validateName(theForm.first_name, document.getElementById('firstName-error'), 'First Name', 2, 50);
+        validateName(theForm.last_name, document.getElementById('lastName-error'), 'Last Name', 2, 50);
+        validateEmail(theForm.email, document.getElementById('emailAddress-error'));
+        validatePassword(theForm.password, document.getElementById('password-error'));
+        validateConfirmPassword(theForm.confirm_password, document.getElementById('confirmPassword-error'));
+        var spans = document.querySelectorAll('.error-msg');
+        for (var i = 0; i < spans.length; i++) {
+            if (spans[i].innerHTML !== "") {
+                return false;
+            }
+        }
+        return true;
+    }
+</script>
+
+{% endblock %}

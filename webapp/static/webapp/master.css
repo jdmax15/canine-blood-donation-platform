@@ -111,6 +111,33 @@ ul.site-nav li.nav-auth {
     color: white;
     font-size: 0.9rem;
     font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.2;
+}
+
+.nav-role {
+    font-size: 0.7rem;
+    font-weight: normal;
+    opacity: 0.85;
+}
+
+.messages {
+    padding: 10px 20px;
+    background-color: #fff3cd;
+}
+
+.message-error {
+    color: #cc0000;
+    margin: 4px 0;
+    font-weight: bold;
+}
+
+.message-success {
+    color: #1a7a1a;
+    margin: 4px 0;
+    font-weight: bold;
 }
 
 ul.site-nav li.nav-auth .nav-btn {

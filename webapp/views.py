@@ -2,8 +2,9 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.contrib import messages
-from .models import CustomUserProfile, VeterinaryClinic
-from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm
+from django.shortcuts import get_object_or_404
+from .models import CustomUserProfile, VeterinaryClinic, StaffPermission
+from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm
 
 
 def _redirect_by_role(user):
@@ -98,6 +99,81 @@ def vet_clinic_rego(request):
     else:
         form = VetClinicRegistrationForm()
     return render(request, 'webapp/vet_clinic_rego.html', {'form': form})
+
+
+def _is_admin(user):
+    if user.is_superuser:
+        return True
+    try:
+        return user.customuserprofile.role == 'admin'
+    except Exception:
+        return False
+
+
+def manage_staff(request):
+    if not _is_admin(request.user):
+        messages.error(request, 'You do not have permission to access this page.')
+        return redirect('index')
+
+    form = CreateStaffAdminForm()
+
+    if request.method == 'POST':
+        form = CreateStaffAdminForm(request.POST)
+        if form.is_valid():
+            role = form.cleaned_data['role']
+            new_user = User.objects.create_user(
+                username=form.cleaned_data['email'],
+                email=form.cleaned_data['email'],
+                password=form.cleaned_data['password'],
+                first_name=form.cleaned_data['first_name'],
+                last_name=form.cleaned_data['last_name'],
+            )
+            CustomUserProfile.objects.create(user=new_user, role=role)
+            if role == 'staff':
+                StaffPermission.objects.create(user=new_user)
+            messages.success(request, f'Account created for {new_user.get_full_name()}.')
+            return redirect('manage_staff')
+
+    staff_profiles = CustomUserProfile.objects.filter(
+        role__in=['staff', 'admin']
+    ).select_related('user')
+
+    return render(request, 'webapp/manage_staff.html', {
+        'form': form,
+        'staff_profiles': staff_profiles,
+    })
+
+
+def assign_permissions(request, user_id):
+    if not _is_admin(request.user):
+        messages.error(request, 'You do not have permission to access this page.')
+        return redirect('index')
+
+    staff_user = get_object_or_404(User, id=user_id)
+    permission, _ = StaffPermission.objects.get_or_create(user=staff_user)
+
+    if request.method == 'POST':
+        form = AssignPermissionsForm(request.POST)
+        if form.is_valid():
+            permission.manage_donor_registrations     = form.cleaned_data['manage_donor_registrations']
+            permission.manage_eligibility_assessments = form.cleaned_data['manage_eligibility_assessments']
+            permission.manage_donation_requests       = form.cleaned_data['manage_donation_requests']
+            permission.perform_donor_clinic_matching  = form.cleaned_data['perform_donor_clinic_matching']
+            permission.save()
+            messages.success(request, f'Permissions updated for {staff_user.get_full_name()}.')
+            return redirect('manage_staff')
+    else:
+        form = AssignPermissionsForm(initial={
+            'manage_donor_registrations':     permission.manage_donor_registrations,
+            'manage_eligibility_assessments': permission.manage_eligibility_assessments,
+            'manage_donation_requests':       permission.manage_donation_requests,
+            'perform_donor_clinic_matching':  permission.perform_donor_clinic_matching,
+        })
+
+    return render(request, 'webapp/assign_permissions.html', {
+        'form': form,
+        'staff_user': staff_user,
+    })
 
 
 def dog_donor_rego(request):
