@@ -1,0 +1,169 @@
+{% extends 'webapp/base.html' %}
+{% load static %}
+
+{% block title %}My Profile – Dwight's Doggy Donors{% endblock %}
+
+{% block content %}
+<script src="{% static 'webapp/validation.js' %}" defer></script>
+
+<h1>My Profile</h1>
+
+<div class="content-box">
+    <h2>Update Contact Details</h2>
+    <form method="post" action="{% url 'owner_profile' %}" novalidate onsubmit="return validateContactForm(this);">
+        {% csrf_token %}
+        <p>
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName" name="first_name"
+                value="{{ contact_form.first_name.value }}"
+                onblur="validateName(this, document.getElementById('firstName-error'), 'First Name', 2, 50);"
+                oninput="clearError(this, 'firstName-error');">
+            <span id="firstName-error" class="error-msg">{% if contact_form.first_name.errors %}{{ contact_form.first_name.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="lastName">Last Name:</label>
+            <input type="text" id="lastName" name="last_name"
+                value="{{ contact_form.last_name.value }}"
+                onblur="validateName(this, document.getElementById('lastName-error'), 'Last Name', 2, 50);"
+                oninput="clearError(this, 'lastName-error');">
+            <span id="lastName-error" class="error-msg">{% if contact_form.last_name.errors %}{{ contact_form.last_name.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="emailAddress">Email Address:</label>
+            <input type="text" id="emailAddress" name="email"
+                value="{{ contact_form.email.value }}"
+                onblur="validateEmail(this, document.getElementById('emailAddress-error'));"
+                oninput="clearError(this, 'emailAddress-error');">
+            <span id="emailAddress-error" class="error-msg">{% if contact_form.email.errors %}{{ contact_form.email.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="mobileNumber">Mobile Number:</label>
+            <input type="text" id="mobileNumber" name="mobile"
+                value="{{ contact_form.mobile.value }}"
+                onblur="validateMobile(this, document.getElementById('mobileNumber-error'));"
+                oninput="clearError(this, 'mobileNumber-error');">
+            <span id="mobileNumber-error" class="error-msg">{% if contact_form.mobile.errors %}{{ contact_form.mobile.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="street">Street:</label>
+            <input type="text" id="street" name="street"
+                value="{{ contact_form.street.value }}"
+                onblur="validateRequired(this, document.getElementById('street-error'), 'Street');"
+                oninput="clearError(this, 'street-error');">
+            <span id="street-error" class="error-msg">{% if contact_form.street.errors %}{{ contact_form.street.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="suburb">Suburb:</label>
+            <input type="text" id="suburb" name="suburb"
+                value="{{ contact_form.suburb.value }}"
+                onblur="validateRequired(this, document.getElementById('suburb-error'), 'Suburb');"
+                oninput="clearError(this, 'suburb-error');">
+            <span id="suburb-error" class="error-msg">{% if contact_form.suburb.errors %}{{ contact_form.suburb.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="state">State:</label>
+            <select id="state" name="state"
+                onblur="validateRequired(this, document.getElementById('state-error'), 'State');"
+                onchange="clearError(this, 'state-error');">
+                <option value="">Select state</option>
+                <option value="NSW" {% if contact_form.state.value == 'NSW' %}selected{% endif %}>New South Wales</option>
+                <option value="VIC" {% if contact_form.state.value == 'VIC' %}selected{% endif %}>Victoria</option>
+                <option value="QLD" {% if contact_form.state.value == 'QLD' %}selected{% endif %}>Queensland</option>
+                <option value="SA"  {% if contact_form.state.value == 'SA'  %}selected{% endif %}>South Australia</option>
+                <option value="WA"  {% if contact_form.state.value == 'WA'  %}selected{% endif %}>Western Australia</option>
+                <option value="TAS" {% if contact_form.state.value == 'TAS' %}selected{% endif %}>Tasmania</option>
+                <option value="NT"  {% if contact_form.state.value == 'NT'  %}selected{% endif %}>Northern Territory</option>
+                <option value="ACT" {% if contact_form.state.value == 'ACT' %}selected{% endif %}>Australian Capital Territory</option>
+            </select>
+            <span id="state-error" class="error-msg">{% if contact_form.state.errors %}{{ contact_form.state.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="postcode">Postcode:</label>
+            <input type="text" id="postcode" name="postcode" maxlength="4"
+                value="{{ contact_form.postcode.value }}"
+                onblur="validatePostcode(this, document.getElementById('postcode-error'));"
+                oninput="clearError(this, 'postcode-error');">
+            <span id="postcode-error" class="error-msg">{% if contact_form.postcode.errors %}{{ contact_form.postcode.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <input type="submit" name="update_contact" value="Save Contact Details">
+        </p>
+    </form>
+</div>
+
+<div class="content-box">
+    <h2>Change Password</h2>
+    <form method="post" action="{% url 'owner_profile' %}" novalidate onsubmit="return validatePasswordForm(this);">
+        {% csrf_token %}
+        <p>
+            <label for="currentPassword">Current Password:</label>
+            <input type="password" id="currentPassword" name="current_password" placeholder="Enter your current password"
+                onblur="validateRequired(this, document.getElementById('currentPassword-error'), 'Current Password');"
+                oninput="clearError(this, 'currentPassword-error');">
+            <span id="currentPassword-error" class="error-msg">{% if password_form.current_password.errors %}{{ password_form.current_password.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="newPassword">New Password:</label>
+            <input type="password" id="newPassword" name="new_password" placeholder="Min 8 chars, upper, lower, number, special"
+                onblur="validatePassword(this, document.getElementById('newPassword-error'));"
+                oninput="clearError(this, 'newPassword-error');">
+            <span id="newPassword-error" class="error-msg">{% if password_form.new_password.errors %}{{ password_form.new_password.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <label for="confirmNewPassword">Confirm New Password:</label>
+            <input type="password" id="confirmNewPassword" name="confirm_new_password" placeholder="Confirm new password"
+                onblur="validateConfirmNewPassword(this, document.getElementById('confirmNewPassword-error'));"
+                oninput="clearError(this, 'confirmNewPassword-error');">
+            <span id="confirmNewPassword-error" class="error-msg">{% if password_form.confirm_new_password.errors %}{{ password_form.confirm_new_password.errors.0 }}{% endif %}</span>
+        </p>
+        <p>
+            <input type="submit" name="update_password" value="Change Password">
+        </p>
+    </form>
+</div>
+
+<script>
+    function validateContactForm(theForm) {
+        validateName(theForm.first_name, document.getElementById('firstName-error'), 'First Name', 2, 50);
+        validateName(theForm.last_name, document.getElementById('lastName-error'), 'Last Name', 2, 50);
+        validateEmail(theForm.email, document.getElementById('emailAddress-error'));
+        validateMobile(theForm.mobile, document.getElementById('mobileNumber-error'));
+        validateRequired(theForm.street, document.getElementById('street-error'), 'Street');
+        validateRequired(theForm.suburb, document.getElementById('suburb-error'), 'Suburb');
+        validateRequired(theForm.state, document.getElementById('state-error'), 'State');
+        validatePostcode(theForm.postcode, document.getElementById('postcode-error'));
+        var spans = theForm.querySelectorAll('.error-msg');
+        for (var i = 0; i < spans.length; i++) {
+            if (spans[i].innerHTML !== "") return false;
+        }
+        return true;
+    }
+
+    function validatePasswordForm(theForm) {
+        validateRequired(theForm.current_password, document.getElementById('currentPassword-error'), 'Current Password');
+        validatePassword(theForm.new_password, document.getElementById('newPassword-error'));
+        validateConfirmNewPassword(theForm.confirm_new_password, document.getElementById('confirmNewPassword-error'));
+        var spans = theForm.querySelectorAll('.error-msg');
+        for (var i = 0; i < spans.length; i++) {
+            if (spans[i].innerHTML !== "") return false;
+        }
+        return true;
+    }
+
+    function validateConfirmNewPassword(element, errorSpan) {
+        var newPasswordValue = document.getElementById('newPassword').value;
+        var confirmValue = element.value;
+        if (confirmValue.length === 0) {
+            errorSpan.innerHTML = "Please confirm your new password.";
+            element.style.border = "1px solid #ff0000";
+        } else if (newPasswordValue !== confirmValue) {
+            errorSpan.innerHTML = "Passwords must match.";
+            element.style.border = "1px solid #ff0000";
+        } else {
+            errorSpan.innerHTML = "";
+            element.style.border = "1px solid #ccc";
+        }
+    }
+</script>
+
+{% endblock %}

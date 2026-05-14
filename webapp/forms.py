@@ -70,6 +70,98 @@ class CreateStaffAdminForm(forms.Form):
         return cleaned_data
 
 
+class DogOwnerProfileForm(forms.Form):
+    first_name = forms.CharField(max_length=50)
+    last_name  = forms.CharField(max_length=50)
+    email      = forms.EmailField()
+    mobile     = forms.CharField(max_length=10)
+    street     = forms.CharField(max_length=100)
+    suburb     = forms.CharField(max_length=50)
+    state      = forms.ChoiceField(choices=STATE_CHOICES)
+    postcode   = forms.CharField(max_length=4)
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._user = user
+
+    def clean_first_name(self):
+        value = self.cleaned_data['first_name'].strip()
+        if not re.match(r'^[a-zA-Z]{2,50}$', value):
+            raise forms.ValidationError('First name must be 2–50 alphabetic characters.')
+        return value
+
+    def clean_last_name(self):
+        value = self.cleaned_data['last_name'].strip()
+        if not re.match(r'^[a-zA-Z]{2,50}$', value):
+            raise forms.ValidationError('Last name must be 2–50 alphabetic characters.')
+        return value
+
+    def clean_email(self):
+        email = self.cleaned_data['email'].strip().lower()
+        qs = User.objects.filter(username=email)
+        if self._user:
+            qs = qs.exclude(pk=self._user.pk)
+        if qs.exists():
+            raise forms.ValidationError('An account with this email already exists.')
+        return email
+
+    def clean_mobile(self):
+        value = self.cleaned_data['mobile'].strip()
+        if not re.match(r'^04\d{8}$', value):
+            raise forms.ValidationError('Mobile must start with 04 and be 10 digits.')
+        return value
+
+    def clean_state(self):
+        value = self.cleaned_data['state']
+        if not value:
+            raise forms.ValidationError('Please select a state.')
+        return value
+
+    def clean_postcode(self):
+        value = self.cleaned_data['postcode'].strip()
+        if not re.match(r'^\d{4}$', value):
+            raise forms.ValidationError('Postcode must be exactly 4 digits.')
+        return value
+
+
+class UpdatePasswordForm(forms.Form):
+    current_password     = forms.CharField(widget=forms.PasswordInput)
+    new_password         = forms.CharField(widget=forms.PasswordInput)
+    confirm_new_password = forms.CharField(widget=forms.PasswordInput)
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._user = user
+
+    def clean_current_password(self):
+        value = self.cleaned_data['current_password']
+        if self._user and not self._user.check_password(value):
+            raise forms.ValidationError('Current password is incorrect.')
+        return value
+
+    def clean_new_password(self):
+        value = self.cleaned_data['new_password']
+        if len(value) < 8:
+            raise forms.ValidationError('Password must be at least 8 characters.')
+        if not re.search(r'[A-Z]', value):
+            raise forms.ValidationError('Password must include at least one uppercase letter.')
+        if not re.search(r'[a-z]', value):
+            raise forms.ValidationError('Password must include at least one lowercase letter.')
+        if not re.search(r'[0-9]', value):
+            raise forms.ValidationError('Password must include at least one number.')
+        if not re.search(r'[^a-zA-Z0-9]', value):
+            raise forms.ValidationError('Password must include at least one special character.')
+        return value
+
+    def clean(self):
+        cleaned_data = super().clean()
+        new_password = cleaned_data.get('new_password')
+        confirm      = cleaned_data.get('confirm_new_password')
+        if new_password and confirm and new_password != confirm:
+            self.add_error('confirm_new_password', 'Passwords do not match.')
+        return cleaned_data
+
+
 class AssignPermissionsForm(forms.Form):
     manage_donor_registrations     = forms.BooleanField(required=False)
     manage_eligibility_assessments = forms.BooleanField(required=False)
