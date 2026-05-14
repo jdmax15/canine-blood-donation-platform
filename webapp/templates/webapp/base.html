@@ -47,7 +47,7 @@
         <li><a href="{% url 'record_blood_donation' %}">Record Blood Donation</a></li>
     {% elif user.customuserprofile.role == 'dog_owner' %}
         <li class="sidebar-heading">My Account</li>
-        <li><a href="#">My Profile</a></li>
+        <li><a href="{% url 'owner_profile' %}">My Profile</a></li>
         <li><a href="{% url 'dog_donor_rego' %}">Register My Dog</a></li>
         <li><a href="{% url 'view_eligibility' %}">View Eligibility Status</a></li>
     {% elif user.customuserprofile.role == 'vet_clinic' %}
