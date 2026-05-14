@@ -11,6 +11,7 @@ urlpatterns = [
     path('assign-permissions/<int:user_id>/', views.assign_permissions, name='assign_permissions'),
     path('dog-donor-rego/', views.dog_donor_rego, name='dog_donor_rego'),
     path('view-eligibility/', views.view_eligibility, name='view_eligibility'),
+    path('owner-profile/', views.owner_profile, name='owner_profile'),
     path('blood-donation-request/', views.blood_donation_request, name='blood_donation_request'),
     path('eligibility-assessment/', views.eligibility_assessment, name='eligibility_assessment'),
     path('donor-clinic-matching/', views.donor_clinic_matching, name='donor_clinic_matching'),

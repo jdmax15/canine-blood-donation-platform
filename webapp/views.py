@@ -1,10 +1,10 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib import messages
 from .models import CustomUserProfile, VeterinaryClinic, StaffPermission
-from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm
+from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm, DogOwnerProfileForm, UpdatePasswordForm
 from .decorators import role_required, staff_permission_required
 
 
@@ -173,6 +173,56 @@ def dog_donor_rego(request):
 @role_required('dog_owner')
 def view_eligibility(request):
     return render(request, 'webapp/view_eligibility.html')
+
+
+@role_required('dog_owner')
+def owner_profile(request):
+    profile = request.user.customuserprofile
+
+    contact_form = DogOwnerProfileForm(user=request.user, initial={
+        'first_name': request.user.first_name,
+        'last_name':  request.user.last_name,
+        'email':      request.user.email,
+        'mobile':     profile.mobile,
+        'street':     profile.street,
+        'suburb':     profile.suburb,
+        'state':      profile.state,
+        'postcode':   profile.postcode,
+    })
+    password_form = UpdatePasswordForm(user=request.user)
+
+    if request.method == 'POST':
+        if 'update_contact' in request.POST:
+            contact_form = DogOwnerProfileForm(request.POST, user=request.user)
+            if contact_form.is_valid():
+                new_email = contact_form.cleaned_data['email']
+                request.user.first_name = contact_form.cleaned_data['first_name']
+                request.user.last_name  = contact_form.cleaned_data['last_name']
+                request.user.email      = new_email
+                request.user.username   = new_email
+                request.user.save()
+                profile.mobile   = contact_form.cleaned_data['mobile']
+                profile.street   = contact_form.cleaned_data['street']
+                profile.suburb   = contact_form.cleaned_data['suburb']
+                profile.state    = contact_form.cleaned_data['state']
+                profile.postcode = contact_form.cleaned_data['postcode']
+                profile.save()
+                messages.success(request, 'Contact details updated successfully.')
+                return redirect('owner_profile')
+
+        elif 'update_password' in request.POST:
+            password_form = UpdatePasswordForm(request.POST, user=request.user)
+            if password_form.is_valid():
+                request.user.set_password(password_form.cleaned_data['new_password'])
+                request.user.save()
+                update_session_auth_hash(request, request.user)
+                messages.success(request, 'Password updated successfully.')
+                return redirect('owner_profile')
+
+    return render(request, 'webapp/owner_profile.html', {
+        'contact_form': contact_form,
+        'password_form': password_form,
+    })
 
 
 @role_required('vet_clinic')
