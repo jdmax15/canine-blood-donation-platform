@@ -1,66 +1,122 @@
-# SEF Project Repository README Template
+# Dwight's Doggy Donors
 
-## How to use this file?
-Use this README as a short project summary for assessment and marking.
+---
 
-Keep the structure below, replace the placeholder text with your own project details, and remove any sections or prompts that are not relevant to your submission.
+## Group Name
 
-Write clearly and concisely. The goal is to help the marker quickly understand:
+**PEN Group 4**
 
-- who is in the group
-- how to set up and run the project
-- how to use the application
-- which accounts are available for testing
+---
 
-### Group Name:
+## Group Members
 
-PEN Group 4
+| Name             | Student ID |
+|------------------|------------|
+| Joel Maxwell     | 22173818   |
+| Maximus Hunt     | 22198896   |
+| Jazvir Dhadlie   | 22204025   |
+| Dominic Fares    | 22186924   |
 
-### Group Member List:
+---
 
-1. **Student 1** - Joel Maxwell, 22173818
-2. **Student 2** - Maximus Hunt, 22198896
-3. **Student 3** - Jazvir Dhadlie, 22204025
-4. **Student 4** - Dominic Fares, 22186924
+## Installation and Setup Instructions
 
-### Installation and setup instructions.
+1. Clone the repository:
+   ```
+   git clone https://github.com/WSU-COMP2021/groupproject-pen-group4.git
+   ```
+2. Create a virtual environment inside the project folder:
+   ```
+   python -m venv .venv
+   ```
+3. Activate the virtual environment:
+   - **Windows:** `.venv\Scripts\activate`
+   - **macOS/Linux:** `source .venv/bin/activate`
+4. Install dependencies:
+   ```
+   pip install -r requirements.txt
+   ```
+5. Apply database migrations:
+   ```
+   python manage.py migrate
+   ```
+6. Start the development server:
+   ```
+   python manage.py runserver
+   ```
+7. Open a browser and navigate to `http://127.0.0.1:8000/`
 
-As this is only Iteration 1, there are only .html and .css files making the setup very simple at this stage.
+---
 
-1. Clone the repository.
-2. Start the web application by opening index.html.
+## User Guide
 
-### Brief user guide for using the application.
+### Landing Page URL
 
-- Navigate around Iteration 1 of Dwight's Doggy Donors webpage by clicking the hyperlinks from index.html.
-- Each page has a "Back" button to return back to the index page.
-- Pages currently have limited functionality - to be improved in later iterations.
+`http://127.0.0.1:8000/`
 
-#### Landing Page
+### Main Web Pages
 
-- index.html acts as the landing page for Iteration 1 of Dwight's Doggy Donors.
+**Public**
+- `/` — Home page and program overview
+- `/login/` — Shared login page for all user types
+- `/dog-owner-rego/` — Register a new dog owner account
+- `/vet-clinic-rego/` — Register a new veterinary clinic account
 
-#### Main web pages and their purpose
+**Dog Owner**
+- `/owner-profile/` — Update contact details and password
+- `/dog-donor-rego/` — Enrol a dog into the blood donation program
+- `/view-eligibility/` — View donation history, eligibility status, and next eligible date
 
-- NOTE: Forms cannot be submitted and accounts are not implemented yet.
+**Veterinary Clinic**
+- `/blood-donation-request/` — Submit a routine or emergency blood donation request
 
-- **index.html** - Landing page for Dwight's Doggy Donors. Provides an overview of the canine blood donation program and navigation links to all other pages of the application.
-- **DogOwnerRego.html** - Dog Owner Registration Form. Allows dog owners to register with the system so they can enrol
-their dogs as potential blood donors and be contacted as part of the donation process.
-- **DogDonorRego.html** - Dog Donor Registration Form. Allows registered dog owners to enrol a dog into the blood
-donation program and provide initial health and consent information.
-- **ViewEligibility.html** - View Donation Eligibility and Status. Allows registered donors
-to view their assessed donation eligibility status, donation history, and information about their next
-eligible donation date.
-- **EligibilityAssessment.html** - Donor Eligibility Assessment Form. Allows authorised staff to assess,
-record, and update a dog’s eligibility to donate blood based on health and policy criteria.
-- **BloodDonationRequest.html** - Blood Donation Request Form. Allows veterinary clinics to submit re-
-quests for canine blood, including routine and emergency requests.
-- **DonorClinicMatching.html** - Donor–Clinic Matching Form. Allows authorised staff to systematically
-review and match suitable donor dogs to approved blood donation requests submitted by veterinary
-clinics.
+**Authorised Staff**
+- `/eligibility-assessment/` — Assess and record a donor dog's eligibility
+- `/donor-clinic-matching/` — Match eligible donors to blood donation requests
+- `/record-blood-donation/` — Record the outcome of a completed blood donation
 
-#### User credentials and their associated roles.
+**Administrator**
+- `/manage-staff/` — Create staff and admin accounts
+- `/assign-permissions/<id>/` — Assign permissions to staff members
 
-- No user/role functionality has been added in this iteration, will be added in a future update.
-- Currently the username/password and login fields do not function. 
+---
+
+## User Credentials
+
+| Name             | Email                       | Password  | Role               |
+|------------------|-----------------------------|-----------|--------------------|
+| admin            | admin@dog.com               | admin     | Superuser          |
+| Dwight Schrute   | dwightschrute@gmail.com     | Par6Oho!  | Administrator      |
+| West Sydney Vet  | wsv@gmail.com               | Par6Oho!  | Veterinary Clinic  |
+| Sydney Vet       | sydneyvet@gmail.com         | Par6Oho!  | Veterinary Clinic  |
+| John Smith       | johnsmith@gmail.com         | Par6Oho!  | Authorised Staff   |
+| Joel Maxwell     | joel.maxwell15@gmail.com    | Par6Oho!  | Dog Owner          |
+
+---
+
+## Test Files
+
+### Test File Locations
+
+### How to Run Tests
+
+---
+
+## Use of Generative AI
+
+**Joel Maxwell** — Claude (Anthropic)
+- **Used for:** Code generation, code explanation, debugging, and readme.md formatting.
+- **Review process:** All generated code was reviewed, tested in the browser, and manually verified against the assignment specification before being committed
+
+**Maximus Hunt** —
+- **Used for:**
+- **Review process:**
+
+**Jazvir Dhadlie** —
+- **Used for:**
+- **Review process:**
+
+**Dominic Fares** —
+- **Used for:**
+- **Review process:**
+
