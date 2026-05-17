@@ -1,130 +1,133 @@
 {% extends 'webapp/base.html' %}
 {% load static %}
 
-{% block title %}Dog Donor Registration{% endblock %}
+{% block title %}Dog Donor Registration – Dwight's Doggy Donors{% endblock %}
 
 {% block content %}
- 
-    <script src="{% static 'webapp/validation.js' %}" defer></script>
+<script src="{% static 'webapp/validation.js' %}" defer></script>
 
-    <h1>Dog Donor Registration</h1>
-    <h2>Register your dog to donate blood.</h2>
-    <p>Please complete all fields below.</p>
-    <form id="dogDonorRego" method="post" action="" novalidate onsubmit="return validateForm(this);">
+<h1>Dog Donor Registration</h1>
+<h2>Register your dog to donate blood.</h2>
+<p>Please complete all fields below.</p>
+
+<div class="content-box">
+    <form method="post" action="{% url 'dog_donor_rego' %}" novalidate onsubmit="return validateForm(this);">
         {% csrf_token %}
         <p>
-            <label for="ownerName">Owner Name:</label>
-            <input type="text" id="ownerName" name="ownerName" placeholder="Enter your full name"
-                onblur="validateFullName(this, document.getElementById('ownerName-error'), 'Owner Name', 2, 50);">
-            <span id="ownerName-error" class="error-msg"></span>
+            <label>Owner Name:</label>
+            <span>{{ request.user.get_full_name }}</span>
         </p>
-
         <p>
             <label for="dogName">Dog Name:</label>
-            <input type="text" id="dogName" name="dogName" placeholder="Enter your dog's name"
-            onblur="validateName(this, document.getElementById('dogName-error'), 'Dog Name', 1, 30);">
-            <span id="dogName-error" class="error-msg"></span>
+            <input type="text" id="dogName" name="dog_name"
+                value="{% if form.dog_name.value %}{{ form.dog_name.value }}{% endif %}"
+                placeholder="Enter your dog's name"
+                onblur="validateName(this, document.getElementById('dogName-error'), 'Dog Name', 1, 30);"
+                oninput="clearError(this, 'dogName-error');">
+            <span id="dogName-error" class="error-msg">{% if form.dog_name.errors %}{{ form.dog_name.errors.0 }}{% endif %}</span>
         </p>
         <p>
             <label for="breed">Breed:</label>
-            <input type="text" id="breed" name="breed" placeholder="Your dogs breed"
-                onblur="validateBreedName(this, document.getElementById('breed-error'), 'Breed', 2, 50);">
-            <span id="breed-error" class="error-msg"></span>
+            <input type="text" id="breed" name="breed"
+                value="{% if form.breed.value %}{{ form.breed.value }}{% endif %}"
+                placeholder="e.g. Labrador Retriever"
+                onblur="validateBreedName(this, document.getElementById('breed-error'), 'Breed', 2, 50);"
+                oninput="clearError(this, 'breed-error');">
+            <span id="breed-error" class="error-msg">{% if form.breed.errors %}{{ form.breed.errors.0 }}{% endif %}</span>
         </p>
         <p>
-            <label for="Age">Age (in years):</label>
-            <input type="text" id="age" name="age" placeholder="Dog ages (in years: 1-15)"
-                onblur="validateNumberRange(this, document.getElementById('age-error'), 'Age', 1, 15);">
-            <span id="age-error" class="error-msg"></span>
+            <label for="age">Age (years):</label>
+            <input type="text" id="age" name="age"
+                value="{% if form.age.value %}{{ form.age.value }}{% endif %}"
+                placeholder="1–15"
+                onblur="validateNumberRange(this, document.getElementById('age-error'), 'Age', 1, 15);"
+                oninput="clearError(this, 'age-error');">
+            <span id="age-error" class="error-msg">{% if form.age.errors %}{{ form.age.errors.0 }}{% endif %}</span>
         </p>
         <p>
-            <label for="weight">Weight (in KGs):</label>
-            <input type="text" id="weight" name="weight" placeholder="Dogs weight (in KGs: 1-100)"
-                onblur="validateNumberRange(this, document.getElementById('weight-error'), 'Weight', 1, 100);">
-            <span id="weight-error" class="error-msg"></span>
+            <label for="weight">Weight (kg):</label>
+            <input type="text" id="weight" name="weight"
+                value="{% if form.weight.value %}{{ form.weight.value }}{% endif %}"
+                placeholder="1–100"
+                onblur="validateNumberRange(this, document.getElementById('weight-error'), 'Weight', 1, 100);"
+                oninput="clearError(this, 'weight-error');">
+            <span id="weight-error" class="error-msg">{% if form.weight.errors %}{{ form.weight.errors.0 }}{% endif %}</span>
         </p>
         <p>
             <label>Gender:</label>
             <span>
-                <input type="radio" id="male" name="gender" value="male">
+                <input type="radio" id="male" name="gender" value="male"
+                    {% if form.gender.value == 'male' %}checked{% endif %}>
                 <label for="male">Male</label>
             </span>
             <span>
-                <input type="radio" id="female" name="gender" value="female">
+                <input type="radio" id="female" name="gender" value="female"
+                    {% if form.gender.value == 'female' %}checked{% endif %}>
                 <label for="female">Female</label>
             </span>
-            <span id="gender-error" class="error-msg"></span>
+            <span id="gender-error" class="error-msg">{% if form.gender.errors %}{{ form.gender.errors.0 }}{% endif %}</span>
         </p>
-
         <p>
             <label for="bloodType">Blood Type (if known):</label>
-            <select id="bloodType" name="bloodType">
-                <option value="">** Choose Blood Type **</option>
-                <option value="DEA1">DEA 1 (A1, A2)</option>
-                <option value="DEA3">DEA 3 (B)</option>
-                <option value="DEA4">DEA 4 (C)</option>
-                <option value="DEA5">DEA 5 (D)</option>
-                <option value="DEA6">DEA 6 (F)</option>
-                <option value="DEA7">DEA 7 (Tr)</option>
-                <option value="DEA8">DEA 8 (He)</option>
-                <option value="Dal">Dal</option>
-                <option value="Kai1">Kai-1</option>
-                <option value="Kai2">Kai-2</option>
-                <option value="unknown">Unknown</option>
+            <select id="bloodType" name="blood_type">
+                <option value=""    {% if form.blood_type.value == ''         %}selected{% endif %}>Unknown</option>
+                <option value="DEA 1.1+" {% if form.blood_type.value == 'DEA 1.1+' %}selected{% endif %}>DEA 1.1+</option>
+                <option value="DEA 1.1-" {% if form.blood_type.value == 'DEA 1.1-' %}selected{% endif %}>DEA 1.1-</option>
+                <option value="DEA 1.2+" {% if form.blood_type.value == 'DEA 1.2+' %}selected{% endif %}>DEA 1.2+</option>
+                <option value="DEA 1.2-" {% if form.blood_type.value == 'DEA 1.2-' %}selected{% endif %}>DEA 1.2-</option>
+                <option value="DEA 3"    {% if form.blood_type.value == 'DEA 3'    %}selected{% endif %}>DEA 3</option>
+                <option value="DEA 4"    {% if form.blood_type.value == 'DEA 4'    %}selected{% endif %}>DEA 4</option>
+                <option value="DEA 5"    {% if form.blood_type.value == 'DEA 5'    %}selected{% endif %}>DEA 5</option>
+                <option value="DEA 7"    {% if form.blood_type.value == 'DEA 7'    %}selected{% endif %}>DEA 7</option>
             </select>
         </p>
         <p>
-            <label for="vaccinationStatus">Vaccination Status:</label>
-            <input type="checkbox" id="vaccinationStatus" name="vaccinationStatus" value="upToDate"
+            <label for="vaccination_status">Vaccination Status:</label>
+            <input type="checkbox" id="vaccination_status" name="vaccination_status"
+                {% if form.vaccination_status.value %}checked{% endif %}
                 onclick="validateCheckBox(this, document.getElementById('vacStatus-error'));">
-            <span id="vacStatus-error" class="error-msg"></span>
             I declare my dog is currently up-to-date with required vaccinations.
+            <span id="vacStatus-error" class="error-msg">{% if form.vaccination_status.errors %}{{ form.vaccination_status.errors.0 }}{% endif %}</span>
         </p>
-        <br>
         <p>
-            <label for="healthDeclaration">Health Declaration:</label><br>
+            <label for="health_declaration">Health Declaration:</label><br>
             I declare that my dog is in a fit healthy condition and does not have any conditions that may affect its ability to donate blood.
         </p>
-  
         <p>
-            <input type="checkbox" id="healthDeclaration" name="healthDeclaration" value="declared"
+            <input type="checkbox" id="health_declaration" name="health_declaration"
+                {% if form.health_declaration.value %}checked{% endif %}
                 onclick="validateCheckBox(this, document.getElementById('healthDeclaration-error'));">
             I agree to the above health declaration.
-            <span id="healthDeclaration-error" class="error-msg" style="margin-left: 0;"></span>
+            <span id="healthDeclaration-error" class="error-msg">{% if form.health_declaration.errors %}{{ form.health_declaration.errors.0 }}{% endif %}</span>
         </p>
-
         <p>
-            <input type="submit" value="Submit">
+            <input type="submit" value="Register Dog">
         </p>
-
-
     </form>
+</div>
 
-    <script>
-
+<script>
     function validateForm(theForm) {
-        validateFullName(theForm.ownerName, document.getElementById('ownerName-error'), 'Owner Name');
-        validateName(theForm.dogName, document.getElementById('dogName-error'), 'Dog Name', 1, 30);
-        validateBreedName(theForm.breed, document.getElementById('breed-error'), 'Breed');
+        validateName(theForm.dog_name, document.getElementById('dogName-error'), 'Dog Name', 1, 30);
+        validateBreedName(theForm.breed, document.getElementById('breed-error'), 'Breed', 2, 50);
         validateNumberRange(theForm.age, document.getElementById('age-error'), 'Age', 1, 15);
         validateNumberRange(theForm.weight, document.getElementById('weight-error'), 'Weight', 1, 100);
-        validateCheckBox(theForm.vaccinationStatus, document.getElementById('vacStatus-error'));
-        validateCheckBox(theForm.healthDeclaration, document.getElementById('healthDeclaration-error'));
+        validateCheckBox(theForm.vaccination_status, document.getElementById('vacStatus-error'));
+        validateCheckBox(theForm.health_declaration, document.getElementById('healthDeclaration-error'));
 
         var genderError = document.getElementById('gender-error');
-        if (theForm.gender.value === "") {
-            genderError.innerHTML = "Please select a gender.";
+        if (theForm.gender.value === '') {
+            genderError.innerHTML = 'Please select a gender.';
         } else {
-            genderError.innerHTML = "";
+            genderError.innerHTML = '';
         }
 
-        var spans = document.querySelectorAll('.error-msg');
+        var spans = theForm.querySelectorAll('.error-msg');
         for (var i = 0; i < spans.length; i++) {
-            if (spans[i].innerHTML !== "") return false;
+            if (spans[i].innerHTML !== '') return false;
         }
         return true;
     }
-
-    </script>
+</script>
 
 {% endblock %}
