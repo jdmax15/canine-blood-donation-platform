@@ -219,6 +219,65 @@ class VetClinicRegistrationForm(forms.Form):
         return cleaned_data
 
 
+class DogDonorRegistrationForm(forms.Form):
+    GENDER_CHOICES = [
+        ('',       'Select gender'),
+        ('male',   'Male'),
+        ('female', 'Female'),
+    ]
+
+    BLOOD_TYPE_CHOICES = [
+        ('',        'Unknown'),
+        ('DEA 1.1+', 'DEA 1.1+'),
+        ('DEA 1.1-', 'DEA 1.1-'),
+        ('DEA 1.2+', 'DEA 1.2+'),
+        ('DEA 1.2-', 'DEA 1.2-'),
+        ('DEA 3',    'DEA 3'),
+        ('DEA 4',    'DEA 4'),
+        ('DEA 5',    'DEA 5'),
+        ('DEA 7',    'DEA 7'),
+    ]
+
+    dog_name           = forms.CharField(max_length=30)
+    breed              = forms.CharField(max_length=50)
+    age                = forms.IntegerField()
+    weight             = forms.IntegerField()
+    gender             = forms.ChoiceField(choices=GENDER_CHOICES)
+    blood_type         = forms.ChoiceField(choices=BLOOD_TYPE_CHOICES, required=False)
+    vaccination_status = forms.BooleanField()
+    health_declaration = forms.BooleanField()
+
+    def clean_dog_name(self):
+        value = self.cleaned_data['dog_name'].strip()
+        if not re.match(r'^[a-zA-Z ]{1,30}$', value):
+            raise forms.ValidationError('Dog name must be 1–30 alphabetic characters.')
+        return value
+
+    def clean_breed(self):
+        value = self.cleaned_data['breed'].strip()
+        if not re.match(r'^[a-zA-Z ]{2,50}$', value):
+            raise forms.ValidationError('Breed must be 2–50 alphabetic characters.')
+        return value
+
+    def clean_age(self):
+        value = self.cleaned_data['age']
+        if not 1 <= value <= 15:
+            raise forms.ValidationError('Age must be between 1 and 15 years.')
+        return value
+
+    def clean_weight(self):
+        value = self.cleaned_data['weight']
+        if not 1 <= value <= 100:
+            raise forms.ValidationError('Weight must be between 1 and 100 kg.')
+        return value
+
+    def clean_gender(self):
+        value = self.cleaned_data['gender']
+        if not value:
+            raise forms.ValidationError('Please select a gender.')
+        return value
+
+
 class DogOwnerRegistrationForm(forms.Form):
     first_name       = forms.CharField(max_length=50)
     last_name        = forms.CharField(max_length=50)

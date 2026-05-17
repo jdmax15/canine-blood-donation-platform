@@ -3,8 +3,8 @@ from django.contrib.auth import authenticate, login, logout, update_session_auth
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib import messages
-from .models import CustomUserProfile, VeterinaryClinic, StaffPermission
-from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm, DogOwnerProfileForm, UpdatePasswordForm
+from .models import CustomUserProfile, VeterinaryClinic, StaffPermission, DogDonor
+from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm, DogOwnerProfileForm, UpdatePasswordForm, DogDonorRegistrationForm
 from .decorators import role_required, staff_permission_required
 
 
@@ -167,7 +167,28 @@ def assign_permissions(request, user_id):
 
 @role_required('dog_owner')
 def dog_donor_rego(request):
-    return render(request, 'webapp/dog_donor_rego.html')
+    if request.method == 'POST':
+        form = DogDonorRegistrationForm(request.POST)
+        if form.is_valid():
+            DogDonor.objects.create(
+                owner=request.user,
+                dog_name=form.cleaned_data['dog_name'],
+                breed=form.cleaned_data['breed'],
+                age=form.cleaned_data['age'],
+                weight=form.cleaned_data['weight'],
+                gender=form.cleaned_data['gender'],
+                blood_type=form.cleaned_data['blood_type'],
+                vaccination_status=form.cleaned_data['vaccination_status'],
+                health_declaration=form.cleaned_data['health_declaration'],
+                health_status='Good',
+                eligibility_status='eligible',
+                suspension_status=False,
+            )
+            messages.success(request, f"{form.cleaned_data['dog_name']} has been registered successfully.")
+            return redirect('dog_donor_rego')
+    else:
+        form = DogDonorRegistrationForm()
+    return render(request, 'webapp/dog_donor_rego.html', {'form': form})
 
 
 @role_required('dog_owner')
