@@ -181,7 +181,7 @@ def dog_donor_rego(request):
                 vaccination_status=form.cleaned_data['vaccination_status'],
                 health_declaration=form.cleaned_data['health_declaration'],
                 health_status='Good',
-                eligibility_status='eligible',
+                eligibility_status='pending',
                 suspension_status=False,
             )
             messages.success(request, f"{form.cleaned_data['dog_name']} has been registered successfully.")

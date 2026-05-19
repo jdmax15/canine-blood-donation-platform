@@ -14,6 +14,7 @@ BLOOD_TYPE_CHOICES = [
 ]
 
 ELIGIBILITY_STATUS_CHOICES = [
+    ('pending',         'Pending Assessment'),
     ('eligible',        'Eligible'),
     ('temp_ineligible', 'Temporarily Ineligible'),
     ('perm_ineligible', 'Permanently Ineligible'),
