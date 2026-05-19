@@ -4,36 +4,36 @@
 {% block title %}View Donation Eligibility and Status{% endblock %}
 
 {% block content %}
-    
+
     <script src="{% static 'webapp/validation.js' %}"></script>
 
     <h1>View Donation Eligibility and Status</h1>
     <h2>View a specific dog's donation eligibility and status</h2>
 
-    <form id="viewEligibility" onsubmit="return validateEligibilityTest()" method="post" action="">
-        {% csrf_token %}
-        <p>
-            <label for="dog">Enter Dog Name:</label>
-            <input type="text" id="dog" name="dog" list="dog-list" onblur="validateDogSelector(this, document.getElementById('dog-error'))">
-            <datalist id="dog-list"> 
-                <option value="Dog 1">Dog 1</option>
-                <option value="Dog 2">Dog 2</option>
-                <option value="Dog 3">Dog 3</option>
-            </datalist>
-            <span id="dog-error" class="error-msg"></span>
-        </p>
+    <div class="content-box">
+        <form id="viewEligibility" onsubmit="return validateEligibilityForm(this);" method="get">
+            <p>
+                <label for="dog">Select Dog:</label>
+                <select id="dog" name="dog">
+                    <option value="">-- Select a dog --</option>
+                    {% for dog in dogs %}
+                        <option value="{{ dog.id }}">{{ dog.dog_name }}</option>
+                    {% endfor %}
+                </select>
+                <span id="dog-error" class="error-msg"></span>
+            </p>
+            <p>
+                <input type="submit" value="View Status">
+            </p>
+        </form>
+    </div>
 
-        <p>
-            <input type="submit" value="Submit">
-        </p>
-    
-
-    <div class="eligibility-details" id="eligibility-details" style="display:none">
+    <div class="content-box" id="eligibility-details" style="display:none">
         <h3>Selected Dog: <span id="dog-name"></span></h3>
 
         <p>
             Current Eligibility Status:
-            <span id="dog-status" class="dog-eligible"></span>
+            <span id="dog-status"></span>
         </p>
 
         <p>
@@ -53,117 +53,57 @@
         </p>
 
         <h4>Donation History:</h4>
-        <table>
+        <table style="width:100%; border-collapse:collapse;">
             <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Receiving Clinic</th>
-                    <th>Volume Donated</th>
+                <tr style="background-color:#0086b3; color:white;">
+                    <th style="padding:10px; text-align:left;">Date</th>
+                    <th style="padding:10px; text-align:left;">Receiving Clinic</th>
+                    <th style="padding:10px; text-align:left;">Volume Donated</th>
                 </tr>
             </thead>
             <tbody id="donation-history">
             </tbody>
         </table>
-
+        <p id="no-history" style="display:none;">No donation history recorded.</p>
     </div>
 
-    </form>
-
     <script>
-        //because we don't have the db yet we have to manually put information in here like this
-        var dogData = {
-            "Dog 1": {
-                name: "Dog 1",
-                status: "eligible",
-                statusText: "Eligible",
-                statusReason: "",
-                lastAssessment: "27/01/2026",
-                assessedBy: "Authorised Staff",
-                nextEligible: "27/03/2026",
-                history: [
-                    {date: "27/12/2025", clinic: "Veterinary Clinic 1", volume: "450ml"},
-                    {date: "27/01/2026", clinic: "Veterinary Clinic 2", volume: "200ml"}
-                ]
-            },
-            "Dog 2": {
-                name: "Dog 2",
-                status: "temp",
-                statusText: "Temporarily Ineligible",
-                statusReason: "Dog is currently recovering from donating blood.",
-                lastAssessment: "22/04/2026",
-                assessedBy: "Authorised Staff #2",
-                nextEligible: "25/06/2026",
-                history: [
-                    {date: "12/01/2026", clinic: "Veterinary Clinic 2", volume: "450ml"},
-                    {date: "22/04/2026", clinic: "Veterinary Clinic 3", volume: "300ml"}
-                ]
-            },
-            "Dog 3": {
-                name: "Dog 3",
-                status: "perm",
-                statusText: "Permanently Ineligible",
-                statusReason: "Dog does not have compatible blood type",
-                lastAssessment: "28/03/2026",
-                assessedBy: "Authorised Staff",
-                nextEligible: "N/A",
-                history: []
-            },
+        var dogData = {{ dog_data_json|safe }};
 
-            "Terror": {
-                name: "Terror",
-                status: "perm",
-                statusText: "Permanently Ineligible",
-                statusReason: "Because I said so",
-                lastAssessment: "26/04/2026",
-                assessedBy: "Authorised Staff",
-                nextEligible: "N/A",
-                history: []
-            }
-        }
-
-        function dogDetails(dogID) {
-            var dog = dogData[dogID];
-
-            if (!dog) {
-                return;
-            }
+        function showDogDetails(dogId) {
+            var dog = dogData[dogId];
+            if (!dog) return;
 
             document.getElementById('dog-name').innerHTML = dog.name;
             document.getElementById('dog-status').innerHTML = dog.statusText;
-            document.getElementById('dog-status').className = "status-" + dog.status;
+            document.getElementById('dog-status').className = 'status-' + dog.status;
             document.getElementById('dog-assessment-date').innerHTML = dog.lastAssessment;
-            document.getElementById('dog-status-reason').innerHTML = dog.statusReason;
-            document.getElementById('dog-assessed-by').innerHTML = dog.assessedBy;
+            document.getElementById('dog-status-reason').innerHTML = dog.statusReason || 'N/A';
+            document.getElementById('dog-assessed-by').innerHTML = dog.assessedBy || 'N/A';
             document.getElementById('dog-next-eligible').innerHTML = dog.nextEligible;
 
-            var rows = "";
+            var rows = '';
             for (var i = 0; i < dog.history.length; i++) {
-                rows += "<tr><td>" + dog.history[i].date + "</td><td>" + dog.history[i].clinic + "</td><td>" + dog.history[i].volume + "</td></tr>";
+                rows += '<tr style="border-bottom:1px solid #ccc;"><td style="padding:10px;">' + dog.history[i].date +
+                        '</td><td style="padding:10px;">' + dog.history[i].clinic +
+                        '</td><td style="padding:10px;">' + dog.history[i].volume + '</td></tr>';
             }
             document.getElementById('donation-history').innerHTML = rows;
+            document.getElementById('no-history').style.display = dog.history.length === 0 ? 'block' : 'none';
+            document.getElementById('eligibility-details').style.display = 'block';
         }
 
-        function validateEligibilityTest() {
-            validateDogSearch(document.getElementById('dog'), document.getElementById('dog-error'));
-
-
-            var spans = document.querySelectorAll('.error-msg');
-            for (var i = 0; i < spans.length; i++) {
-                if (spans[i].innerHTML !== "") {
-                    return false;
-                }
+        function validateEligibilityForm(theForm) {
+            var dogId = theForm.dog.value;
+            var errorSpan = document.getElementById('dog-error');
+            if (!dogId) {
+                errorSpan.innerHTML = 'Please select a dog.';
+                return false;
             }
-
-            dogDetails(document.getElementById('dog').value)
-            document.getElementById('eligibility-details').style.display = "block";
+            errorSpan.innerHTML = '';
+            showDogDetails(dogId);
             return false;
         }
-
-
-
     </script>
 
-
 {% endblock %}
-
-
