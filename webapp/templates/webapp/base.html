@@ -21,6 +21,9 @@
                     {% endif %}
                 </small>
             </span>
+            {% if unread_notification_count > 0 %}
+                <a href="{% url 'notifications' %}" class="nav-btn">Notifications ({{ unread_notification_count }})</a>
+            {% endif %}
             <a href="{% url 'logout' %}" class="nav-btn">Logout</a>
         {% else %}
             <a href="{% url 'login' %}" class="nav-btn">Login</a>
@@ -52,10 +55,12 @@
         <li><a href="{% url 'owner_profile' %}">My Profile</a></li>
         <li><a href="{% url 'dog_donor_rego' %}">Register My Dog</a></li>
         <li><a href="{% url 'view_eligibility' %}">View Eligibility Status</a></li>
+        <li><a href="{% url 'notifications' %}">Notifications</a></li>
     {% elif user.customuserprofile.role == 'vet_clinic' %}
         <li class="sidebar-heading">My Clinic</li>
         <li><a href="{% url 'blood_donation_request' %}">Submit Blood Request</a></li>
         <li><a href="#">My Requests</a></li>
+        <li><a href="{% url 'notifications' %}">Notifications</a></li>
     {% endif %}
 </ul>
 <div class="main-content">
