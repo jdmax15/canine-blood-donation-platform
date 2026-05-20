@@ -54,6 +54,10 @@ def index(request):
     return render(request, 'webapp/index.html')
 
 
+def eligibility_requirements(request):
+    return render(request, 'webapp/eligibility_requirements.html')
+
+
 def dog_owner_rego(request):
     if request.method == 'POST':
         form = DogOwnerRegistrationForm(request.POST)
