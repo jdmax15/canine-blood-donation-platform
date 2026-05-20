@@ -1,0 +1,55 @@
+{% extends 'webapp/base.html' %}
+
+{% block title %}Search Donors – Dwight's Doggy Donors{% endblock %}
+
+{% block content %}
+
+<h1>Search Donor Dogs</h1>
+<h2>Search eligible donor dogs by blood type.</h2>
+
+<div class="content-box">
+    <form method="get" action="{% url 'search_donors' %}">
+        <p>
+            <label for="blood_type">Blood Type:</label>
+            <select id="blood_type" name="blood_type">
+                <option value="">All Blood Types</option>
+                {% for value, label in blood_type_choices %}
+                    <option value="{{ value }}" {% if selected_blood_type == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <input type="submit" value="Search">
+            <a href="{% url 'search_donors' %}">Clear</a>
+        </p>
+    </form>
+</div>
+
+<div class="content-box">
+    {% if dogs %}
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr style="background-color:#0086b3; color:white;">
+                    <th style="padding:10px; text-align:left;">Dog Name</th>
+                    <th style="padding:10px; text-align:left;">Breed</th>
+                    <th style="padding:10px; text-align:left;">Blood Type</th>
+                    <th style="padding:10px; text-align:left;">Age</th>
+                    <th style="padding:10px; text-align:left;">Eligibility Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dog in dogs %}
+                <tr style="border-bottom:1px solid #ccc;">
+                    <td style="padding:10px;">{{ dog.dog_name }}</td>
+                    <td style="padding:10px;">{{ dog.breed }}</td>
+                    <td style="padding:10px;">{% if dog.blood_type %}{{ dog.blood_type }}{% else %}Unknown{% endif %}</td>
+                    <td style="padding:10px;">{{ dog.age }}</td>
+                    <td style="padding:10px;">{{ dog.get_eligibility_status_display }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No eligible donor dogs found{% if selected_blood_type %} for blood type {{ selected_blood_type }}{% endif %}.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

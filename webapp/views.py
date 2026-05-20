@@ -321,6 +321,55 @@ def approve_donor_dogs(request):
     return render(request, 'webapp/approve_donor_dogs.html', {'pending_dogs': pending_dogs})
 
 
+@role_required('staff', 'admin')
+def donor_dogs_list(request):
+    blood_type = request.GET.get('blood_type', '')
+    eligibility_status = request.GET.get('eligibility_status', '')
+
+    dogs = DogDonor.objects.select_related('owner').order_by('dog_name')
+    if blood_type:
+        dogs = dogs.filter(blood_type=blood_type)
+    if eligibility_status:
+        dogs = dogs.filter(eligibility_status=eligibility_status)
+
+    from .models import BLOOD_TYPE_CHOICES, ELIGIBILITY_STATUS_CHOICES
+    return render(request, 'webapp/donor_dogs_list.html', {
+        'dogs': dogs,
+        'blood_type_choices': BLOOD_TYPE_CHOICES,
+        'eligibility_status_choices': ELIGIBILITY_STATUS_CHOICES,
+        'selected_blood_type': blood_type,
+        'selected_eligibility_status': eligibility_status,
+    })
+
+
+@role_required('staff', 'admin')
+def donor_dog_detail(request, dog_id):
+    dog = get_object_or_404(DogDonor, id=dog_id)
+    assessments = EligibilityAssessment.objects.filter(dog=dog).select_related('assessed_by').order_by('-assessment_date')
+    donations = BloodDonation.objects.filter(dog=dog).select_related('receiving_clinic').order_by('-donation_date')
+    return render(request, 'webapp/donor_dog_detail.html', {
+        'dog': dog,
+        'assessments': assessments,
+        'donations': donations,
+    })
+
+
+@role_required('vet_clinic')
+def search_donors(request):
+    blood_type = request.GET.get('blood_type', '')
+
+    dogs = DogDonor.objects.filter(eligibility_status='eligible').order_by('dog_name')
+    if blood_type:
+        dogs = dogs.filter(blood_type=blood_type)
+
+    from .models import BLOOD_TYPE_CHOICES
+    return render(request, 'webapp/search_donors.html', {
+        'dogs': dogs,
+        'blood_type_choices': BLOOD_TYPE_CHOICES,
+        'selected_blood_type': blood_type,
+    })
+
+
 @role_required('dog_owner', 'vet_clinic')
 def notifications(request):
     user_notifications = Notification.objects.filter(user=request.user).order_by('-created_at')
