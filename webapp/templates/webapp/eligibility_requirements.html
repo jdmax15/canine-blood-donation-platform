@@ -1,0 +1,60 @@
+{% extends 'webapp/base.html' %}
+
+{% block title %}Donor Eligibility Requirements – Dwight's Doggy Donors{% endblock %}
+
+{% block content %}
+
+<h1>Donor Eligibility Requirements</h1>
+<h2>Find out if your dog may qualify to donate blood.</h2>
+
+<div class="content-box">
+    <h3>Age and Size</h3>
+    <ul>
+        <li>Dogs must be between <strong>1 and 8 years</strong> of age.</li>
+        <li>Dogs must weigh at least <strong>25 kg</strong>.</li>
+    </ul>
+</div>
+
+<div class="content-box">
+    <h3>Health Status</h3>
+    <ul>
+        <li>Dogs must be in good general health at the time of donation.</li>
+        <li>Dogs must not have any conditions that may affect their ability to donate blood safely.</li>
+        <li>Dogs with a history of serious illness or chronic disease may be ineligible.</li>
+        <li>Dogs that are pregnant, lactating, or in heat are not eligible to donate.</li>
+    </ul>
+</div>
+
+<div class="content-box">
+    <h3>Vaccination Requirements</h3>
+    <ul>
+        <li>Dogs must be <strong>up to date</strong> with all required vaccinations.</li>
+        <li>Proof of current vaccination status must be declared at registration.</li>
+    </ul>
+</div>
+
+<div class="content-box">
+    <h3>Recovery Period</h3>
+    <ul>
+        <li>Dogs must observe a mandatory <strong>recovery period between donations</strong>.</li>
+        <li>The minimum recovery period is determined by authorised staff following each donation.</li>
+        <li>Dogs will not be eligible to donate again until their next eligible donation date has passed.</li>
+    </ul>
+</div>
+
+<div class="content-box">
+    <h3>Assessment Process</h3>
+    <ul>
+        <li>All registered donor dogs are assessed by authorised staff before being approved as eligible donors.</li>
+        <li>Eligibility decisions are recorded for auditing purposes.</li>
+        <li>Dogs may be temporarily or permanently suspended from the donor pool if required.</li>
+    </ul>
+</div>
+
+<div class="content-box">
+    <h3>Ready to Register?</h3>
+    <p>If your dog meets the above requirements, you can register as a dog owner and enrol your dog into the program.</p>
+    <p><a href="{% url 'dog_owner_rego' %}">Register as a Dog Owner</a></p>
+</div>
+
+{% endblock %}

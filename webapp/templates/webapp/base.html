@@ -11,6 +11,7 @@
 
 <ul class="site-nav">
     <li><a href="{% url 'index' %}">Home</a></li>
+    <li><a href="{% url 'eligibility_requirements' %}">Eligibility Requirements</a></li>
     <li class="nav-auth">
         {% if user.is_authenticated %}
             <span class="nav-username">
