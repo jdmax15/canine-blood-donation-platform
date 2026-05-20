@@ -1,6 +1,7 @@
 import re
 from django import forms
 from django.contrib.auth.models import User
+from django.utils import timezone
 
 
 STATE_CHOICES = [
@@ -275,6 +276,56 @@ class DogDonorRegistrationForm(forms.Form):
         value = self.cleaned_data['gender']
         if not value:
             raise forms.ValidationError('Please select a gender.')
+        return value
+
+
+class BloodDonationRequestForm(forms.Form):
+    BLOOD_TYPE_CHOICES = [
+        ('',         'Select blood type'),
+        ('DEA 1.1+', 'DEA 1.1+'),
+        ('DEA 1.1-', 'DEA 1.1-'),
+        ('DEA 1.2+', 'DEA 1.2+'),
+        ('DEA 1.2-', 'DEA 1.2-'),
+        ('DEA 3',    'DEA 3'),
+        ('DEA 4',    'DEA 4'),
+        ('DEA 5',    'DEA 5'),
+        ('DEA 7',    'DEA 7'),
+    ]
+
+    URGENCY_CHOICES = [
+        ('',          'Select urgency level'),
+        ('routine',   'Routine'),
+        ('emergency', 'Emergency'),
+    ]
+
+    required_blood_type       = forms.ChoiceField(choices=BLOOD_TYPE_CHOICES)
+    quantity_required         = forms.IntegerField()
+    urgency_level             = forms.ChoiceField(choices=URGENCY_CHOICES)
+    required_date             = forms.DateField(widget=forms.DateInput(attrs={'type': 'date'}))
+    additional_clinical_notes = forms.CharField(max_length=500, required=False, widget=forms.Textarea(attrs={'rows': 3}))
+
+    def clean_required_blood_type(self):
+        value = self.cleaned_data['required_blood_type']
+        if not value:
+            raise forms.ValidationError('Please select a blood type.')
+        return value
+
+    def clean_quantity_required(self):
+        value = self.cleaned_data['quantity_required']
+        if not 1 <= value <= 10:
+            raise forms.ValidationError('Quantity must be between 1 and 10 units.')
+        return value
+
+    def clean_urgency_level(self):
+        value = self.cleaned_data['urgency_level']
+        if not value:
+            raise forms.ValidationError('Please select an urgency level.')
+        return value
+
+    def clean_required_date(self):
+        value = self.cleaned_data['required_date']
+        if value < timezone.now().date():
+            raise forms.ValidationError('Required date must be today or in the future.')
         return value
 
 
