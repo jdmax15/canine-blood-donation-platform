@@ -5,8 +5,8 @@ from django.contrib.auth import authenticate, login, logout, update_session_auth
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib import messages
-from .models import CustomUserProfile, VeterinaryClinic, StaffPermission, DogDonor, EligibilityAssessment, BloodDonation, Notification
-from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm, DogOwnerProfileForm, UpdatePasswordForm, DogDonorRegistrationForm
+from .models import CustomUserProfile, VeterinaryClinic, StaffPermission, DogDonor, EligibilityAssessment, BloodDonation, Notification, BloodDonationRequest
+from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm, DogOwnerProfileForm, UpdatePasswordForm, DogDonorRegistrationForm, BloodDonationRequestForm
 from .decorators import role_required, staff_permission_required
 
 
@@ -283,7 +283,37 @@ def owner_profile(request):
 
 @role_required('vet_clinic')
 def blood_donation_request(request):
-    return render(request, 'webapp/blood_donation_request.html')
+    clinic = request.user.veterinaryclinic
+    form = BloodDonationRequestForm()
+
+    if request.method == 'POST':
+        form = BloodDonationRequestForm(request.POST)
+        if form.is_valid():
+            BloodDonationRequest.objects.create(
+                clinic=clinic,
+                required_blood_type=form.cleaned_data['required_blood_type'],
+                quantity_required=form.cleaned_data['quantity_required'],
+                urgency_level=form.cleaned_data['urgency_level'],
+                required_date=form.cleaned_data['required_date'],
+                additional_clinical_notes=form.cleaned_data['additional_clinical_notes'],
+            )
+            messages.success(request, 'Blood donation request submitted successfully.')
+            return redirect('clinic_requests')
+
+    return render(request, 'webapp/blood_donation_request.html', {
+        'form': form,
+        'clinic': clinic,
+    })
+
+
+@role_required('vet_clinic')
+def clinic_requests(request):
+    clinic = request.user.veterinaryclinic
+    requests_list = BloodDonationRequest.objects.filter(clinic=clinic).order_by('-required_date')
+    return render(request, 'webapp/clinic_requests.html', {
+        'requests': requests_list,
+        'clinic': clinic,
+    })
 
 
 @staff_permission_required('manage_eligibility_assessments')

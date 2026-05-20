@@ -21,4 +21,5 @@ urlpatterns = [
     path('donor-dogs/', views.donor_dogs_list, name='donor_dogs_list'),
     path('donor-dogs/<int:dog_id>/', views.donor_dog_detail, name='donor_dog_detail'),
     path('search-donors/', views.search_donors, name='search_donors'),
+    path('clinic-requests/', views.clinic_requests, name='clinic_requests'),
 ]
