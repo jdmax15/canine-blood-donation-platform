@@ -17,4 +17,5 @@ urlpatterns = [
     path('donor-clinic-matching/', views.donor_clinic_matching, name='donor_clinic_matching'),
     path('record-blood-donation/', views.record_blood_donation, name='record_blood_donation'),
     path('approve-donor-dogs/', views.approve_donor_dogs, name='approve_donor_dogs'),
+    path('notifications/', views.notifications, name='notifications'),
 ]
