@@ -1,10 +1,11 @@
+import json
 from datetime import date
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib import messages
-from .models import CustomUserProfile, VeterinaryClinic, StaffPermission, DogDonor, EligibilityAssessment
+from .models import CustomUserProfile, VeterinaryClinic, StaffPermission, DogDonor, EligibilityAssessment, BloodDonation
 from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm, DogOwnerProfileForm, UpdatePasswordForm, DogDonorRegistrationForm
 from .decorators import role_required, staff_permission_required
 
@@ -194,7 +195,40 @@ def dog_donor_rego(request):
 
 @role_required('dog_owner')
 def view_eligibility(request):
-    return render(request, 'webapp/view_eligibility.html')
+    STATUS_CSS = {
+        'eligible':       'eligible',
+        'temp_ineligible': 'temp',
+        'perm_ineligible': 'perm',
+        'pending':         'pending',
+    }
+
+    dogs = DogDonor.objects.filter(owner=request.user)
+    dog_data = {}
+    for dog in dogs:
+        latest = EligibilityAssessment.objects.filter(dog=dog).order_by('-assessment_date').first()
+        donations = BloodDonation.objects.filter(dog=dog).select_related('receiving_clinic').order_by('donation_date')
+        dog_data[str(dog.id)] = {
+            'name':         dog.dog_name,
+            'status':       STATUS_CSS.get(dog.eligibility_status, 'pending'),
+            'statusText':   dog.get_eligibility_status_display(),
+            'statusReason': latest.reason_for_ineligibility if latest else '',
+            'lastAssessment': latest.assessment_date.strftime('%d/%m/%Y') if latest else 'Not yet assessed',
+            'assessedBy':   latest.assessed_by.get_full_name() if latest else '',
+            'nextEligible': dog.next_eligible_date.strftime('%d/%m/%Y') if dog.next_eligible_date else 'N/A',
+            'history': [
+                {
+                    'date':   d.donation_date.strftime('%d/%m/%Y'),
+                    'clinic': d.receiving_clinic.clinic_name,
+                    'volume': f'{d.volume_donated}ml',
+                }
+                for d in donations
+            ],
+        }
+
+    return render(request, 'webapp/view_eligibility.html', {
+        'dogs': dogs,
+        'dog_data_json': json.dumps(dog_data),
+    })
 
 
 @role_required('dog_owner')
