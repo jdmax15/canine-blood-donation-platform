@@ -37,11 +37,13 @@
         <li><a href="{% url 'manage_staff' %}">Manage Staff</a></li>
         <li><a href="#">Eligibility Policies</a></li>
         <li class="sidebar-heading">Donor Management</li>
+        <li><a href="{% url 'approve_donor_dogs' %}">Approve Donor Dogs</a></li>
         <li><a href="{% url 'eligibility_assessment' %}">Eligibility Assessment</a></li>
         <li><a href="{% url 'donor_clinic_matching' %}">Donor-Clinic Matching</a></li>
         <li><a href="{% url 'record_blood_donation' %}">Record Blood Donation</a></li>
     {% elif user.customuserprofile.role == 'staff' %}
         <li class="sidebar-heading">Donor Management</li>
+        <li><a href="{% url 'approve_donor_dogs' %}">Approve Donor Dogs</a></li>
         <li><a href="{% url 'eligibility_assessment' %}">Eligibility Assessment</a></li>
         <li><a href="{% url 'donor_clinic_matching' %}">Donor-Clinic Matching</a></li>
         <li><a href="{% url 'record_blood_donation' %}">Record Blood Donation</a></li>

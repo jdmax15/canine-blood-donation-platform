@@ -1,9 +1,10 @@
+from datetime import date
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib import messages
-from .models import CustomUserProfile, VeterinaryClinic, StaffPermission, DogDonor
+from .models import CustomUserProfile, VeterinaryClinic, StaffPermission, DogDonor, EligibilityAssessment
 from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm, DogOwnerProfileForm, UpdatePasswordForm, DogDonorRegistrationForm
 from .decorators import role_required, staff_permission_required
 
@@ -181,7 +182,7 @@ def dog_donor_rego(request):
                 vaccination_status=form.cleaned_data['vaccination_status'],
                 health_declaration=form.cleaned_data['health_declaration'],
                 health_status='Good',
-                eligibility_status='eligible',
+                eligibility_status='pending',
                 suspension_status=False,
             )
             messages.success(request, f"{form.cleaned_data['dog_name']} has been registered successfully.")
@@ -264,3 +265,23 @@ def donor_clinic_matching(request):
 @staff_permission_required('manage_donation_requests')
 def record_blood_donation(request):
     return render(request, 'webapp/record_blood_donation.html')
+
+
+@staff_permission_required('manage_donor_registrations')
+def approve_donor_dogs(request):
+    if request.method == 'POST':
+        dog_id = request.POST.get('dog_id')
+        dog = get_object_or_404(DogDonor, id=dog_id, eligibility_status='pending')
+        dog.eligibility_status = 'eligible'
+        dog.save()
+        EligibilityAssessment.objects.create(
+            dog=dog,
+            assessed_by=request.user,
+            eligibility_status='eligible',
+            assessment_date=date.today(),
+        )
+        messages.success(request, f'{dog.dog_name} has been approved as an eligible donor.')
+        return redirect('approve_donor_dogs')
+
+    pending_dogs = DogDonor.objects.filter(eligibility_status='pending').select_related('owner')
+    return render(request, 'webapp/approve_donor_dogs.html', {'pending_dogs': pending_dogs})
