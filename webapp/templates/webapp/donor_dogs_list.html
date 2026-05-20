@@ -1,0 +1,70 @@
+{% extends 'webapp/base.html' %}
+
+{% block title %}Donor Dogs – Dwight's Doggy Donors{% endblock %}
+
+{% block content %}
+
+<h1>Donor Dogs</h1>
+<h2>Search and filter all registered donor dogs.</h2>
+
+<div class="content-box">
+    <form method="get" action="{% url 'donor_dogs_list' %}">
+        <p>
+            <label for="blood_type">Blood Type:</label>
+            <select id="blood_type" name="blood_type">
+                <option value="">All Blood Types</option>
+                {% for value, label in blood_type_choices %}
+                    <option value="{{ value }}" {% if selected_blood_type == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="eligibility_status">Eligibility Status:</label>
+            <select id="eligibility_status" name="eligibility_status">
+                <option value="">All Statuses</option>
+                {% for value, label in eligibility_status_choices %}
+                    <option value="{{ value }}" {% if selected_eligibility_status == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+
+            <input type="submit" value="Filter">
+            <a href="{% url 'donor_dogs_list' %}">Clear</a>
+        </p>
+    </form>
+</div>
+
+<div class="content-box">
+    {% if dogs %}
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr style="background-color:#0086b3; color:white;">
+                    <th style="padding:10px; text-align:left;">Dog Name</th>
+                    <th style="padding:10px; text-align:left;">Breed</th>
+                    <th style="padding:10px; text-align:left;">Blood Type</th>
+                    <th style="padding:10px; text-align:left;">Age</th>
+                    <th style="padding:10px; text-align:left;">Weight (kg)</th>
+                    <th style="padding:10px; text-align:left;">Eligibility Status</th>
+                    <th style="padding:10px; text-align:left;">Owner</th>
+                    <th style="padding:10px; text-align:left;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dog in dogs %}
+                <tr style="border-bottom:1px solid #ccc;">
+                    <td style="padding:10px;">{{ dog.dog_name }}</td>
+                    <td style="padding:10px;">{{ dog.breed }}</td>
+                    <td style="padding:10px;">{% if dog.blood_type %}{{ dog.blood_type }}{% else %}Unknown{% endif %}</td>
+                    <td style="padding:10px;">{{ dog.age }}</td>
+                    <td style="padding:10px;">{{ dog.weight }}</td>
+                    <td style="padding:10px;">{{ dog.get_eligibility_status_display }}</td>
+                    <td style="padding:10px;">{{ dog.owner.get_full_name }}</td>
+                    <td style="padding:10px;"><a href="{% url 'donor_dog_detail' dog.id %}">View Details</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No donor dogs found matching the selected filters.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

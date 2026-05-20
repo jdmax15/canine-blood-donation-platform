@@ -41,12 +41,14 @@
         <li><a href="#">Eligibility Policies</a></li>
         <li class="sidebar-heading">Donor Management</li>
         <li><a href="{% url 'approve_donor_dogs' %}">Approve Donor Dogs</a></li>
+        <li><a href="{% url 'donor_dogs_list' %}">View Donor Dogs</a></li>
         <li><a href="{% url 'eligibility_assessment' %}">Eligibility Assessment</a></li>
         <li><a href="{% url 'donor_clinic_matching' %}">Donor-Clinic Matching</a></li>
         <li><a href="{% url 'record_blood_donation' %}">Record Blood Donation</a></li>
     {% elif user.customuserprofile.role == 'staff' %}
         <li class="sidebar-heading">Donor Management</li>
         <li><a href="{% url 'approve_donor_dogs' %}">Approve Donor Dogs</a></li>
+        <li><a href="{% url 'donor_dogs_list' %}">View Donor Dogs</a></li>
         <li><a href="{% url 'eligibility_assessment' %}">Eligibility Assessment</a></li>
         <li><a href="{% url 'donor_clinic_matching' %}">Donor-Clinic Matching</a></li>
         <li><a href="{% url 'record_blood_donation' %}">Record Blood Donation</a></li>
@@ -60,6 +62,7 @@
         <li class="sidebar-heading">My Clinic</li>
         <li><a href="{% url 'blood_donation_request' %}">Submit Blood Request</a></li>
         <li><a href="#">My Requests</a></li>
+        <li><a href="{% url 'search_donors' %}">Search Donors</a></li>
         <li><a href="{% url 'notifications' %}">Notifications</a></li>
     {% endif %}
 </ul>

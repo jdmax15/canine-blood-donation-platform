@@ -1,0 +1,96 @@
+{% extends 'webapp/base.html' %}
+
+{% block title %}{{ dog.dog_name }} – Dwight's Doggy Donors{% endblock %}
+
+{% block content %}
+
+<h1>{{ dog.dog_name }}</h1>
+<h2>Detailed donor dog information.</h2>
+
+<div class="content-box">
+    <h3>Dog Details</h3>
+    <p><label>Breed:</label> {{ dog.breed }}</p>
+    <p><label>Age:</label> {{ dog.age }} years</p>
+    <p><label>Weight:</label> {{ dog.weight }} kg</p>
+    <p><label>Gender:</label> {{ dog.get_gender_display }}</p>
+    <p><label>Blood Type:</label> {% if dog.blood_type %}{{ dog.blood_type }}{% else %}Unknown{% endif %}</p>
+    <p><label>Health Status:</label> {{ dog.health_status }}</p>
+    <p><label>Vaccination Status:</label> {% if dog.vaccination_status %}Up to date{% else %}Not up to date{% endif %}</p>
+    <p><label>Eligibility Status:</label> {{ dog.get_eligibility_status_display }}</p>
+    <p><label>Next Eligible Date:</label> {% if dog.next_eligible_date %}{{ dog.next_eligible_date|date:"d/m/Y" }}{% else %}N/A{% endif %}</p>
+    <p><label>Suspension Status:</label> {% if dog.suspension_status %}Suspended{% else %}Active{% endif %}</p>
+</div>
+
+<div class="content-box">
+    <h3>Owner Details</h3>
+    <p><label>Name:</label> {{ dog.owner.get_full_name }}</p>
+    <p><label>Email:</label> {{ dog.owner.email }}</p>
+    {% with profile=dog.owner.customuserprofile %}
+        <p><label>Mobile:</label> {{ profile.mobile }}</p>
+        <p><label>Address:</label> {{ profile.street }}, {{ profile.suburb }}, {{ profile.state }} {{ profile.postcode }}</p>
+    {% endwith %}
+</div>
+
+<div class="content-box">
+    <h3>Eligibility Assessment History</h3>
+    {% if assessments %}
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr style="background-color:#0086b3; color:white;">
+                    <th style="padding:10px; text-align:left;">Date</th>
+                    <th style="padding:10px; text-align:left;">Outcome</th>
+                    <th style="padding:10px; text-align:left;">Assessed By</th>
+                    <th style="padding:10px; text-align:left;">Reason for Ineligibility</th>
+                    <th style="padding:10px; text-align:left;">Next Eligible Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for assessment in assessments %}
+                <tr style="border-bottom:1px solid #ccc;">
+                    <td style="padding:10px;">{{ assessment.assessment_date|date:"d/m/Y" }}</td>
+                    <td style="padding:10px;">{{ assessment.get_eligibility_status_display }}</td>
+                    <td style="padding:10px;">{{ assessment.assessed_by.get_full_name }}</td>
+                    <td style="padding:10px;">{% if assessment.reason_for_ineligibility %}{{ assessment.reason_for_ineligibility }}{% else %}—{% endif %}</td>
+                    <td style="padding:10px;">{% if assessment.next_eligible_date %}{{ assessment.next_eligible_date|date:"d/m/Y" }}{% else %}—{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No eligibility assessments recorded.</p>
+    {% endif %}
+</div>
+
+<div class="content-box">
+    <h3>Donation History</h3>
+    {% if donations %}
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr style="background-color:#0086b3; color:white;">
+                    <th style="padding:10px; text-align:left;">Date</th>
+                    <th style="padding:10px; text-align:left;">Receiving Clinic</th>
+                    <th style="padding:10px; text-align:left;">Volume (ml)</th>
+                    <th style="padding:10px; text-align:left;">Outcome</th>
+                    <th style="padding:10px; text-align:left;">Recovery End Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for donation in donations %}
+                <tr style="border-bottom:1px solid #ccc;">
+                    <td style="padding:10px;">{{ donation.donation_date|date:"d/m/Y" }}</td>
+                    <td style="padding:10px;">{{ donation.receiving_clinic.clinic_name }}</td>
+                    <td style="padding:10px;">{{ donation.volume_donated }}</td>
+                    <td style="padding:10px;">{{ donation.get_donation_outcome_display }}</td>
+                    <td style="padding:10px;">{{ donation.recovery_period_end_date|date:"d/m/Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No donation history recorded.</p>
+    {% endif %}
+</div>
+
+<p><a href="{% url 'donor_dogs_list' %}">← Back to Donor Dogs</a></p>
+
+{% endblock %}
