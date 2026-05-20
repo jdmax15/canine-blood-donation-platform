@@ -5,7 +5,7 @@ from django.contrib.auth import authenticate, login, logout, update_session_auth
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib import messages
-from .models import CustomUserProfile, VeterinaryClinic, StaffPermission, DogDonor, EligibilityAssessment, BloodDonation
+from .models import CustomUserProfile, VeterinaryClinic, StaffPermission, DogDonor, EligibilityAssessment, BloodDonation, Notification
 from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm, DogOwnerProfileForm, UpdatePasswordForm, DogDonorRegistrationForm
 from .decorators import role_required, staff_permission_required
 
@@ -319,3 +319,14 @@ def approve_donor_dogs(request):
 
     pending_dogs = DogDonor.objects.filter(eligibility_status='pending').select_related('owner')
     return render(request, 'webapp/approve_donor_dogs.html', {'pending_dogs': pending_dogs})
+
+
+@role_required('dog_owner', 'vet_clinic')
+def notifications(request):
+    user_notifications = Notification.objects.filter(user=request.user).order_by('-created_at')
+    unread_count = user_notifications.filter(read_status=False).count()
+    user_notifications.filter(read_status=False).update(read_status=True)
+    return render(request, 'webapp/notifications.html', {
+        'notifications': user_notifications,
+        'unread_count': unread_count,
+    })

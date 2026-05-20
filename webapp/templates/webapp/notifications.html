@@ -1,0 +1,41 @@
+{% extends 'webapp/base.html' %}
+
+{% block title %}Notifications – Dwight's Doggy Donors{% endblock %}
+
+{% block content %}
+
+<h1>Notifications</h1>
+{% if unread_count > 0 %}
+    <h2>You had {{ unread_count }} unread notification{{ unread_count|pluralize }}.</h2>
+{% else %}
+    <h2>You have no new notifications.</h2>
+{% endif %}
+
+<div class="content-box">
+    {% if notifications %}
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr style="background-color:#0086b3; color:white;">
+                    <th style="padding:10px; text-align:left;">Date</th>
+                    <th style="padding:10px; text-align:left;">Type</th>
+                    <th style="padding:10px; text-align:left;">Message</th>
+                    <th style="padding:10px; text-align:left;">Dog</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for notification in notifications %}
+                <tr style="border-bottom:1px solid #ccc; {% if not notification.read_status %}background-color:#f0f8ff;{% endif %}">
+                    <td style="padding:10px;">{{ notification.created_at|date:"d/m/Y H:i" }}</td>
+                    <td style="padding:10px;">{{ notification.notification_type }}</td>
+                    <td style="padding:10px;">{{ notification.message }}</td>
+                    <td style="padding:10px;">{% if notification.related_dog %}{{ notification.related_dog.dog_name }}{% else %}—{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>You have no notifications.</p>
+    {% endif %}
+</div>
+
+{% endblock %}
