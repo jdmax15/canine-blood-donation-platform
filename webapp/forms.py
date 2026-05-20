@@ -1,7 +1,9 @@
 import re
 from django import forms
+from .models import EligibilityAssessment, DogDonor
 from django.contrib.auth.models import User
 from django.utils import timezone
+from datetime import date
 
 
 STATE_CHOICES = [
@@ -397,4 +399,64 @@ class DogOwnerRegistrationForm(forms.Form):
         confirm  = cleaned_data.get('confirm_password')
         if password and confirm and password != confirm:
             self.add_error('confirm_password', 'Passwords do not match.')
+        return cleaned_data
+    
+class EligibilityAssessmentForm(forms.ModelForm):
+    class Meta:
+        model = EligibilityAssessment
+        fields = ['dog',
+                  'eligibility_status',
+                  'reason_for_ineligibility',
+                  'next_eligible_date',
+                  'decision_notes',
+                  'assessment_date'
+                  ]
+        
+    owner = forms.ModelChoiceField(
+        queryset=User.objects.filter(customuserprofile__role='dog_owner').order_by('username'),
+        label="Dog Owner",
+        empty_label="Select an owner: ",
+        widget=forms.Select(attrs={'class': 'form-control'})
+    )
+        
+    dog = forms.ModelChoiceField(
+        queryset=DogDonor.objects.none(),
+        label = "Dog",
+        widget=forms.Select(attrs={'class': 'form-control'})
+    )
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['eligibility_status'].choices = [
+            ('', '--- Select Status ---'),
+            ('eligible', 'Eligibile'),
+            ('temp_ineligible', 'Temporary Ineligible'),
+            ('perm_ineligible', 'Permanently Ineligible')
+        ]
+        self.fields['next_eligible_date'].required = False
+        self.fields['assessment_date'].required = True
+        
+
+            
+    def clean_assessment_date(self):
+        assessment_date = self.cleaned_data.get('assessment_date')
+        if assessment_date and assessment_date > date.today():
+            raise forms.ValidationError('Assessment date cannot be in the future')  
+        return assessment_date   
+            
+    def clean(self):
+        cleaned_data = super().clean()
+        status = cleaned_data.get('eligibility_status')
+        reason = cleaned_data.get('reason_for_ineligibility')
+        next_date = cleaned_data.get('next_eligible_date')
+        
+        if status in ('temp_ineligible', 'perm_ineligible'):
+            if not reason or len(reason) < 5:
+                self.add_error('reason_for_ineligibility', 'Please provide a reason (5 characters or more)')
+                
+        if status == 'temp_ineligible' and not next_date == 0:
+            if not next_date:
+                self.add_error('next_eligible_date', 'Please provide an eligible date for a dog that is marked temporary ineligble')
+            elif next_date <= date.today():
+                self.add_error('next_eligible_date', 'Please give a valid date in the future if the dog is temporarily ineligble.')
+                
         return cleaned_data
