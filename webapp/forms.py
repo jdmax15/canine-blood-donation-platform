@@ -427,7 +427,7 @@ class EligibilityAssessmentForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['eligibility_status'].choices = [
-            ('', '--- Select Status ---'),
+            ('', '** Select Status **'),
             ('eligible', 'Eligibile'),
             ('temp_ineligible', 'Temporary Ineligible'),
             ('perm_ineligible', 'Permanently Ineligible')

@@ -5,7 +5,7 @@ from django.contrib.auth import authenticate, login, logout, update_session_auth
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib import messages
-from django.http import JsonReponse
+from django.http import JsonResponse
 from .models import CustomUserProfile, VeterinaryClinic, StaffPermission, DogDonor, EligibilityAssessment, BloodDonation, Notification, BloodDonationRequest
 from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm, DogOwnerProfileForm, UpdatePasswordForm, DogDonorRegistrationForm, BloodDonationRequestForm, EligibilityAssessmentForm
 from .decorators import role_required, staff_permission_required
@@ -87,7 +87,7 @@ def dog_owner_rego(request):
 
 def get_dogs_by_owner(request, owner_id):
     dogs = DogDonor.objects.filter(owner_id=owner_id).values('id', 'dog_name')
-    return JsonReponse(list(dogs), safe = False)
+    return JsonResponse(list(dogs), safe = False)
 
 def vet_clinic_rego(request):
     if request.method == 'POST':

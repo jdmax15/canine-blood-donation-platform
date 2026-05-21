@@ -13,13 +13,21 @@
     <form id="eligibilityAssessment" novalidate onsubmit="return validateEligibilityAssessment()" method="post" action="">
         {% csrf_token %}
         <p>
-            <label for="dog">Enter Dog Name:</label>
-            <input type="text" name="dog" id="dog" list="dog-list" placeholder="Start Typing..." onblur="validateDogSelector(this, document.getElementById('dog-error'))">
-            <datalist id="dog-list">
-                <option value="Dog 1">Dog 1</option>
-                <option value="Dog 2">Dog 2</option>
-                <option value="Dog 3">Dog 3</option>
-            </datalist>
+            <label for="owner">Select Dog Owner:</label>
+            <select id="ownerSelect" onchange="fetchDogs(this.value)">
+                <option value="">** Select Owner **</option>
+                {% for owner in form.owner.field.queryset %}
+                    <option value="{{ owner.id }}">{{ owner.email }}</option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>
+            <label for="dog">Select Dog:</label>
+            <select name="dog" id="dog" 
+                    onblur="validateDogSelector(this, document.getElementById('dog-error'))">
+                <option value="">** Select a dog owner first **</option>
+            </select>
             <span id="dog-error" class="error-msg"></span>
         </p>
 
@@ -93,8 +101,28 @@
             }
         }
         return true;
+
+        
     }
     
+        function fetchDogs(ownerId) {
+        var dogSelect = document.getElementById('dog');
+        dogSelect.innerHTML = '<option value="">-- Select Dog --</option>';
+        
+        if (ownerId === '') return;
+        
+        fetch('/get-dogs/' + ownerId + '/')
+            .then(function(response) { return response.json(); })
+            .then(function(dogs) {
+                dogs.forEach(function(dog) {
+                    var option = document.createElement('option');
+                    option.value = dog.id;
+                    option.text = dog.dog_name;
+                    dogSelect.appendChild(option);
+                });
+            });
+    }
+        
     </script>
 
 
