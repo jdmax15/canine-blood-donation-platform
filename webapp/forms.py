@@ -1,9 +1,9 @@
 import re
 from django import forms
-from .models import EligibilityAssessment, DogDonor
+from .models import EligibilityAssessment, DogDonor, BloodDonation, BloodDonationRequest, VeterinaryClinic
 from django.contrib.auth.models import User
 from django.utils import timezone
-from datetime import date
+from datetime import date, timedelta
 
 
 STATE_CHOICES = [
@@ -428,7 +428,7 @@ class EligibilityAssessmentForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.fields['eligibility_status'].choices = [
             ('', '** Select Status **'),
-            ('eligible', 'Eligibile'),
+            ('eligible', 'Eligible'),
             ('temp_ineligible', 'Temporary Ineligible'),
             ('perm_ineligible', 'Permanently Ineligible')
         ]
@@ -453,10 +453,94 @@ class EligibilityAssessmentForm(forms.ModelForm):
             if not reason or len(reason) < 5:
                 self.add_error('reason_for_ineligibility', 'Please provide a reason (5 characters or more)')
                 
-        if status == 'temp_ineligible' and not next_date == 0:
+        if status == 'temp_ineligible':
             if not next_date:
-                self.add_error('next_eligible_date', 'Please provide an eligible date for a dog that is marked temporary ineligble')
+                self.add_error('next_eligible_date', 'Please provide an eligible date for a dog that is marked temporarily ineligible')
             elif next_date <= date.today():
-                self.add_error('next_eligible_date', 'Please give a valid date in the future if the dog is temporarily ineligble.')
-                
+                self.add_error('next_eligible_date', 'Please give a valid date in the future if the dog is temporarily ineligible.')
+
         return cleaned_data
+
+
+class BloodDonationForm(forms.Form):
+    DONATION_OUTCOME_CHOICES = [
+        ('', 'Select outcome'),
+        ('successful', 'Successful'),
+        ('complications', 'Complications'),
+        ('incomplete', 'Incomplete'),
+    ]
+
+    dog = forms.ModelChoiceField(
+        queryset=DogDonor.objects.filter(eligibility_status='eligible'),
+        label="Donor Dog",
+        widget=forms.Select(attrs={'class': 'form-control'})
+    )
+    request = forms.ModelChoiceField(
+        queryset=BloodDonationRequest.objects.filter(request_status='matched'),
+        label="Blood Request",
+        widget=forms.Select(attrs={'class': 'form-control'})
+    )
+    donation_date = forms.DateField(
+        widget=forms.DateInput(attrs={'type': 'date', 'class': 'form-control'}),
+        label="Donation Date"
+    )
+    receiving_clinic = forms.ModelChoiceField(
+        queryset=VeterinaryClinic.objects.all(),
+        label="Receiving Clinic",
+        widget=forms.Select(attrs={'class': 'form-control'})
+    )
+    volume_donated = forms.IntegerField(
+        min_value=1,
+        max_value=500,
+        label="Volume Donated (ml)",
+        widget=forms.NumberInput(attrs={'class': 'form-control'})
+    )
+    donation_outcome = forms.ChoiceField(
+        choices=DONATION_OUTCOME_CHOICES,
+        label="Donation Outcome",
+        widget=forms.Select(attrs={'class': 'form-control'})
+    )
+    recovery_period_end_date = forms.DateField(
+        widget=forms.DateInput(attrs={'type': 'date', 'class': 'form-control'}),
+        label="Recovery Period End Date",
+        help_text="Date when the dog can donate again"
+    )
+    post_donation_notes = forms.CharField(
+        max_length=500,
+        required=False,
+        label="Post-Donation Notes",
+        widget=forms.Textarea(attrs={'rows': 4, 'class': 'form-control', 'placeholder': 'Record any notes or complications'}),
+        help_text="Character limit: 500"
+    )
+
+    def clean_donation_date(self):
+        value = self.cleaned_data.get('donation_date')
+        if value and value > date.today():
+            raise forms.ValidationError('Donation date cannot be in the future.')
+        return value
+
+    def clean_volume_donated(self):
+        value = self.cleaned_data.get('volume_donated')
+        if value and not 1 <= value <= 500:
+            raise forms.ValidationError('Volume must be between 1 and 500 ml.')
+        return value
+
+    def clean_donation_outcome(self):
+        value = self.cleaned_data.get('donation_outcome')
+        if not value:
+            raise forms.ValidationError('Please select a donation outcome.')
+        return value
+
+    def clean_recovery_period_end_date(self):
+        value = self.cleaned_data.get('recovery_period_end_date')
+        if value and value < date.today():
+            raise forms.ValidationError('Recovery period end date must be today or in the future.')
+        return value
+
+    def clean_post_donation_notes(self):
+        value = self.cleaned_data.get('post_donation_notes', '').strip()
+        if len(value) > 500:
+            raise forms.ValidationError('Notes must be 500 characters or fewer.')
+        return value
+
+

@@ -7,8 +7,9 @@ from django.contrib.auth.models import User
 from django.contrib import messages
 from django.http import JsonResponse
 from .models import CustomUserProfile, VeterinaryClinic, StaffPermission, DogDonor, EligibilityAssessment, BloodDonation, Notification, BloodDonationRequest
-from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm, DogOwnerProfileForm, UpdatePasswordForm, DogDonorRegistrationForm, BloodDonationRequestForm, EligibilityAssessmentForm
+from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm, DogOwnerProfileForm, UpdatePasswordForm, DogDonorRegistrationForm, BloodDonationRequestForm, EligibilityAssessmentForm, BloodDonationForm
 from .decorators import role_required, staff_permission_required
+
 
 
 def _redirect_by_role(user):
@@ -85,9 +86,11 @@ def dog_owner_rego(request):
         form = DogOwnerRegistrationForm()
     return render(request, 'webapp/dog_owner_rego.html', {'form': form})
 
+@login_required
+@role_required('admin', 'staff')
 def get_dogs_by_owner(request, owner_id):
     dogs = DogDonor.objects.filter(owner_id=owner_id).values('id', 'dog_name')
-    return JsonResponse(list(dogs), safe = False)
+    return JsonResponse(list(dogs), safe=False)
 
 def vet_clinic_rego(request):
     if request.method == 'POST':
@@ -368,7 +371,39 @@ def donor_clinic_matching(request):
 
 @staff_permission_required('manage_donation_requests')
 def record_blood_donation(request):
-    return render(request, 'webapp/record_blood_donation.html')
+    if request.method == 'POST':
+        form = BloodDonationForm(request.POST)
+        if form.is_valid():
+            donation = BloodDonation.objects.create(
+                dog=form.cleaned_data['dog'],
+                request=form.cleaned_data['request'],
+                donation_date=form.cleaned_data['donation_date'],
+                receiving_clinic=form.cleaned_data['receiving_clinic'],
+                volume_donated=form.cleaned_data['volume_donated'],
+                donation_outcome=form.cleaned_data['donation_outcome'],
+                recovery_period_end_date=form.cleaned_data['recovery_period_end_date'],
+                post_donation_notes=form.cleaned_data['post_donation_notes'],
+            )
+
+            dog = donation.dog
+            dog.next_eligible_date = form.cleaned_data['recovery_period_end_date']
+            dog.save()
+
+            Notification.objects.create(
+                user=dog.owner,
+                related_dog=dog,
+                related_request=form.cleaned_data['request'],
+                notification_type='donation_outcome',
+                message=f'Donation from {dog.dog_name} on {form.cleaned_data["donation_date"].strftime("%d/%m/%Y")} has been recorded as {form.cleaned_data["donation_outcome"]}.'
+            )
+
+            messages.success(request, 'Blood donation recorded successfully.')
+            return redirect('record_blood_donation')
+    else:
+        form = BloodDonationForm()
+
+    return render(request, 'webapp/record_blood_donation.html', {'form': form})
+
 
 
 @staff_permission_required('manage_donor_registrations')

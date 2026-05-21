@@ -403,7 +403,7 @@ function validateRecoveryDate(element, errorSpan) {
 function validateAdditionalNotes(element, errorSpan){
     var value = element.value;
 
-    if (value > 500) { 
+    if (value.length > 500) {
         errorSpan.innerHTML = "Additional notes must contain less than 500 characters.";
         element.style.border = "1px solid #ff0000";
     }
