@@ -108,9 +108,9 @@
 - **Used for:** Code generation, code explanation, debugging, and readme.md formatting.
 - **Review process:** All generated code was reviewed, tested in the browser, and manually verified against the assignment specification before being committed
 
-**Maximus Hunt** —
-- **Used for:**
-- **Review process:**
+**Maximus Hunt** — Claude (Anthropic)
+- **Used for:** Code generation, code explanation and debugging
+- **Review process:** All generated code was reviewed, tested in the browser, and manually verified against the assignment specification before being committed
 
 **Jazvir Dhadlie** —
 - **Used for:**
