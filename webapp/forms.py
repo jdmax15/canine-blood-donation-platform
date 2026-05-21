@@ -428,7 +428,7 @@ class EligibilityAssessmentForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.fields['eligibility_status'].choices = [
             ('', '** Select Status **'),
-            ('eligible', 'Eligibile'),
+            ('eligible', 'Eligible'),
             ('temp_ineligible', 'Temporary Ineligible'),
             ('perm_ineligible', 'Permanently Ineligible')
         ]
@@ -453,11 +453,11 @@ class EligibilityAssessmentForm(forms.ModelForm):
             if not reason or len(reason) < 5:
                 self.add_error('reason_for_ineligibility', 'Please provide a reason (5 characters or more)')
                 
-        if status == 'temp_ineligible' and not next_date == 0:
+        if status == 'temp_ineligible':
             if not next_date:
-                self.add_error('next_eligible_date', 'Please provide an eligible date for a dog that is marked temporary ineligble')
+                self.add_error('next_eligible_date', 'Please provide an eligible date for a dog that is marked temporarily ineligible')
             elif next_date <= date.today():
-                self.add_error('next_eligible_date', 'Please give a valid date in the future if the dog is temporarily ineligble.')
+                self.add_error('next_eligible_date', 'Please give a valid date in the future if the dog is temporarily ineligible.')
 
         return cleaned_data
 

@@ -86,9 +86,11 @@ def dog_owner_rego(request):
         form = DogOwnerRegistrationForm()
     return render(request, 'webapp/dog_owner_rego.html', {'form': form})
 
+@login_required
+@role_required('admin', 'staff')
 def get_dogs_by_owner(request, owner_id):
     dogs = DogDonor.objects.filter(owner_id=owner_id).values('id', 'dog_name')
-    return JsonResponse(list(dogs), safe = False)
+    return JsonResponse(list(dogs), safe=False)
 
 def vet_clinic_rego(request):
     if request.method == 'POST':
