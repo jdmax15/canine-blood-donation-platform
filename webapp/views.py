@@ -328,6 +328,9 @@ def clinic_requests(request):
 def eligibility_assessment(request):
     if request.method == 'POST':
         form = EligibilityAssessmentForm(request.POST)
+        owner_id = request.POST.get('owner')
+        if owner_id:
+            form.fields['dog'].queryset = DogDonor.objects.filter(owner_id=owner_id)
         if form.is_valid():
             EligibilityAssessment.objects.create(
                 dog = form.cleaned_data['dog'],
