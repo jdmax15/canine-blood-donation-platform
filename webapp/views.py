@@ -6,8 +6,8 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.http import JsonResponse
-from .models import CustomUserProfile, VeterinaryClinic, StaffPermission, DogDonor, EligibilityAssessment, BloodDonation, Notification, BloodDonationRequest
-from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm, DogOwnerProfileForm, UpdatePasswordForm, DogDonorRegistrationForm, BloodDonationRequestForm, EligibilityAssessmentForm, BloodDonationForm
+from .models import CustomUserProfile, VeterinaryClinic, StaffPermission, DogDonor, EligibilityAssessment, BloodDonation, Notification, BloodDonationRequest, EligibilityPolicy
+from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm, DogOwnerProfileForm, UpdatePasswordForm, DogDonorRegistrationForm, BloodDonationRequestForm, EligibilityAssessmentForm, BloodDonationForm, EligibilityPolicyForm
 from .decorators import role_required, staff_permission_required
 
 
@@ -57,7 +57,8 @@ def index(request):
 
 
 def eligibility_requirements(request):
-    return render(request, 'webapp/eligibility_requirements.html')
+    policies = EligibilityPolicy.objects.all().order_by('policy_name')
+    return render(request, 'webapp/eligibility_requirements.html', {'policies': policies})
 
 
 def dog_owner_rego(request):
@@ -484,3 +485,53 @@ def notifications(request):
         'notifications': user_notifications,
         'unread_count': unread_count,
     })
+
+
+@role_required('admin')
+def eligibility_policies(request):
+    if request.method == 'POST':
+        form = EligibilityPolicyForm(request.POST)
+        if form.is_valid():
+            policy = form.save(commit=False)
+            policy.updated_by = request.user
+            policy.save()
+            messages.success(request, 'Policy added successfully.')
+            return redirect('eligibility_policies')
+    else:
+        form = EligibilityPolicyForm()
+
+    policies = EligibilityPolicy.objects.all().order_by('policy_name')
+    return render(request, 'webapp/eligibility_policies.html', {
+        'form': form,
+        'policies': policies,
+    })
+
+
+@role_required('admin')
+def edit_policy(request, policy_id):
+    policy = get_object_or_404(EligibilityPolicy, id=policy_id)
+    if request.method == 'POST':
+        form = EligibilityPolicyForm(request.POST, instance=policy)
+        if form.is_valid():
+            updated = form.save(commit=False)
+            updated.updated_by = request.user
+            updated.save()
+            messages.success(request, 'Policy updated successfully.')
+            return redirect('eligibility_policies')
+    else:
+        form = EligibilityPolicyForm(instance=policy)
+
+    return render(request, 'webapp/edit_policy.html', {
+        'form': form,
+        'policy': policy,
+    })
+
+
+@role_required('admin')
+def delete_policy(request, policy_id):
+    policy = get_object_or_404(EligibilityPolicy, id=policy_id)
+    if request.method == 'POST':
+        policy.delete()
+        messages.success(request, 'Policy deleted.')
+        return redirect('eligibility_policies')
+    return render(request, 'webapp/delete_policy.html', {'policy': policy})

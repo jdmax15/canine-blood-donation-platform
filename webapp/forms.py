@@ -1,6 +1,6 @@
 import re
 from django import forms
-from .models import EligibilityAssessment, DogDonor, BloodDonation, BloodDonationRequest, VeterinaryClinic
+from .models import EligibilityAssessment, DogDonor, BloodDonation, BloodDonationRequest, VeterinaryClinic, EligibilityPolicy
 from django.contrib.auth.models import User
 from django.utils import timezone
 from datetime import date, timedelta
@@ -544,3 +544,25 @@ class BloodDonationForm(forms.Form):
         return value
 
 
+
+
+class EligibilityPolicyForm(forms.ModelForm):
+    class Meta:
+        model = EligibilityPolicy
+        fields = ['policy_name', 'policy_description']
+        widgets = {
+            'policy_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'policy_description': forms.Textarea(attrs={'class': 'form-control', 'rows': 4}),
+        }
+
+    def clean_policy_name(self):
+        value = self.cleaned_data.get('policy_name', '').strip()
+        if not value:
+            raise forms.ValidationError('Policy name is required.')
+        return value
+
+    def clean_policy_description(self):
+        value = self.cleaned_data.get('policy_description', '').strip()
+        if not value:
+            raise forms.ValidationError('Policy description is required.')
+        return value
