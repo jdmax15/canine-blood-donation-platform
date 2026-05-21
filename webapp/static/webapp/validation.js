@@ -291,7 +291,7 @@ function validateIneligibleReason(element, errorSpan) {
     var value = element.value;
     var reason = document.getElementById("eligibilityStatus").value;
 
-    if (value.length < 5 && (reason == "tempIneligible" || reason == "permIneligible")) {
+    if (value.length < 5 && (reason == "temp_ineligible" || reason == "perm_ineligible")) {
         errorSpan.innerHTML = "Please provide a reason (minimum 5 characters).";
         element.style.border = "1px solid #ff0000";
     }
@@ -325,7 +325,7 @@ function validateNextEligibleDate(element, errorSpan) {
     var value = element.value;
     var reason = document.getElementById("eligibilityStatus").value;
 
-    if (reason === "tempIneligible") {
+    if (reason === "temp_ineligible") {
         if (value === "") {
             errorSpan.innerHTML = "Please enter the next eligible date.";
             element.style.border = "1px solid #ff0000";

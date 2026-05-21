@@ -13,48 +13,74 @@
     <form id="eligibilityAssessment" novalidate onsubmit="return validateEligibilityAssessment()" method="post" action="">
         {% csrf_token %}
         <p>
-            <label for="dog">Enter Dog Name:</label>
-            <input type="text" name="dog" id="dog" list="dog-list" placeholder="Start Typing..." onblur="validateDogSelector(this, document.getElementById('dog-error'))">
-            <datalist id="dog-list">
-                <option value="Dog 1">Dog 1</option>
-                <option value="Dog 2">Dog 2</option>
-                <option value="Dog 3">Dog 3</option>
-            </datalist>
-            <span id="dog-error" class="error-msg"></span>
+            <label for="owner">Select Dog Owner:</label>
+            <select id="ownerSelect" name="owner" onchange="fetchDogs(this.value)">
+                <option value="">** Select Owner **</option>
+                {% for owner in form.owner.field.queryset %}
+                    <option value="{{ owner.id }}">{{ owner.email }}</option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>
+            <label for="dog">Select Dog:</label>
+            <select name="dog" id="dog" 
+                    onblur="validateDogSelector(this, document.getElementById('dog-error'))">
+                <option value="">** Select a dog owner first **</option>
+            </select>
+            {% for error in form.dog.errors %}
+                <span id="dog-error" class="error-msg">{{ error }}</span>
+            {% endfor %}
         </p>
 
         <p>
             <label for="eligibilityStatus">Select Eligibility Status:</label>
-            <select name="eligibilityStatus" id="eligibilityStatus" onblur="validateStatusSelector(this, document.getElementById('eligibilityStatus-error'))">
+            <select name="eligibility_status" id="eligibility_status" onblur="validateStatusSelector(this, document.getElementById('eligibilityStatus-error'))">
                 <option value="" selected disabled>** Select Eligibility Status **</option>
                 <option value="eligible">Eligibile</option>
-                <option value="tempIneligible">Temporarily Ineligible</option>
-                <option value="permIneligible">Permanently Ineligible</option>
+                <option value="temp_ineligible">Temporarily Ineligible</option>
+                <option value="perm_ineligible">Permanently Ineligible</option>
             </select>
-            <span id="eligibilityStatus-error" class="error-msg"></span>
+            {% for error in form.eligibility_status.errors %}
+                <span id="eligibilityStatus-error" class="error-msg">{{ error }}</span>
+            {% endfor %}
         </p>
 
         <p>
             <label for="ineligibleReason">Reason for Ineligibility (if applicable):</label>
-            <input type="text" name="ineligibleReason" id="ineligibleReason" onblur="validateIneligibleReason(this, document.getElementById('ineligibleReason-error'))">
-            <span id="ineligibleReason-error" class="error-msg"></span>
+            <input type="text" name="reason_for_ineligibility" id="reason_for_ineligibility" onblur="validateIneligibleReason(this, document.getElementById('ineligibleReason-error'))">
+            {% for error in form.reason_for_ineligibility.errors %}
+                <span id="ineligibleReason-error" class="error-msg">{{ error }}</span>
+            {% endfor %}    
         </p>
 
         <p>
             <label for="assessmentDate">Assessment Date:</label>
-            <input type="date" name="assessmentDate" id="assessmentDate" onblur="validateAssessmentDate(this, document.getElementById('assessmentDate-error'))">
-            <span id="assessmentDate-error" class="error-msg"></span>
+            <input type="date" name="assessment_date" id="assessment_date" onblur="validateAssessmentDate(this, document.getElementById('assessmentDate-error'))">
+            {% for error in form.assessment_date.errors %}
+                <span id="assessmentDate-error" class="error-msg">{{ error }}</span>
+            {% endfor %}
         </p>
 
         <p>
             <label for="nextEligibleDate">Next Eligible Date:</label>
-            <input type="date" name="nextEligibleDate" id="nextEligibleDate" onblur="validateNextEligibleDate(this, document.getElementById('nextEligibleDate-error'))">
-            <span id="nextEligibleDate-error" class="error-msg"></span>
+            <input type="date" name="next_eligible_date" id="next_eligible_date" onblur="validateNextEligibleDate(this, document.getElementById('nextEligibleDate-error'))">
+            {% for error in form.next_eligible_date.errors %}
+                <span id="nextEligibleDate-error" class="error-msg">{{ error }}</span>
+            {% endfor %}
+        </p>
+
+        <p>
+            <label for="decision_notes">Decision Notes (optional):</label>
+            <textarea name="decision_notes" id="decision_notes" rows="3" style="vertical-align: top;"></textarea>
+            {% for error in form.decision_notes.errors %}
+                <span class="error-msg">{{ error }}</span>
+            {% endfor %}
         </p>
 
         <p>
             <label for="assessedBy">Assessed By:</label>
-            <input type="text" id="staffName" value="Authorised Staff Name" name="staffName" readonly onblur="validateStaffName(this, document.getElementById('staffName-error'))">
+            <input type="text" id="staffName" value="{{ request.user.get_full_name }}" name="staffName" readonly onblur="validateStaffName(this, document.getElementById('staffName-error'))">
             <span id="staffName-error" class="error-msg"></span>
         </p>
 
@@ -77,11 +103,11 @@
     <script>
         
         function validateEligibilityAssessment() {
-        validateDogSearch(document.getElementById('dog'), document.getElementById('dog-error'));
-        validateStatusSelector(document.getElementById('eligibilityStatus'), document.getElementById('eligibilityStatus-error'));
-        validateIneligibleReason(document.getElementById('ineligibleReason'), document.getElementById('ineligibleReason-error'));
-        validateAssessmentDate(document.getElementById('assessmentDate'), document.getElementById('assessmentDate-error'));
-        validateNextEligibleDate(document.getElementById('nextEligibleDate'), document.getElementById('nextEligibleDate-error'));
+        validateDogSelector(document.getElementById('dog'), document.getElementById('dog-error'));
+        validateStatusSelector(document.getElementById('eligibility_status'), document.getElementById('eligibilityStatus-error'));
+        validateIneligibleReason(document.getElementById('reason_for_ineligibility'), document.getElementById('ineligibleReason-error'));
+        validateAssessmentDate(document.getElementById('assessment_date'), document.getElementById('assessmentDate-error'));
+        validateNextEligibleDate(document.getElementById('next_eligible_date'), document.getElementById('nextEligibleDate-error'));
         validateStaffName(document.getElementById('staffName'), document.getElementById('staffName-error'));
         validateCheckBox(document.getElementById('eligibilityConfirmation'), document.getElementById('eligibilityConfirmation-error'));
     
@@ -93,8 +119,28 @@
             }
         }
         return true;
+
+        
     }
     
+        function fetchDogs(ownerId) {
+        var dogSelect = document.getElementById('dog');
+        dogSelect.innerHTML = '<option value="">** Select Dog **</option>';
+        
+        if (ownerId === '') return;
+        
+        fetch('/get-dogs/' + ownerId + '/')
+            .then(function(response) { return response.json(); })
+            .then(function(dogs) {
+                dogs.forEach(function(dog) {
+                    var option = document.createElement('option');
+                    option.value = dog.id;
+                    option.text = dog.dog_name;
+                    dogSelect.appendChild(option);
+                });
+            });
+    }
+        
     </script>
 
 

@@ -5,8 +5,9 @@ from django.contrib.auth import authenticate, login, logout, update_session_auth
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib import messages
+from django.http import JsonResponse
 from .models import CustomUserProfile, VeterinaryClinic, StaffPermission, DogDonor, EligibilityAssessment, BloodDonation, Notification, BloodDonationRequest
-from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm, DogOwnerProfileForm, UpdatePasswordForm, DogDonorRegistrationForm, BloodDonationRequestForm
+from .forms import DogOwnerRegistrationForm, VetClinicRegistrationForm, CreateStaffAdminForm, AssignPermissionsForm, DogOwnerProfileForm, UpdatePasswordForm, DogDonorRegistrationForm, BloodDonationRequestForm, EligibilityAssessmentForm
 from .decorators import role_required, staff_permission_required
 
 
@@ -84,6 +85,9 @@ def dog_owner_rego(request):
         form = DogOwnerRegistrationForm()
     return render(request, 'webapp/dog_owner_rego.html', {'form': form})
 
+def get_dogs_by_owner(request, owner_id):
+    dogs = DogDonor.objects.filter(owner_id=owner_id).values('id', 'dog_name')
+    return JsonResponse(list(dogs), safe = False)
 
 def vet_clinic_rego(request):
     if request.method == 'POST':
@@ -322,7 +326,39 @@ def clinic_requests(request):
 
 @staff_permission_required('manage_eligibility_assessments')
 def eligibility_assessment(request):
-    return render(request, 'webapp/eligibility_assessment.html')
+    if request.method == 'POST':
+        form = EligibilityAssessmentForm(request.POST)
+        owner_id = request.POST.get('owner')
+        if owner_id:
+            form.fields['dog'].queryset = DogDonor.objects.filter(owner_id=owner_id)
+        if form.is_valid():
+            EligibilityAssessment.objects.create(
+                dog = form.cleaned_data['dog'],
+                assessed_by = request.user,
+                eligibility_status = form.cleaned_data['eligibility_status'],
+                assessment_date = form.cleaned_data['assessment_date'],
+                reason_for_ineligibility = form.cleaned_data['reason_for_ineligibility'],
+                next_eligible_date = form.cleaned_data['next_eligible_date'],
+                decision_notes = form.cleaned_data['decision_notes']    
+            )
+            
+            dog = form.cleaned_data['dog']
+            dog.eligibility_status = form.cleaned_data['eligibility_status']
+            if dog.eligibility_status == 'temp_ineligible':
+                dog.suspension_status = True
+                dog.next_eligible_date = form.cleaned_data['next_eligible_date']
+            elif dog.eligibility_status == 'perm_ineligible':
+                dog.suspension_status = True
+                dog.next_eligible_date = None
+            else:
+                dog.suspension_status = False
+            
+            dog.save()
+            messages.success(request, 'Assessment recorded successfully.')
+            return redirect('eligibility_assessment')
+    else:
+        form = EligibilityAssessmentForm()
+    return render(request, 'webapp/eligibility_assessment.html', {'form': form})
 
 
 @staff_permission_required('perform_donor_clinic_matching')
