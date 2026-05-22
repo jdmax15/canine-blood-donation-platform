@@ -1,0 +1,46 @@
+{% extends 'webapp/base.html' %}
+
+{% block title %}Donation Request – Dwight's Doggy Donors{% endblock %}
+
+{% block content %}
+
+<h1>Donation Request</h1>
+
+<div class="content-box">
+    <table>
+        <tr><th>Clinic</th><td>{{ donation_request.clinic.clinic_name }}</td></tr>
+        <tr><th>Blood Type</th><td>{{ donation_request.required_blood_type }}</td></tr>
+        <tr><th>Quantity Required</th><td>{{ donation_request.quantity_required }} unit(s)</td></tr>
+        <tr><th>Urgency</th><td>{{ donation_request.get_urgency_level_display }}</td></tr>
+        <tr><th>Required By</th><td>{{ donation_request.required_date|date:"d M Y" }}</td></tr>
+        <tr><th>Status</th><td>{{ donation_request.get_request_status_display }}</td></tr>
+        {% if donation_request.matched_dog %}
+            <tr><th>Matched Dog</th><td>{{ donation_request.matched_dog.dog_name }}</td></tr>
+        {% endif %}
+        {% if donation_request.additional_clinical_notes %}
+            <tr><th>Clinical Notes</th><td>{{ donation_request.additional_clinical_notes }}</td></tr>
+        {% endif %}
+    </table>
+</div>
+
+{% if donation_request.request_status == 'pending' %}
+<div class="content-box">
+    <h2>Actions</h2>
+    <form method="post" action="{% url 'approve_donation_request' donation_request.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn">Approve</button>
+    </form>
+    <form method="post" action="{% url 'reject_donation_request' donation_request.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn">Reject</button>
+    </form>
+    <form method="post" action="{% url 'defer_donation_request' donation_request.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn">Defer</button>
+    </form>
+</div>
+{% endif %}
+
+<a href="{% url 'all_donation_requests' %}">← Back to All Requests</a>
+
+{% endblock %}

@@ -535,3 +535,72 @@ def delete_policy(request, policy_id):
         messages.success(request, 'Policy deleted.')
         return redirect('eligibility_policies')
     return render(request, 'webapp/delete_policy.html', {'policy': policy})
+
+
+@staff_permission_required('manage_donation_requests')
+def all_donation_requests(request):
+    status_filter = request.GET.get('status', '')
+    requests_qs = BloodDonationRequest.objects.select_related('clinic').order_by('-required_date')
+    if status_filter:
+        requests_qs = requests_qs.filter(request_status=status_filter)
+    return render(request, 'webapp/all_donation_requests.html', {
+        'requests': requests_qs,
+        'status_filter': status_filter,
+        'status_choices': BloodDonationRequest.REQUEST_STATUS_CHOICES,
+    })
+
+
+@staff_permission_required('manage_donation_requests')
+def donation_request_detail(request, request_id):
+    donation_request = get_object_or_404(BloodDonationRequest, id=request_id)
+    return render(request, 'webapp/donation_request_detail.html', {
+        'donation_request': donation_request,
+    })
+
+
+@staff_permission_required('manage_donation_requests')
+def approve_donation_request(request, request_id):
+    donation_request = get_object_or_404(BloodDonationRequest, id=request_id)
+    if request.method == 'POST' and donation_request.request_status == 'pending':
+        donation_request.request_status = 'matched'
+        donation_request.save()
+        Notification.objects.create(
+            user=donation_request.clinic.user,
+            related_request=donation_request,
+            notification_type='request_approved',
+            message=f'Your blood donation request for {donation_request.required_blood_type} ({donation_request.urgency_level}) required by {donation_request.required_date.strftime("%d/%m/%Y")} has been approved.',
+        )
+        messages.success(request, 'Request approved and clinic notified.')
+    return redirect('donation_request_detail', request_id=request_id)
+
+
+@staff_permission_required('manage_donation_requests')
+def reject_donation_request(request, request_id):
+    donation_request = get_object_or_404(BloodDonationRequest, id=request_id)
+    if request.method == 'POST' and donation_request.request_status == 'pending':
+        donation_request.request_status = 'cancelled'
+        donation_request.save()
+        Notification.objects.create(
+            user=donation_request.clinic.user,
+            related_request=donation_request,
+            notification_type='request_rejected',
+            message=f'Your blood donation request for {donation_request.required_blood_type} ({donation_request.urgency_level}) required by {donation_request.required_date.strftime("%d/%m/%Y")} has been rejected.',
+        )
+        messages.success(request, 'Request rejected and clinic notified.')
+    return redirect('donation_request_detail', request_id=request_id)
+
+
+@staff_permission_required('manage_donation_requests')
+def defer_donation_request(request, request_id):
+    donation_request = get_object_or_404(BloodDonationRequest, id=request_id)
+    if request.method == 'POST' and donation_request.request_status == 'pending':
+        donation_request.request_status = 'deferred'
+        donation_request.save()
+        Notification.objects.create(
+            user=donation_request.clinic.user,
+            related_request=donation_request,
+            notification_type='request_deferred',
+            message=f'Your blood donation request for {donation_request.required_blood_type} ({donation_request.urgency_level}) required by {donation_request.required_date.strftime("%d/%m/%Y")} has been deferred.',
+        )
+        messages.success(request, 'Request deferred and clinic notified.')
+    return redirect('donation_request_detail', request_id=request_id)

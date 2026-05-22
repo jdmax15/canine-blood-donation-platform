@@ -1,0 +1,54 @@
+{% extends 'webapp/base.html' %}
+
+{% block title %}All Donation Requests – Dwight's Doggy Donors{% endblock %}
+
+{% block content %}
+
+<h1>All Donation Requests</h1>
+
+<div class="content-box">
+    <form method="get">
+        <label>Filter by status:</label>
+        <select name="status" onchange="this.form.submit()">
+            <option value="">All</option>
+            {% for value, label in status_choices %}
+                <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+
+<div class="content-box">
+    {% if requests %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Clinic</th>
+                    <th>Blood Type</th>
+                    <th>Quantity</th>
+                    <th>Urgency</th>
+                    <th>Required By</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in requests %}
+                <tr>
+                    <td>{{ req.clinic.clinic_name }}</td>
+                    <td>{{ req.required_blood_type }}</td>
+                    <td>{{ req.quantity_required }}</td>
+                    <td>{{ req.get_urgency_level_display }}</td>
+                    <td>{{ req.required_date|date:"d M Y" }}</td>
+                    <td>{{ req.get_request_status_display }}</td>
+                    <td><a href="{% url 'donation_request_detail' req.id %}">Review</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No donation requests found.</p>
+    {% endif %}
+</div>
+
+{% endblock %}
