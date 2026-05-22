@@ -1,140 +1,93 @@
 {% extends 'webapp/base.html' %}
 {% load static %}
 
-{% block title %}Blood Donation Request Form{% endblock %}
+{% block title %}Donor-Clinic Matching – Dwight's Doggy Donors{% endblock %}
 
 {% block content %}
-   
+
 <script src="{% static 'webapp/validation.js' %}" defer></script>
 
-    <h1>Donor to Clinic Matching Form</h1>
-    <h2>Match suitable donor for clinic.</h2>
+<h1>Donor-Clinic Matching</h1>
+<h2>Match a suitable donor dog to a pending clinic request.</h2>
 
-    <form id ="donorclinicMatching" method="post" action="" novalidate onsubmit = "return valdiateDonorClinic(this);">
+<div class="content-box">
+    <form id="donorclinicMatching" method="post" novalidate onsubmit="return validateDonorClinic();">
         {% csrf_token %}
+
         <p>
-            <label for="selectdonationRequest">Select Donation Request:</label>
-            <select name="selectdonationRequest" id="selectdonationRequest" onblur="validateDonationRequest(this, document.getElementById('selectdonationRequest-error'))">
+            <label for="donation_request">Select Donation Request:</label>
+            <select name="donation_request" id="donation_request" onblur="validateDonationRequest(this, document.getElementById('donation_request-error'))">
                 <option value="">** Select Donation Request **</option>
-                <option value="Donation1">Donation Request 1</option>
-                <option value="Donation2">Donation Request 2</option> 
-                <option value="Donation3">Donation Request 3</option> 
+                {% for req in pending_requests %}
+                    <option value="{{ req.id }}">{{ req.clinic.clinic_name }} — {{ req.required_blood_type }} ({{ req.get_urgency_level_display }}) by {{ req.required_date|date:"d M Y" }}</option>
+                {% empty %}
+                    <option disabled>No pending requests</option>
+                {% endfor %}
             </select>
-            <span id="selectdonationRequest-error" class="error-msg"></span>
+            <span id="donation_request-error" class="error-msg"></span>
         </p>
 
         <p>
-            <label for="dog">Select Potential Donor:</label>
-            <select name="dog" id="dog" onblur="validateDogSearch(this, document.getElementById('dog-error'))"
-            onchange="dogDetails(this.value)">
-                <option value="">** Select Potential Donor **</option> 
-                <option value="Dog 1">Dog 1</option> 
-                <option value="Dog 2">Dog 2</option> 
-                <option value="Dog 3">Dog 3</option> 
-                <option value="Terror">Terror</option> 
+            <label for="dog">Select Donor Dog:</label>
+            <select name="dog" id="dog" onblur="validateDogSelector(this, document.getElementById('dog-error'))" onchange="showDogDetails(this.value)">
+                <option value="">** Select Donor Dog **</option>
+                {% for dog in eligible_dogs %}
+                    <option value="{{ dog.id }}">{{ dog.dog_name }} ({{ dog.blood_type }})</option>
+                {% empty %}
+                    <option disabled>No eligible donors available</option>
+                {% endfor %}
             </select>
             <span id="dog-error" class="error-msg"></span>
         </p>
 
-        <div class="eligibility-confirmation" id="eligibility-confirmation" style="display:none">
-        <h3>Selected Dog: <span id="dog-name"></span></h3>
-        <p>
-            Confirmed Eligibility Status:
-            <span id="dog-status"></span>
-        </p>
-
-        <p> 
-            <label for="additionalNotes">Additional Clinical Notes (if applicable):</label>
-            <input type="text" name="additionalNotes" id="additionalNotes" placeholder="Enter Text" 
-            onblur="validateAdditionalNotes(this, document.getElementById('additionalNotes-error', 0, 500))">
-            <span id="additionalNotes-error" class="error-msg"></span>
-        </p>
-
-        <p>
-            <label for="dog">Select Eligibility Status for Donor to Clinic:</label>
-            <select name="eligibilityManualConfirm" id="eligibilityManualConfirm" onblur="validateStatusSelector(this, document.getElementById('eligibilityManualConfirm-error'))">
-                <option value="">** Manually Confirm Eligibility Status **</option>
-                <option value="Donation1">Eligible Status</option>
-                <option value="Donation2">Ineligible Status</option> 
-            </select>
-            <span id="eligibilityManualConfirm-error" class="error-msg"></span>
-        </p>
-
+        <div id="dog-details" style="display:none;">
+            <div class="content-box">
+                <h3>Selected Dog: <span id="dog-name"></span></h3>
+                <p>Breed: <span id="dog-breed"></span></p>
+                <p>Blood Type: <span id="dog-blood-type"></span></p>
+                <p>Eligibility: <span id="dog-status"></span></p>
+            </div>
         </div>
+
         <p>
-            <label for="DonorClinicConfirmation">Confirmation:</label><br>
-            I declare that all the information in this form is correct
+            <input type="checkbox" name="confirmation" id="confirmation" onblur="validateCheckBox(this, document.getElementById('confirmation-error'))">
+            <label for="confirmation">I confirm this match is appropriate and all information is correct.</label>
+            <span id="confirmation-error" class="error-msg" style="display:block;"></span>
         </p>
 
         <p>
-            <input type="checkbox" name="DonorClinicConfirmation" id="DonorClinicConfirmation" onblur="validateCheckBox(this, document.getElementById('DonorClinicConfirmation-error'))">
-            <span id="DonorClinicConfirmation-error" class="error-msg" style="margin-left: 0px;"></span>
+            <input type="submit" value="Confirm Match" class="btn">
         </p>
-
-        <p>
-            <input type="submit" value="Submit">
-        </p>
-
     </form>
-    <script>
-        // Similarly to ViewEligbility no db so hardcoded
-        var dogData = {
-            "Dog 1": {
-                name: "Dog 1",
-                status: "eligible",
-                statusText: "Eligible"
-            },
-            "Dog 2": {
-                name: "Dog 2",
-                status: "temp",
-                statusText: "Temporarily Ineligible"
-            },
-            "Dog 3": {
-                name: "Dog 3",
-                status: "perm",
-                statusText: "Permanently Ineligible"
-            },
-            "Terror": {
-                name: "Terror",
-                status: "perm",
-                statusText: "Permanently Ineligible"
-            }
+</div>
+
+<script>
+    var dogData = {{ dog_data_json|safe }};
+
+    function showDogDetails(dogId) {
+        var dog = dogData[dogId];
+        if (!dog) {
+            document.getElementById('dog-details').style.display = 'none';
+            return;
         }
+        document.getElementById('dog-name').textContent = dog.name;
+        document.getElementById('dog-breed').textContent = dog.breed;
+        document.getElementById('dog-blood-type').textContent = dog.blood_type;
+        document.getElementById('dog-status').textContent = dog.status;
+        document.getElementById('dog-details').style.display = 'block';
+    }
 
-        function dogDetails(dogID){
-            var dog = dogData[dogID];
+    function validateDonorClinic() {
+        validateDonationRequest(document.getElementById('donation_request'), document.getElementById('donation_request-error'));
+        validateDogSelector(document.getElementById('dog'), document.getElementById('dog-error'));
+        validateCheckBox(document.getElementById('confirmation'), document.getElementById('confirmation-error'));
 
-            if (!dog) {
-                document.getElementById('eligibility-confirmation').style.display = "none";
-                return;
-            }
-
-            document.getElementById('dog-name').innerHTML = dog.name;
-            document.getElementById('dog-status').innerHTML = dog.statusText;
-            document.getElementById('dog-status').className = "status-" + dog.status;
-            document.getElementById('eligibility-confirmation').style.display = "block";
+        var spans = document.querySelectorAll('.error-msg');
+        for (var i = 0; i < spans.length; i++) {
+            if (spans[i].innerHTML !== '') return false;
         }
-
-        function valdiateDonorClinic(){
-            validateDonationRequest(document.getElementById('selectdonationRequest'), document.getElementById('selectdonationRequest-error'))
-            validateDogSearch(document.getElementById('dog'), document.getElementById('dog-error'));
-            validateAdditionalNotes(document.getElementById('additionalNotes'), document.getElementById('additionalNotes-error'), 0, 500);
-            
-            var spans = document.querySelectorAll('.error-msg');
-            for (var i = 0; i < spans.length; i++) {
-                if (spans[i].innerHTML !== "") {
-                    return false;
-                }
-            }
-            dogDetails(document.getElementById('dog').value)
-            return true;
-        }
-
-    </script>
-
-
+        return true;
+    }
+</script>
 
 {% endblock %}
-
-
-    

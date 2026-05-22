@@ -367,7 +367,44 @@ def eligibility_assessment(request):
 
 @staff_permission_required('perform_donor_clinic_matching')
 def donor_clinic_matching(request):
-    return render(request, 'webapp/donor_clinic_matching.html')
+    if request.method == 'POST':
+        request_id = request.POST.get('donation_request')
+        dog_id = request.POST.get('dog')
+        if request_id and dog_id:
+            donation_request = get_object_or_404(BloodDonationRequest, id=request_id)
+            dog = get_object_or_404(DogDonor, id=dog_id)
+            donation_request.matched_dog = dog
+            donation_request.request_status = 'matched'
+            donation_request.save()
+            Notification.objects.create(
+                user=dog.owner,
+                related_dog=dog,
+                related_request=donation_request,
+                notification_type='donation_selection',
+                message=f'Your dog {dog.dog_name} has been selected to donate blood to {donation_request.clinic.clinic_name}.',
+            )
+            messages.success(request, f'{dog.dog_name} matched to request from {donation_request.clinic.clinic_name}. Owner notified.')
+            return redirect('donor_clinic_matching')
+        else:
+            messages.error(request, 'Please select both a donation request and a donor dog.')
+
+    pending_requests = BloodDonationRequest.objects.filter(request_status='pending').select_related('clinic').order_by('required_date')
+    eligible_dogs = DogDonor.objects.filter(eligibility_status='eligible').select_related('owner')
+
+    dog_data = {}
+    for dog in eligible_dogs:
+        dog_data[str(dog.id)] = {
+            'name': dog.dog_name,
+            'breed': dog.breed,
+            'blood_type': dog.blood_type,
+            'status': dog.get_eligibility_status_display(),
+        }
+
+    return render(request, 'webapp/donor_clinic_matching.html', {
+        'pending_requests': pending_requests,
+        'eligible_dogs': eligible_dogs,
+        'dog_data_json': json.dumps(dog_data),
+    })
 
 
 @staff_permission_required('manage_donation_requests')
