@@ -358,6 +358,18 @@ def eligibility_assessment(request):
                 dog.suspension_status = False
             
             dog.save()
+
+            status_display = dog.get_eligibility_status_display()
+            msg = f'The eligibility status of {dog.dog_name} has been updated to {status_display}.'
+            if dog.eligibility_status == 'temp_ineligible' and dog.next_eligible_date:
+                msg += f' Next eligible date: {dog.next_eligible_date.strftime("%d/%m/%Y")}.'
+            Notification.objects.create(
+                user=dog.owner,
+                related_dog=dog,
+                notification_type='eligibility_update',
+                message=msg,
+            )
+
             messages.success(request, 'Assessment recorded successfully.')
             return redirect('eligibility_assessment')
     else:
@@ -373,18 +385,21 @@ def donor_clinic_matching(request):
         if request_id and dog_id:
             donation_request = get_object_or_404(BloodDonationRequest, id=request_id)
             dog = get_object_or_404(DogDonor, id=dog_id)
-            donation_request.matched_dog = dog
-            donation_request.request_status = 'matched'
-            donation_request.save()
-            Notification.objects.create(
-                user=dog.owner,
-                related_dog=dog,
-                related_request=donation_request,
-                notification_type='donation_selection',
-                message=f'Your dog {dog.dog_name} has been selected to donate blood to {donation_request.clinic.clinic_name}.',
-            )
-            messages.success(request, f'{dog.dog_name} matched to request from {donation_request.clinic.clinic_name}. Owner notified.')
-            return redirect('donor_clinic_matching')
+            if dog.blood_type != donation_request.required_blood_type:
+                messages.error(request, f'{dog.dog_name} has blood type {dog.blood_type} but the request requires {donation_request.required_blood_type}. Please select a compatible donor.')
+            else:
+                donation_request.matched_dog = dog
+                donation_request.request_status = 'matched'
+                donation_request.save()
+                Notification.objects.create(
+                    user=dog.owner,
+                    related_dog=dog,
+                    related_request=donation_request,
+                    notification_type='donation_selection',
+                    message=f'Your dog {dog.dog_name} has been selected to donate blood to {donation_request.clinic.clinic_name}.',
+                )
+                messages.success(request, f'{dog.dog_name} matched to request from {donation_request.clinic.clinic_name}. Owner notified.')
+                return redirect('donor_clinic_matching')
         else:
             messages.error(request, 'Please select both a donation request and a donor dog.')
 
@@ -400,10 +415,17 @@ def donor_clinic_matching(request):
             'status': dog.get_eligibility_status_display(),
         }
 
+    request_data = {}
+    for req in pending_requests:
+        request_data[str(req.id)] = {
+            'required_blood_type': req.required_blood_type,
+        }
+
     return render(request, 'webapp/donor_clinic_matching.html', {
         'pending_requests': pending_requests,
         'eligible_dogs': eligible_dogs,
         'dog_data_json': json.dumps(dog_data),
+        'request_data_json': json.dumps(request_data),
     })
 
 
@@ -425,7 +447,20 @@ def record_blood_donation(request):
 
             dog = donation.dog
             dog.next_eligible_date = form.cleaned_data['recovery_period_end_date']
+            dog.eligibility_status = 'temp_ineligible'
             dog.save()
+
+            Notification.objects.create(
+                user=dog.owner,
+                related_dog=dog,
+                related_request=form.cleaned_data['request'],
+                notification_type='eligibility_update',
+                message=f'{dog.dog_name} is now temporarily ineligible following their donation on {form.cleaned_data["donation_date"].strftime("%d/%m/%Y")}. Next eligible date: {form.cleaned_data["recovery_period_end_date"].strftime("%d/%m/%Y")}.',
+            )
+
+            blood_request = form.cleaned_data['request']
+            blood_request.request_status = 'fulfilled'
+            blood_request.save()
 
             Notification.objects.create(
                 user=dog.owner,
@@ -440,7 +475,19 @@ def record_blood_donation(request):
     else:
         form = BloodDonationForm()
 
-    return render(request, 'webapp/record_blood_donation.html', {'form': form})
+    dog_data = {}
+    for dog in DogDonor.objects.filter(eligibility_status='eligible'):
+        dog_data[str(dog.id)] = {'blood_type': dog.blood_type}
+
+    request_data = {}
+    for req in BloodDonationRequest.objects.filter(request_status='matched').select_related('clinic'):
+        request_data[str(req.id)] = {'required_blood_type': req.required_blood_type}
+
+    return render(request, 'webapp/record_blood_donation.html', {
+        'form': form,
+        'dog_data_json': json.dumps(dog_data),
+        'request_data_json': json.dumps(request_data),
+    })
 
 
 

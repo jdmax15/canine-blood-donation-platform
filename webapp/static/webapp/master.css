@@ -229,3 +229,21 @@ ul.sidebar li.sidebar-heading {
     font-size: 0.85rem;
     margin-left: 50%;
 }
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #0086b3;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    margin-right: 8px;
+}
+
+.btn:hover {
+    background-color: #006a8e;
+    color: white;
+}

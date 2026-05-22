@@ -23,18 +23,18 @@
         {% csrf_token %}
 
         <div class="form-group">
-            <label for="{{ form.dog.id_for_label }}">{{ form.dog.label }} <span class="required">*</span></label>
-            {{ form.dog }}
-            {% if form.dog.errors %}
-                <div class="error-msg">{{ form.dog.errors.0 }}</div>
-            {% endif %}
-        </div>
-
-        <div class="form-group">
             <label for="{{ form.request.id_for_label }}">{{ form.request.label }} <span class="required">*</span></label>
             {{ form.request }}
             {% if form.request.errors %}
                 <div class="error-msg">{{ form.request.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.dog.id_for_label }}">{{ form.dog.label }} <span class="required">*</span></label>
+            {{ form.dog }}
+            {% if form.dog.errors %}
+                <div class="error-msg">{{ form.dog.errors.0 }}</div>
             {% endif %}
         </div>
 
@@ -72,17 +72,18 @@
 
         <div class="form-group">
             <label for="{{ form.recovery_period_end_date.id_for_label }}">{{ form.recovery_period_end_date.label }} <span class="required">*</span></label>
-            <p class="help-text">{{ form.recovery_period_end_date.help_text }}</p>
             {{ form.recovery_period_end_date }}
             {% if form.recovery_period_end_date.errors %}
                 <div class="error-msg">{{ form.recovery_period_end_date.errors.0 }}</div>
             {% endif %}
         </div>
 
-        <div class="form-group">
+        <div class="form-group" style="margin-top:16px;">
             <label for="{{ form.post_donation_notes.id_for_label }}">{{ form.post_donation_notes.label }}</label>
+            <div style="margin-top:8px;">
+                {{ form.post_donation_notes }}
+            </div>
             <p class="help-text">{{ form.post_donation_notes.help_text }}</p>
-            {{ form.post_donation_notes }}
             {% if form.post_donation_notes.errors %}
                 <div class="error-msg">{{ form.post_donation_notes.errors.0 }}</div>
             {% endif %}
@@ -93,12 +94,35 @@
         {% endif %}
 
         <div class="form-buttons">
-            <button type="submit" class="btn btn-primary">Record Donation</button>
-            <button type="reset" class="btn btn-secondary">Clear</button>
+            <button type="submit" class="btn">Record Donation</button>
+            <button type="reset" class="btn">Clear</button>
         </div>
 
     </form>
 
 </main>
+
+<script>
+    var dogData = {{ dog_data_json|safe }};
+    var requestData = {{ request_data_json|safe }};
+
+    var dogSelect = document.getElementById('{{ form.dog.id_for_label }}');
+    var allDogOptions = Array.from(dogSelect.options);
+
+    document.getElementById('{{ form.request.id_for_label }}').addEventListener('change', function() {
+        filterDogsByRequest(this.value);
+    });
+
+    function filterDogsByRequest(requestId) {
+        var requiredBloodType = requestData[requestId] ? requestData[requestId].required_blood_type : null;
+        dogSelect.innerHTML = '<option value="---------">---------</option>';
+        allDogOptions.forEach(function(opt) {
+            if (!opt.value || opt.value === '---------') return;
+            if (!requiredBloodType || (dogData[opt.value] && dogData[opt.value].blood_type === requiredBloodType)) {
+                dogSelect.appendChild(opt.cloneNode(true));
+            }
+        });
+    }
+</script>
 
 {% endblock %}

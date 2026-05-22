@@ -16,7 +16,7 @@
 
         <p>
             <label for="donation_request">Select Donation Request:</label>
-            <select name="donation_request" id="donation_request" onblur="validateDonationRequest(this, document.getElementById('donation_request-error'))">
+            <select name="donation_request" id="donation_request" onblur="validateDonationRequest(this, document.getElementById('donation_request-error'))" onchange="filterDogsByBloodType(this.value)">
                 <option value="">** Select Donation Request **</option>
                 {% for req in pending_requests %}
                     <option value="{{ req.id }}">{{ req.clinic.clinic_name }} — {{ req.required_blood_type }} ({{ req.get_urgency_level_display }}) by {{ req.required_date|date:"d M Y" }}</option>
@@ -63,6 +63,30 @@
 
 <script>
     var dogData = {{ dog_data_json|safe }};
+    var requestData = {{ request_data_json|safe }};
+    var allDogOptions = Array.from(document.getElementById('dog').options).slice(1);
+
+    function filterDogsByBloodType(requestId) {
+        var dogSelect = document.getElementById('dog');
+        var requiredBloodType = requestData[requestId] ? requestData[requestId].required_blood_type : null;
+
+        dogSelect.innerHTML = '<option value="">** Select Donor Dog **</option>';
+        document.getElementById('dog-details').style.display = 'none';
+
+        allDogOptions.forEach(function(opt) {
+            var dog = dogData[opt.value];
+            if (!requiredBloodType || (dog && dog.blood_type === requiredBloodType)) {
+                dogSelect.appendChild(opt.cloneNode(true));
+            }
+        });
+
+        if (dogSelect.options.length === 1) {
+            var noMatch = document.createElement('option');
+            noMatch.disabled = true;
+            noMatch.textContent = 'No eligible donors with blood type ' + requiredBloodType;
+            dogSelect.appendChild(noMatch);
+        }
+    }
 
     function showDogDetails(dogId) {
         var dog = dogData[dogId];

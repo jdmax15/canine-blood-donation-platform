@@ -29,6 +29,7 @@
                     <td style="padding:10px;">
                         {% if notification.notification_type == 'donation_selection' %}Dog Selected for Donation
                         {% elif notification.notification_type == 'donation_outcome' %}Donation Outcome Recorded
+                        {% elif notification.notification_type == 'eligibility_update' %}Eligibility Status Updated
                         {% elif notification.notification_type == 'request_approved' %}Request Approved
                         {% elif notification.notification_type == 'request_rejected' %}Request Rejected
                         {% elif notification.notification_type == 'request_deferred' %}Request Deferred
