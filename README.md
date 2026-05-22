@@ -126,16 +126,31 @@
 
 ## Test Files
 
-### Test File Locations
+All automated tests are located in `webapp/tests.py`. To run them, execute the following command from the project root directory:
 
-### How to Run Tests
+```
+python manage.py test webapp
+```
+
+All 14 tests should pass.
+
+### Test Summary
+
+| Test Class | Type | What it Tests |
+|---|---|---|
+| `DogDonorModelTest` | Model | `DogDonor` field values and owner relationship |
+| `LoginViewTest` | View | Page loads; valid login redirects |
+| `DogOwnerRegoViewTest` | View | Page loads; invalid POST stays on form |
+| `ApproveDonorDogsViewTest` | View | Redirects unauthenticated and wrong-role users |
+| `DogOwnerRegistrationFormTest` | Form | Valid data; bad mobile; password mismatch |
+| `BloodDonationRequestFormTest` | Form | Valid data; missing blood type; past date |
 
 ---
 
 ## Use of Generative AI
 
 **Joel Maxwell** — Claude (Anthropic)
-- **Used for:** Code generation, code explanation, debugging, and readme.md formatting.
+- **Used for:** Code generation, code explanation, debugging, and readme.md template creation.
 - **Review process:** All generated code was reviewed, tested in the browser, and manually verified against the assignment specification before being committed
 
 **Maximus Hunt** — Claude (Anthropic)
