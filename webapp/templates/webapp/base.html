@@ -39,7 +39,7 @@
     {% if user.is_superuser or user.customuserprofile.role == 'admin' %}
         <li class="sidebar-heading">Administration</li>
         <li><a href="{% url 'manage_staff' %}">Manage Staff</a></li>
-        <li><a href="#">Eligibility Policies</a></li>
+        <li><a href="{% url 'eligibility_policies' %}">Eligibility Policies</a></li>
         <li class="sidebar-heading">Donor Management</li>
         <li><a href="{% url 'approve_donor_dogs' %}">Approve Donor Dogs</a></li>
         <li><a href="{% url 'donor_dogs_list' %}">View Donor Dogs</a></li>

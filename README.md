@@ -59,6 +59,7 @@
 **Public**
 - `/` — Home page and program overview
 - `/login/` — Shared login page for all user types
+- `/eligibility-requirements/` — View donor eligibility requirements
 - `/dog-owner-rego/` — Register a new dog owner account
 - `/vet-clinic-rego/` — Register a new veterinary clinic account
 
@@ -66,11 +67,18 @@
 - `/owner-profile/` — Update contact details and password
 - `/dog-donor-rego/` — Enrol a dog into the blood donation program
 - `/view-eligibility/` — View donation history, eligibility status, and next eligible date
+- `/notifications/` — View notifications
 
 **Veterinary Clinic**
 - `/blood-donation-request/` — Submit a routine or emergency blood donation request
+- `/clinic-requests/` — View submitted blood donation requests
+- `/search-donors/` — Search donor dogs by blood type
+- `/notifications/` — View notifications
 
 **Authorised Staff**
+- `/approve-donor-dogs/` — Approve or reject pending donor dog registrations
+- `/donor-dogs/` — View all registered donor dogs
+- `/donor-dogs/<id>/` — View detailed profile of a specific donor dog
 - `/eligibility-assessment/` — Assess and record a donor dog's eligibility
 - `/donor-clinic-matching/` — Match eligible donors to blood donation requests
 - `/record-blood-donation/` — Record the outcome of a completed blood donation
@@ -78,21 +86,43 @@
 **Administrator**
 - `/manage-staff/` — Create staff and admin accounts
 - `/assign-permissions/<id>/` — Assign permissions to staff members
+- `/eligibility-policies/` — Define, edit, and delete donor eligibility policies
 
 ---
 
 ## User Credentials
 
-| Name             | Email                       | Password  | Role               |
-|------------------|-----------------------------|-----------|--------------------|
-| admin            | admin@dog.com               | admin     | Superuser          |
-| Dwight Schrute   | dwightschrute@gmail.com     | Par6Oho!  | Administrator      |
-| West Sydney Vet  | wsv@gmail.com               | Par6Oho!  | Veterinary Clinic  |
-| Sydney Vet       | sydneyvet@gmail.com         | Par6Oho!  | Veterinary Clinic  |
-| John Smith       | johnsmith@gmail.com         | Par6Oho!  | Authorised Staff   |
-| Joel Maxwell     | joel.maxwell15@gmail.com    | Par6Oho!  | Dog Owner          |
+| Name             | Email                       | Password     | Role               |
+|------------------|-----------------------------|--------------|--------------------|
+| admin            | admin@dog.com               | admin        | Superuser          |
+| Dwight Schrute   | dwightschrute@gmail.com     | Par6Oho!     | Administrator      |
+| West Sydney Vet  | wsv@gmail.com               | Par6Oho!     | Veterinary Clinic  |
+| Sydney Vet       | sydneyvet@gmail.com         | Par6Oho!     | Veterinary Clinic  |
+| John Smith       | johnsmith@gmail.com         | Par6Oho!     | Authorised Staff   |
+| Joel Maxwell     | joel.maxwell15@gmail.com    | Par6Oho!     | Dog Owner          |
+| Sam Dogman       | samdogman@gmail.com         | Dog123Oho!@# | Dog Owner          |
 
 ---
+
+## Data Protection Measures
+
+### Authentication and Authorisation
+- All non-public pages require login via Django's `@login_required` decorator
+- Role-based access control is enforced on every view using a custom `@role_required` decorator — dog owners, vet clinics, staff, and admins can only access pages appropriate to their role
+- Individual Staff permissions (e.g. manage donor registrations, perform eligibility assessments) are enforced via a `@staff_permission_required` decorator backed by the `StaffPermission` model
+
+### Password Security
+- Passwords are never stored in plain text — Django's default PBKDF2 hashing is used
+- Password validation requires a minimum of 8 characters, at least one uppercase letter, one lowercase letter, one digit, and one special character
+
+### Owner Privacy
+- Veterinary clinics searching for donors are shown dog and blood type information only — owner personal details (name, address, mobile) are never exposed to clinic users
+- Dog owners can only view their own dogs and donation history
+
+### CSRF Protection
+- All POST forms are protected against Cross-Site Request Forgery attacks using Django's built-in `{% csrf_token %}` template tag
+
+
 
 ## Test Files
 
