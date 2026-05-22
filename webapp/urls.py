@@ -27,4 +27,9 @@ urlpatterns = [
     path('eligibility-policies/', views.eligibility_policies, name='eligibility_policies'),
     path('eligibility-policies/edit/<int:policy_id>/', views.edit_policy, name='edit_policy'),
     path('eligibility-policies/delete/<int:policy_id>/', views.delete_policy, name='delete_policy'),
+    path('all-donation-requests/', views.all_donation_requests, name='all_donation_requests'),
+    path('all-donation-requests/<int:request_id>/', views.donation_request_detail, name='donation_request_detail'),
+    path('all-donation-requests/<int:request_id>/approve/', views.approve_donation_request, name='approve_donation_request'),
+    path('all-donation-requests/<int:request_id>/reject/', views.reject_donation_request, name='reject_donation_request'),
+    path('all-donation-requests/<int:request_id>/defer/', views.defer_donation_request, name='defer_donation_request'),
 ]

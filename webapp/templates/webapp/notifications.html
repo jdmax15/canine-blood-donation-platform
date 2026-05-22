@@ -17,7 +17,7 @@
             <thead>
                 <tr style="background-color:#0086b3; color:white;">
                     <th style="padding:10px; text-align:left;">Date</th>
-                    <th style="padding:10px; text-align:left;">Type</th>
+                    <th style="padding:10px; text-align:left;">Subject</th>
                     <th style="padding:10px; text-align:left;">Message</th>
                     <th style="padding:10px; text-align:left;">Dog</th>
                 </tr>
@@ -26,7 +26,16 @@
                 {% for notification in notifications %}
                 <tr style="border-bottom:1px solid #ccc; {% if not notification.read_status %}background-color:#f0f8ff;{% endif %}">
                     <td style="padding:10px;">{{ notification.created_at|date:"d/m/Y H:i" }}</td>
-                    <td style="padding:10px;">{{ notification.notification_type }}</td>
+                    <td style="padding:10px;">
+                        {% if notification.notification_type == 'donation_selection' %}Dog Selected for Donation
+                        {% elif notification.notification_type == 'donation_outcome' %}Donation Outcome Recorded
+                        {% elif notification.notification_type == 'eligibility_update' %}Eligibility Status Updated
+                        {% elif notification.notification_type == 'request_approved' %}Request Approved
+                        {% elif notification.notification_type == 'request_rejected' %}Request Rejected
+                        {% elif notification.notification_type == 'request_deferred' %}Request Deferred
+                        {% else %}{{ notification.notification_type }}
+                        {% endif %}
+                    </td>
                     <td style="padding:10px;">{{ notification.message }}</td>
                     <td style="padding:10px;">{% if notification.related_dog %}{{ notification.related_dog.dog_name }}{% else %}—{% endif %}</td>
                 </tr>

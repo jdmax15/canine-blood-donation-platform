@@ -480,6 +480,11 @@ class BloodDonationForm(forms.Form):
         label="Blood Request",
         widget=forms.Select(attrs={'class': 'form-control'})
     )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['dog'].label_from_instance = lambda d: f"{d.dog_name} — {d.blood_type} (owner: {d.owner.get_full_name() or d.owner.username})"
+        self.fields['request'].label_from_instance = lambda r: f"{r.clinic.clinic_name} — {r.required_blood_type} ({r.get_urgency_level_display()}) by {r.required_date.strftime('%d %b %Y')}"
     donation_date = forms.DateField(
         widget=forms.DateInput(attrs={'type': 'date', 'class': 'form-control'}),
         label="Donation Date"
@@ -542,6 +547,14 @@ class BloodDonationForm(forms.Form):
         if len(value) > 500:
             raise forms.ValidationError('Notes must be 500 characters or fewer.')
         return value
+
+    def clean(self):
+        cleaned_data = super().clean()
+        outcome = cleaned_data.get('donation_outcome')
+        notes = cleaned_data.get('post_donation_notes', '').strip()
+        if outcome in ('complications', 'incomplete') and not notes:
+            self.add_error('post_donation_notes', 'Notes are required when outcome is complications or incomplete.')
+        return cleaned_data
 
 
 

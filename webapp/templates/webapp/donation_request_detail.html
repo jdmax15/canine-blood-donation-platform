@@ -1,0 +1,70 @@
+{% extends 'webapp/base.html' %}
+
+{% block title %}Donation Request – Dwight's Doggy Donors{% endblock %}
+
+{% block content %}
+
+<h1>Donation Request — {{ donation_request.clinic.clinic_name }}</h1>
+
+<div class="content-box">
+    <table style="width:100%; border-collapse:collapse;">
+        <tr style="border-bottom:1px solid #ccc;">
+            <th style="padding:10px; text-align:left; width:200px; background-color:#f5f5f5;">Clinic</th>
+            <td style="padding:10px;">{{ donation_request.clinic.clinic_name }}</td>
+        </tr>
+        <tr style="border-bottom:1px solid #ccc;">
+            <th style="padding:10px; text-align:left; background-color:#f5f5f5;">Blood Type</th>
+            <td style="padding:10px;">{{ donation_request.required_blood_type }}</td>
+        </tr>
+        <tr style="border-bottom:1px solid #ccc;">
+            <th style="padding:10px; text-align:left; background-color:#f5f5f5;">Quantity Required</th>
+            <td style="padding:10px;">{{ donation_request.quantity_required }} unit(s)</td>
+        </tr>
+        <tr style="border-bottom:1px solid #ccc;">
+            <th style="padding:10px; text-align:left; background-color:#f5f5f5;">Urgency</th>
+            <td style="padding:10px;">{{ donation_request.get_urgency_level_display }}</td>
+        </tr>
+        <tr style="border-bottom:1px solid #ccc;">
+            <th style="padding:10px; text-align:left; background-color:#f5f5f5;">Required By</th>
+            <td style="padding:10px;">{{ donation_request.required_date|date:"d M Y" }}</td>
+        </tr>
+        <tr style="border-bottom:1px solid #ccc;">
+            <th style="padding:10px; text-align:left; background-color:#f5f5f5;">Status</th>
+            <td style="padding:10px;">{{ donation_request.get_request_status_display }}</td>
+        </tr>
+        {% if donation_request.matched_dog %}
+        <tr style="border-bottom:1px solid #ccc;">
+            <th style="padding:10px; text-align:left; background-color:#f5f5f5;">Matched Dog</th>
+            <td style="padding:10px;">{{ donation_request.matched_dog.dog_name }}</td>
+        </tr>
+        {% endif %}
+        {% if donation_request.additional_clinical_notes %}
+        <tr style="border-bottom:1px solid #ccc;">
+            <th style="padding:10px; text-align:left; background-color:#f5f5f5;">Clinical Notes</th>
+            <td style="padding:10px;">{{ donation_request.additional_clinical_notes }}</td>
+        </tr>
+        {% endif %}
+    </table>
+</div>
+
+{% if donation_request.request_status == 'pending' %}
+<div class="content-box">
+    <h2>Actions</h2>
+    <form method="post" action="{% url 'approve_donation_request' donation_request.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn">Approve</button>
+    </form>
+    <form method="post" action="{% url 'reject_donation_request' donation_request.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn">Reject</button>
+    </form>
+    <form method="post" action="{% url 'defer_donation_request' donation_request.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn">Defer</button>
+    </form>
+</div>
+{% endif %}
+
+<a href="{% url 'all_donation_requests' %}">← Back to All Requests</a>
+
+{% endblock %}

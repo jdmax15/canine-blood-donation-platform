@@ -98,6 +98,7 @@ class BloodDonationRequest(models.Model):
         ('matched',   'Matched'),
         ('fulfilled', 'Fulfilled'),
         ('cancelled', 'Cancelled'),
+        ('deferred',  'Deferred'),
     ]
 
     clinic                    = models.ForeignKey(VeterinaryClinic, on_delete=models.CASCADE)
@@ -107,6 +108,7 @@ class BloodDonationRequest(models.Model):
     required_date             = models.DateField()
     additional_clinical_notes = models.CharField(max_length=500, blank=True)
     request_status            = models.CharField(max_length=20, choices=REQUEST_STATUS_CHOICES, default='pending')
+    matched_dog               = models.ForeignKey('DogDonor', null=True, blank=True, on_delete=models.SET_NULL, related_name='matched_requests')
 
     def __str__(self):
         return f"Request by {self.clinic.clinic_name} on {self.required_date} ({self.urgency_level})"
